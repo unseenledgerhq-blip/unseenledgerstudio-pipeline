@@ -1,0 +1,17 @@
+{
+ "checked": "2026-12-18 14:33Z",
+ "source": "YouTube Data API + YouTube Analytics API",
+ "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
+ "subscribers": 2,
+ "videos": {
+  "u3Sp67M_itI": {
+   "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
+   "published": "2026-12-18",
+   "privacy": "public",
+   "script": "ul002_mcdonalds_real_estate",
+   "views": 65,
+   "likes": 2,
+   "comments": 0
+  }
+ }
+}

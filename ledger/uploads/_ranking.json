@@ -1,0 +1,90 @@
+{
+ "checked": "2026-12-18 14:33Z",
+ "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
+ "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
+ "types": {
+  "clever business model": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  },
+  "giant spending": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  },
+  "hidden money maker": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  },
+  "holds your money": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  },
+  "less on purpose": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  },
+  "margin shock": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  },
+  "pricing psychology": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  },
+  "sheer scale": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  },
+  "where the cash goes": {
+   "n": 0,
+   "score": null,
+   "status": "untested",
+   "weight": 1,
+   "views": 0,
+   "avg_view_pct": null,
+   "best": ""
+  }
+ },
+ "set_aside": [],
+ "videos": {}
+}
