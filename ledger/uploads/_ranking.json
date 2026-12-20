@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19 10:23Z",
+ "checked": "2026-12-20 10:24Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
@@ -22,13 +22,13 @@
    "best": ""
   },
   "hidden money maker": {
-   "n": 0,
-   "score": null,
-   "status": "untested",
+   "n": 1,
+   "score": 1.0,
+   "status": "testing",
    "weight": 1,
-   "views": 0,
+   "views": 239,
    "avg_view_pct": null,
-   "best": ""
+   "best": "McDonald's Is Secretly a Landlord #mcdonalds #business"
   },
   "holds your money": {
    "n": 0,
@@ -86,5 +86,15 @@
   }
  },
  "set_aside": [],
- "videos": {}
+ "videos": {
+  "u3Sp67M_itI": {
+   "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
+   "script": "ul002_mcdonalds_real_estate",
+   "type": "hidden money maker",
+   "views": 239,
+   "rel_views": 1.0,
+   "rel_retention": 1.0,
+   "score": 1.0
+  }
+ }
 }
