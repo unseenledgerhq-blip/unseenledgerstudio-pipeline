@@ -1,15 +1,24 @@
 {
- "checked": "2026-12-20 10:24Z",
+ "checked": "2026-12-21 10:43Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 4,
  "videos": {
+  "hVwNhN71r64": {
+   "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
+   "published": "2026-12-20",
+   "privacy": "public",
+   "script": "ul005_starbucks_stored_value",
+   "views": 12,
+   "likes": 0,
+   "comments": 0
+  },
   "gjYahdtOyOs": {
    "title": "Why Printer Ink Costs More Than Champagne #hp #business",
    "published": "2026-12-19",
    "privacy": "public",
    "script": "ul004_printer_ink",
-   "views": 49,
+   "views": 52,
    "likes": 2,
    "comments": 1
   },
@@ -18,7 +27,7 @@
    "published": "2026-12-18",
    "privacy": "public",
    "script": "ul002_mcdonalds_real_estate",
-   "views": 239,
+   "views": 247,
    "likes": 5,
    "comments": 0
   }

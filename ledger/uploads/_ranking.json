@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20 10:24Z",
+ "checked": "2026-12-21 10:43Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
@@ -23,10 +23,10 @@
   },
   "hidden money maker": {
    "n": 1,
-   "score": 1.0,
+   "score": 1.65,
    "status": "testing",
    "weight": 1,
-   "views": 239,
+   "views": 247,
    "avg_view_pct": null,
    "best": "McDonald's Is Secretly a Landlord #mcdonalds #business"
   },
@@ -58,13 +58,13 @@
    "best": ""
   },
   "pricing psychology": {
-   "n": 0,
-   "score": null,
-   "status": "untested",
+   "n": 1,
+   "score": 0.35,
+   "status": "testing",
    "weight": 1,
-   "views": 0,
+   "views": 52,
    "avg_view_pct": null,
-   "best": ""
+   "best": "Why Printer Ink Costs More Than Champagne #hp #business"
   },
   "sheer scale": {
    "n": 0,
@@ -91,10 +91,19 @@
    "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
    "script": "ul002_mcdonalds_real_estate",
    "type": "hidden money maker",
-   "views": 239,
-   "rel_views": 1.0,
+   "views": 247,
+   "rel_views": 1.652,
    "rel_retention": 1.0,
-   "score": 1.0
+   "score": 1.652
+  },
+  "gjYahdtOyOs": {
+   "title": "Why Printer Ink Costs More Than Champagne #hp #business",
+   "script": "ul004_printer_ink",
+   "type": "pricing psychology",
+   "views": 52,
+   "rel_views": 0.348,
+   "rel_retention": 1.0,
+   "score": 0.348
   }
  }
 }
