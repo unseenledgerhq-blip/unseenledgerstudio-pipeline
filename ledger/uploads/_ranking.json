@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21 10:43Z",
+ "checked": "2026-12-22 10:38Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
@@ -23,21 +23,21 @@
   },
   "hidden money maker": {
    "n": 1,
-   "score": 1.65,
+   "score": 4.77,
    "status": "testing",
    "weight": 1,
-   "views": 247,
+   "views": 248,
    "avg_view_pct": null,
    "best": "McDonald's Is Secretly a Landlord #mcdonalds #business"
   },
   "holds your money": {
-   "n": 0,
-   "score": null,
-   "status": "untested",
+   "n": 1,
+   "score": 0.25,
+   "status": "testing",
    "weight": 1,
-   "views": 0,
+   "views": 13,
    "avg_view_pct": null,
-   "best": ""
+   "best": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business"
   },
   "less on purpose": {
    "n": 0,
@@ -59,7 +59,7 @@
   },
   "pricing psychology": {
    "n": 1,
-   "score": 0.35,
+   "score": 1.0,
    "status": "testing",
    "weight": 1,
    "views": 52,
@@ -91,19 +91,28 @@
    "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
    "script": "ul002_mcdonalds_real_estate",
    "type": "hidden money maker",
-   "views": 247,
-   "rel_views": 1.652,
+   "views": 248,
+   "rel_views": 4.769,
    "rel_retention": 1.0,
-   "score": 1.652
+   "score": 4.769
   },
   "gjYahdtOyOs": {
    "title": "Why Printer Ink Costs More Than Champagne #hp #business",
    "script": "ul004_printer_ink",
    "type": "pricing psychology",
    "views": 52,
-   "rel_views": 0.348,
+   "rel_views": 1.0,
    "rel_retention": 1.0,
-   "score": 0.348
+   "score": 1.0
+  },
+  "hVwNhN71r64": {
+   "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
+   "script": "ul005_starbucks_stored_value",
+   "type": "holds your money",
+   "views": 13,
+   "rel_views": 0.25,
+   "rel_retention": 1.0,
+   "score": 0.25
   }
  }
 }

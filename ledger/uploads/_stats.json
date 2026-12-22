@@ -1,15 +1,24 @@
 {
- "checked": "2026-12-21 10:43Z",
+ "checked": "2026-12-22 10:38Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 4,
  "videos": {
+  "toTdXrZFBm8": {
+   "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
+   "published": "2026-12-21",
+   "privacy": "public",
+   "script": "ul007_rolex_scarcity",
+   "views": 25,
+   "likes": 0,
+   "comments": 0
+  },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
    "published": "2026-12-20",
    "privacy": "public",
    "script": "ul005_starbucks_stored_value",
-   "views": 12,
+   "views": 13,
    "likes": 0,
    "comments": 0
   },
@@ -27,7 +36,7 @@
    "published": "2026-12-18",
    "privacy": "public",
    "script": "ul002_mcdonalds_real_estate",
-   "views": 247,
+   "views": 248,
    "likes": 5,
    "comments": 0
   }
