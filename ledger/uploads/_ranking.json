@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22 10:38Z",
+ "checked": "2026-12-23 10:40Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
@@ -23,7 +23,7 @@
   },
   "hidden money maker": {
    "n": 1,
-   "score": 4.77,
+   "score": 6.7,
    "status": "testing",
    "weight": 1,
    "views": 248,
@@ -40,13 +40,13 @@
    "best": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business"
   },
   "less on purpose": {
-   "n": 0,
-   "score": null,
-   "status": "untested",
+   "n": 1,
+   "score": 0.71,
+   "status": "testing",
    "weight": 1,
-   "views": 0,
+   "views": 37,
    "avg_view_pct": null,
-   "best": ""
+   "best": "Why Rolex Makes Fewer Watches on Purpose #rolex #business"
   },
   "margin shock": {
    "n": 0,
@@ -59,7 +59,7 @@
   },
   "pricing psychology": {
    "n": 1,
-   "score": 1.0,
+   "score": 1.41,
    "status": "testing",
    "weight": 1,
    "views": 52,
@@ -92,18 +92,27 @@
    "script": "ul002_mcdonalds_real_estate",
    "type": "hidden money maker",
    "views": 248,
-   "rel_views": 4.769,
+   "rel_views": 6.703,
    "rel_retention": 1.0,
-   "score": 4.769
+   "score": 6.703
   },
   "gjYahdtOyOs": {
    "title": "Why Printer Ink Costs More Than Champagne #hp #business",
    "script": "ul004_printer_ink",
    "type": "pricing psychology",
    "views": 52,
-   "rel_views": 1.0,
+   "rel_views": 1.405,
    "rel_retention": 1.0,
-   "score": 1.0
+   "score": 1.405
+  },
+  "toTdXrZFBm8": {
+   "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
+   "script": "ul007_rolex_scarcity",
+   "type": "less on purpose",
+   "views": 37,
+   "rel_views": 0.712,
+   "rel_retention": 1.0,
+   "score": 0.712
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
