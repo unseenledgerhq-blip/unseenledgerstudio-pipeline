@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23 10:40Z",
+ "checked": "2026-12-24 10:43Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
@@ -22,17 +22,17 @@
    "best": ""
   },
   "hidden money maker": {
-   "n": 1,
-   "score": 6.7,
-   "status": "testing",
-   "weight": 1,
-   "views": 248,
+   "n": 2,
+   "score": 4.42,
+   "status": "winner",
+   "weight": 3,
+   "views": 268,
    "avg_view_pct": null,
    "best": "McDonald's Is Secretly a Landlord #mcdonalds #business"
   },
   "holds your money": {
    "n": 1,
-   "score": 0.25,
+   "score": 0.29,
    "status": "testing",
    "weight": 1,
    "views": 13,
@@ -41,10 +41,10 @@
   },
   "less on purpose": {
    "n": 1,
-   "score": 0.71,
+   "score": 1.08,
    "status": "testing",
    "weight": 1,
-   "views": 37,
+   "views": 39,
    "avg_view_pct": null,
    "best": "Why Rolex Makes Fewer Watches on Purpose #rolex #business"
   },
@@ -59,7 +59,7 @@
   },
   "pricing psychology": {
    "n": 1,
-   "score": 1.41,
+   "score": 1.76,
    "status": "testing",
    "weight": 1,
    "views": 52,
@@ -92,36 +92,45 @@
    "script": "ul002_mcdonalds_real_estate",
    "type": "hidden money maker",
    "views": 248,
-   "rel_views": 6.703,
+   "rel_views": 8.407,
    "rel_retention": 1.0,
-   "score": 6.703
+   "score": 8.407
   },
   "gjYahdtOyOs": {
    "title": "Why Printer Ink Costs More Than Champagne #hp #business",
    "script": "ul004_printer_ink",
    "type": "pricing psychology",
    "views": 52,
-   "rel_views": 1.405,
+   "rel_views": 1.763,
    "rel_retention": 1.0,
-   "score": 1.405
+   "score": 1.763
   },
   "toTdXrZFBm8": {
    "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
    "script": "ul007_rolex_scarcity",
    "type": "less on purpose",
-   "views": 37,
-   "rel_views": 0.712,
+   "views": 39,
+   "rel_views": 1.083,
    "rel_retention": 1.0,
-   "score": 0.712
+   "score": 1.083
+  },
+  "UaXkRHeloyQ": {
+   "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
+   "script": "ul003_delta_amex",
+   "type": "hidden money maker",
+   "views": 20,
+   "rel_views": 0.44,
+   "rel_retention": 1.0,
+   "score": 0.44
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
    "script": "ul005_starbucks_stored_value",
    "type": "holds your money",
    "views": 13,
-   "rel_views": 0.25,
+   "rel_views": 0.286,
    "rel_retention": 1.0,
-   "score": 0.25
+   "score": 0.286
   }
  }
 }
