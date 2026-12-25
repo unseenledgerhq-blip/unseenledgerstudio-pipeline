@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24 10:43Z",
+ "checked": "2026-12-25 10:36Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
@@ -22,17 +22,17 @@
    "best": ""
   },
   "hidden money maker": {
-   "n": 2,
-   "score": 4.42,
-   "status": "winner",
-   "weight": 3,
-   "views": 268,
+   "n": 3,
+   "score": 0.75,
+   "status": "testing",
+   "weight": 1,
+   "views": 290,
    "avg_view_pct": null,
    "best": "McDonald's Is Secretly a Landlord #mcdonalds #business"
   },
   "holds your money": {
    "n": 1,
-   "score": 0.29,
+   "score": 0.33,
    "status": "testing",
    "weight": 1,
    "views": 13,
@@ -41,7 +41,7 @@
   },
   "less on purpose": {
    "n": 1,
-   "score": 1.08,
+   "score": 1.77,
    "status": "testing",
    "weight": 1,
    "views": 39,
@@ -59,7 +59,7 @@
   },
   "pricing psychology": {
    "n": 1,
-   "score": 1.76,
+   "score": 2.36,
    "status": "testing",
    "weight": 1,
    "views": 52,
@@ -101,36 +101,45 @@
    "script": "ul004_printer_ink",
    "type": "pricing psychology",
    "views": 52,
-   "rel_views": 1.763,
+   "rel_views": 2.364,
    "rel_retention": 1.0,
-   "score": 1.763
+   "score": 2.364
   },
   "toTdXrZFBm8": {
    "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
    "script": "ul007_rolex_scarcity",
    "type": "less on purpose",
    "views": 39,
-   "rel_views": 1.083,
+   "rel_views": 1.773,
    "rel_retention": 1.0,
-   "score": 1.083
+   "score": 1.773
+  },
+  "W-w7ggz9TmQ": {
+   "title": "Google Paid Apple $20 Billion in One Year. Why? #apple #business",
+   "script": "ul006_google_pays_apple",
+   "type": "hidden money maker",
+   "views": 22,
+   "rel_views": 0.746,
+   "rel_retention": 1.0,
+   "score": 0.746
   },
   "UaXkRHeloyQ": {
    "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
    "script": "ul003_delta_amex",
    "type": "hidden money maker",
    "views": 20,
-   "rel_views": 0.44,
+   "rel_views": 0.513,
    "rel_retention": 1.0,
-   "score": 0.44
+   "score": 0.513
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
    "script": "ul005_starbucks_stored_value",
    "type": "holds your money",
    "views": 13,
-   "rel_views": 0.286,
+   "rel_views": 0.333,
    "rel_retention": 1.0,
-   "score": 0.286
+   "score": 0.333
   }
  }
 }
