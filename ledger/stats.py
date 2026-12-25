@@ -107,6 +107,7 @@ def main() -> int:
         print("recorded but no longer on the channel:", missing)
     OUT.write_text(json.dumps({"checked": now.strftime("%Y-%m-%d %H:%MZ"),
                                "source": "YouTube Data API + YouTube Analytics API",
+                               "channel_id": ch.get("id", ""),   # shorts/connect_channel.py checks a new key by this id
                                "retention": status, "subscribers": subs, "missing_from_channel": missing,
                                "videos": vids}, indent=1) + "\n")
     try:
