@@ -1,15 +1,24 @@
 {
- "checked": "2026-12-25 10:36Z",
+ "checked": "2026-12-26 10:24Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 4,
  "videos": {
+  "jflu9WnD5Ok": {
+   "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
+   "published": "2026-12-25",
+   "privacy": "public",
+   "script": "ul008_chickfila_sundays",
+   "views": 70,
+   "likes": 2,
+   "comments": 0
+  },
   "J9yjTkl1nyY": {
    "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
    "published": "2026-12-24",
    "privacy": "public",
    "script": "ul009_visa_network",
-   "views": 16,
+   "views": 17,
    "likes": 0,
    "comments": 0
   },

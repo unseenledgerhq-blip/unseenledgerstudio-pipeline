@@ -1,16 +1,16 @@
 {
- "checked": "2026-12-25 10:36Z",
+ "checked": "2026-12-26 10:24Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
   "clever business model": {
-   "n": 0,
-   "score": null,
-   "status": "untested",
+   "n": 1,
+   "score": 0.81,
+   "status": "testing",
    "weight": 1,
-   "views": 0,
+   "views": 17,
    "avg_view_pct": null,
-   "best": ""
+   "best": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business"
   },
   "giant spending": {
    "n": 0,
@@ -23,7 +23,7 @@
   },
   "hidden money maker": {
    "n": 3,
-   "score": 0.75,
+   "score": 1.1,
    "status": "testing",
    "weight": 1,
    "views": 290,
@@ -32,7 +32,7 @@
   },
   "holds your money": {
    "n": 1,
-   "score": 0.33,
+   "score": 0.43,
    "status": "testing",
    "weight": 1,
    "views": 13,
@@ -41,7 +41,7 @@
   },
   "less on purpose": {
    "n": 1,
-   "score": 1.77,
+   "score": 1.86,
    "status": "testing",
    "weight": 1,
    "views": 39,
@@ -110,36 +110,45 @@
    "script": "ul007_rolex_scarcity",
    "type": "less on purpose",
    "views": 39,
-   "rel_views": 1.773,
+   "rel_views": 1.857,
    "rel_retention": 1.0,
-   "score": 1.773
+   "score": 1.857
   },
   "W-w7ggz9TmQ": {
    "title": "Google Paid Apple $20 Billion in One Year. Why? #apple #business",
    "script": "ul006_google_pays_apple",
    "type": "hidden money maker",
    "views": 22,
-   "rel_views": 0.746,
+   "rel_views": 1.1,
    "rel_retention": 1.0,
-   "score": 0.746
+   "score": 1.1
+  },
+  "J9yjTkl1nyY": {
+   "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
+   "script": "ul009_visa_network",
+   "type": "clever business model",
+   "views": 17,
+   "rel_views": 0.81,
+   "rel_retention": 1.0,
+   "score": 0.81
   },
   "UaXkRHeloyQ": {
    "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
    "script": "ul003_delta_amex",
    "type": "hidden money maker",
    "views": 20,
-   "rel_views": 0.513,
+   "rel_views": 0.656,
    "rel_retention": 1.0,
-   "score": 0.513
+   "score": 0.656
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
    "script": "ul005_starbucks_stored_value",
    "type": "holds your money",
    "views": 13,
-   "rel_views": 0.333,
+   "rel_views": 0.426,
    "rel_retention": 1.0,
-   "score": 0.333
+   "score": 0.426
   }
  }
 }
