@@ -21,4 +21,5 @@ make sense to folks while being very interesting".
 7. **20-25 seconds** (55-66 spoken words, 2026-12-27), every on-screen word said in its own scene (rule 23), checks run automatically.
 8. **Loops.** After "Follow Unseen Ledger for more." one last line repeats the hook's number or key word and runs
    back into the first line, so the replay reads as one story.
-9. **Searchable title.** The brand in the first 2 words, 50 characters or fewer before "#<brand> #business".
+9. **Searchable title.** Opens with the topic keyword people search for (not the brand), 50 characters or fewer
+   before "#<brand> #business".

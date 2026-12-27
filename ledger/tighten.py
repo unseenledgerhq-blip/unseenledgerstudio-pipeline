@@ -88,7 +88,8 @@ Rules:
   fewer, that repeats the hook's number or key word and runs straight back into the first line, so a replay feels
   like one story (hook "$8.2 billion. Amex paid Delta that." -> loop "So why would anyone pay $8.2 billion?").
 - Lines 4-12 words, plain and punchy, one idea each. Cut any line that doesn't move the story.
-- "title": the brand name in the first 2 words, 50 characters or fewer, then " #<brand> #business" as now.
+- "title": open with the topic people search for, taken from the script's "tags" (e.g. "Printer ink", "Hot dog
+  prices"), not the brand; the brand may follow if it fits; 50 characters or fewer, then " #<brand> #business" as now.
 
 Script:
 {script}"""
@@ -127,8 +128,9 @@ def tighten(path: Path, deadline: float) -> bool:
                 return False
             merged = copy.deepcopy(old)
             nt = str(new.get("title") or "")
-            if nt and not growth.title_problems(nt) and growth.brand_of(nt) == growth.brand_of(old.get("title", "")):
-                merged["title"] = nt                     # keyword-first title; otherwise the old one stays
+            if (nt and not growth.title_problems(nt, old.get("tags"))
+                    and growth.brand_of(nt) == growth.brand_of(old.get("title", ""))):
+                merged["title"] = nt                     # topic-keyword-first title; otherwise the old one stays
             if isinstance(new.get("scenes"), list) and len(new["scenes"]) == len(old["scenes"]):
                 for a, b in zip(merged["scenes"], new["scenes"]):
                     if isinstance(b, dict):

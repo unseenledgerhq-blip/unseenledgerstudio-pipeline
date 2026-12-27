@@ -7,7 +7,8 @@ rewritten script must:
   length  20-25 seconds: WORDS spoken words in total (the brand and follow lines included)
   loop    the last spoken line repeats the hook's number or key word and runs straight back into it, so the
           replay feels like one story (the follow line moves before it)
-  title   the searchable keyword (the brand) in the first 2 words, 50 characters or fewer before the hashtags
+  title   opens with the searchable topic keyword (one of the script's topic tags, e.g. "Printer ink", "Hot dog"),
+          not the brand; the brand may follow if it fits; 50 characters or fewer before the hashtags
 Free and stdlib only. Used by refill.py (new scripts), tighten.py (rewrites of queued ones), quality.py (grade)."""
 from __future__ import annotations
 
@@ -82,18 +83,37 @@ def brand_of(title: str) -> str:
     return m.group(1).lower() if m and m.group(1).lower() != "business" else ""
 
 
-def title_problems(title: str) -> list[str]:
+GENERIC_TAGS = {"business", "money", "shorts", "business model", "finance", "economics"}
+TITLE_WINDOW = 3
+
+
+def _flat(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(s).lower())
+
+
+def topic_tags(tags, title: str) -> list[str]:
+    """The script's search tags minus the brand (its hashtag and the first tag) and generic words."""
+    tags = [str(x) for x in (tags or []) if str(x).strip()]
+    brand = {_flat(brand_of(title))} | ({_flat(tags[0])} if tags else set())
+    return [x for x in tags if _flat(x) not in brand and x.lower() not in GENERIC_TAGS and len(_flat(x)) > 2]
+
+
+def title_problems(title: str, tags=None) -> list[str]:
     t = str(title)
     head = re.split(r"\s#", t, maxsplit=1)[0].strip()
     p = []
-    if "#business" not in t or not brand_of(t):
+    b = brand_of(t)
+    if "#business" not in t or not b:
         p.append('title: end with "#<brand> #business"')
     if len(head) > TITLE_MAX:
         p.append(f"title: {len(head)} characters before the hashtags; keep it {TITLE_MAX} or fewer")
-    b = brand_of(t)
-    first2 = re.sub(r"[^a-z0-9]", "", "".join(head.lower().split()[:2]))
-    if b and b not in first2 and not first2.startswith(b[:5]):
-        p.append(f'title: put the searchable name first, "{b}" in the first 2 words: "{head}"')
+    words = head.split()
+    if b and words and _flat(words[0]).startswith(_flat(b)[:5]):
+        p.append(f'title: open with the topic people search for, not the brand ("{b}" can come after): "{head}"')
+    topics = topic_tags(tags, t)
+    lead = _flat("".join(words[:TITLE_WINDOW]))
+    if topics and not any(_flat(x) in lead for x in topics):
+        p.append(f'title: put a search keyword ({", ".join(topics[:4])}) in the first {TITLE_WINDOW} words: "{head}"')
     return p
 
 
@@ -107,7 +127,8 @@ def script_problems(s: dict, follow_line: str) -> list[str]:
     if not sc or not sc[0].get("lines"):
         return ["hook: scene 1 needs a first line"]
     first = sc[0]["lines"][0]
-    return hook_problems(first) + loop_problems(first, last_spoken(sc), follow_line) + title_problems(s.get("title", ""))
+    return (hook_problems(first) + loop_problems(first, last_spoken(sc), follow_line)
+            + title_problems(s.get("title", ""), s.get("tags")))
 
 
 def follow_index(lines: list[str], follow_line: str) -> int | None:

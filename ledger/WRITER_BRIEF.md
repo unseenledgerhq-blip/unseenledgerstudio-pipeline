@@ -2,8 +2,9 @@
 
 ## Shape (JSON keys)
 id, title, description, tags, scenes. (module, place, narrator and sources are filled in by code.)
-- title: "<Brand> <hooky claim or question> #<brand> #business": the searchable name (the brand) in the first
-  2 words, 50 characters or fewer before the hashtags (e.g. "Costco Loses Money on Every Hot Dog #costco #business").
+- title: "<topic keyword> <hooky claim> #<brand> #business": open with the topic people search for (one of
+  your tags, not the brand), the brand after it only if it fits, 50 characters or fewer before the hashtags
+  (e.g. "Hot Dog Prices: Why Costco Never Raises Them #costco #business").
 - description: 2 short sentences that tease the mechanic. Sources are added by code.
 - tags: 6-9 lowercase search words (company, industry, "business", "money", "shorts").
 

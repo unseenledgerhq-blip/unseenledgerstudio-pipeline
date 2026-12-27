@@ -32,17 +32,19 @@ def test_loop_repeats_hook_after_follow():
     assert growth.loop_problems(first, "The planes fill the seats.", FOLLOW)               # no link back
 
 
-def test_title_keyword_first_and_short():
-    assert growth.title_problems("Costco Loses Money on Every Hot Dog #costco #business") == []
-    assert growth.title_problems("Why Costco's $1.50 Hot Dog Never Goes Up #costco #business") == []
-    assert growth.title_problems("Amex Paid Delta More Than Delta's Whole Profit #delta #business")   # brand not first
-    assert growth.title_problems("Starbucks Holds $1.68 Billion of Your Money and Spends It #starbucks #business")
-    assert growth.title_problems("Costco Hot Dogs")                                         # no hashtags
+def test_title_topic_keyword_first_and_short():
+    tags = ["costco", "costco hot dog", "hot dog", "business", "loss leader", "money", "shorts"]
+    assert growth.title_problems("Hot Dog Prices: Why Costco Never Raises Them #costco #business", tags) == []
+    assert growth.title_problems("Loss Leader: The $1.50 Costco Hot Dog #costco #business", tags) == []
+    assert growth.title_problems("Costco Loses Money on Every Hot Dog #costco #business", tags)        # brand first
+    assert growth.title_problems("Why This Store Never Raises a Price #costco #business", tags)        # no keyword
+    assert growth.title_problems("Hot Dogs Cost $1.50 and Costco Loses Money on Every Single One #costco #business", tags)  # long
+    assert growth.title_problems("Hot Dog Prices")                                                    # no hashtags
 
 
 def good_script():
     s = json.loads((ROOT / "scripts" / "ul003_delta_amex.json").read_text())
-    s["title"] = "Delta Got $8.2 Billion From Amex #delta #business"
+    s["title"] = "Credit Cards: Amex Paid Delta $8.2 Billion #delta #business"
     s["scenes"][0]["lines"] = ["$8.2 billion. Amex paid Delta that."] + s["scenes"][0]["lines"][1:]
     s["scenes"][-1]["lines"] = s["scenes"][-1]["lines"][:-1] + [FOLLOW, "So why would anyone pay $8.2 billion?"]
     return s
