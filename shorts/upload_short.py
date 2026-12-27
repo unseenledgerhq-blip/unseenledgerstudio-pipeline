@@ -205,6 +205,20 @@ def repeats_live(yt, record_dir: str, stem: str, title: str, old_id) -> bool:
     return True
 
 
+def crosspost_short(video: Path, out: dict) -> None:
+    """Send the new Short to every connected Buffer channel (Instagram, Facebook, TikTok, ...) right after the
+    YouTube upload (owner 2026-12-27). Never fails the upload: every skip or refusal is printed instead."""
+    try:
+        os.environ["CROSSPOST_ENABLED"] = "1"
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from crosspost import main as xpost
+        rec = video.parent / "crosspost_record.json"
+        rec.write_text(json.dumps({"video_id": out["video_id"], "title": out.get("title", ""), "privacy": "public"}))
+        xpost([str(video), str(rec)])
+    except Exception as e:
+        print(f"crosspost failed (YouTube upload kept): {e}")
+
+
 def main(req_path: str, render_dir: str, record_dir: str) -> int:
     req = json.loads(Path(req_path).read_text())
     vid_id = req["id"]
@@ -297,6 +311,7 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(out, indent=1))
     persist(record, f"Unseen Ledger: record upload {vid_id}")
+    crosspost_short(video, out)
     if when and out["privacy"] == "private" and out.get("publish_at"):
         return 0                                     # scheduled as planned
     if out["privacy"] != privacy:
