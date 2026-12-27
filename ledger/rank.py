@@ -11,6 +11,8 @@ Score of a type = median of its Shorts' scores. Then:
   loser   3+ Shorts, score <  0.6   -> weight 0 (refill stops writing it; its queued scripts wait aside
                                        while 10+ others are queued, and come back if the type recovers)
   testing anything else             -> weight 1 (untested types still get tried)
+  dropped once every 7 days, the lowest-scoring type with 3+ Shorts -> weight 0 for good (owner 2026-12-27:
+          "auto-drop the worst theme" weekly), kept in _ranking.json "dropped"; never below 3 types left to write
 Writes ledger/uploads/_ranking.json. Usage: python ledger/rank.py"""
 from __future__ import annotations
 
@@ -105,7 +107,32 @@ def pending() -> list[str]:
     return out
 
 
-def rank(videos: dict, today: dt.date | None = None) -> dict:
+DROP_EVERY_DAYS, MIN_LIVE = 7, 3
+
+
+def weekly_drop(types: dict, dropped: dict, today: dt.date) -> dict:
+    """Mark the dropped types and, once every DROP_EVERY_DAYS, drop the worst type with MIN_LOSE_N+ scored Shorts,
+    while more than MIN_LIVE types would be left to write. Returns the updated {type: {"on", "score", "n"}}."""
+    dropped = {t: v for t, v in dropped.items() if t in types}
+    for t in dropped:
+        types[t].update(status="dropped", weight=0)
+    last = max((dt.date.fromisoformat(v["on"]) for v in dropped.values()), default=None)
+    if last is not None and (today - last).days < DROP_EVERY_DAYS:
+        return dropped
+    live = [t for t in TYPES if types[t]["weight"] > 0]
+    ranked = [t for t in live if types[t]["n"] >= MIN_LOSE_N and types[t]["score"] is not None]
+    if len(live) <= MIN_LIVE or len(ranked) < 2:
+        return dropped
+    worst = min(ranked, key=lambda t: (types[t]["score"], -types[t]["n"]))
+    if types[worst]["score"] >= max(types[t]["score"] for t in ranked):
+        return dropped                                  # all tied: nothing is the worst yet
+    dropped[worst] = {"on": today.isoformat(), "score": types[worst]["score"], "n": types[worst]["n"]}
+    types[worst].update(status="dropped", weight=0)
+    return dropped
+
+
+def rank(videos: dict, today: dt.date | None = None, dropped: dict | None = None) -> dict:
+    today = today or dt.date.today()
     scored = score_videos(videos, today)
     types = {}
     for t in TYPES + sorted({v["type"] for v in scored} - set(TYPES)):
@@ -126,6 +153,7 @@ def rank(videos: dict, today: dt.date | None = None) -> dict:
                     "best": best["title"] if best else ""}
     if "other" in types:   # Shorts with no known type never steer the queue
         types["other"].update(status="unplaced", weight=1)
+    dropped = weekly_drop(types, dict(dropped or {}), today)
     # never drop so much that fewer than 3 types are left to write
     live = [t for t in TYPES if types[t]["weight"] > 0]
     for t in sorted((t for t in TYPES if types[t]["weight"] == 0), key=lambda t: -(types[t]["score"] or 0)):
@@ -141,7 +169,7 @@ def rank(videos: dict, today: dt.date | None = None) -> dict:
     while aside and keep < FLOOR:
         aside.pop()          # put back the last ones first, so the earliest stay aside
         keep += 1
-    return {"types": types, "set_aside": aside,
+    return {"types": types, "dropped": dropped, "set_aside": aside,
             "videos": {v["id"]: {k: v[k] for k in ("title", "script", "type", "views", "rel_views", "rel_retention",
                                                    "score")} for v in sorted(scored, key=lambda v: -v["score"])}}
 
@@ -184,7 +212,7 @@ def recent_types(n: int = 2) -> list[str]:
 
 def main() -> dict:
     stats = load(STATS)
-    out = rank(stats.get("videos", {}))
+    out = rank(stats.get("videos", {}), dropped=load(OUT).get("dropped", {}))
     out = {"checked": stats.get("checked", ""), "retention": stats.get("retention", "not pulled"),
            "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; "
                      f"winner {MIN_WIN_N}+ Shorts and score >= {WIN}, loser {MIN_LOSE_N}+ and < {LOSE}", **out}

@@ -613,7 +613,9 @@ def l_payoff(c, st):
     t_card = g.cue(st, sc["card"], st.sstart[min(1, n - 1)] + 0.2)
     ta = g.cue(st, sc["answer"], st.sstart[min(1, n - 1)] + 0.5)
     ta = max(ta, t_card + 0.3)
-    tf = g.cue(st, sc["follow"], st.sstart[-1] + 0.2) if sc.get("follow") else None
+    # the follow pill lands with the line that says it: the last line, or the one before a loop line (2026-12-27)
+    fi = next((i for i, x in enumerate(sc.get("lines") or []) if x.strip().lower().startswith("follow ")), n - 1)
+    tf = g.cue(st, sc["follow"], st.sstart[min(fi, n - 1)] + 0.2) if sc.get("follow") else None
     with stage(c, st, push=0.05):
         for i in range(14):                                     # a slow shower of coins behind everything
             rng = random.Random(i * 7 + 3)

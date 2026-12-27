@@ -2,9 +2,10 @@
 
 YouTube pays on engaged views: a Short counts once someone keeps watching past its first seconds
 (blog.youtube, "engaged views explained"). So the grade weighs what holds a viewer early:
-  hook      25  the first line opens on a number or a question, in 13 words or fewer (16 = half)
+  hook      25  ledger/growth.py hook: number or twist in the first 3 words, 10 words or fewer, no warm-up;
+                half when it only opens on a number or question within its first 6 words in 13 words or fewer
   reveal    20  scene 1 raises the question without giving the answer (no "because"/"that's why" in scene 1)
-  length    15  75-95 spoken words (about 30 s); up to 120 = half
+  length    15  ledger/growth.py WORDS (20-25 s); up to 95 = half
   captions  10  every on-screen text 18 characters or fewer
   visual    15  each scene's highlighted words are said in that scene
   novelty   15  title not close to a posted or live one (word overlap <= 40%; <= 60% = half)
@@ -18,6 +19,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+import growth  # noqa: E402
+
 PASS = 60
 STOP = set("a an the of to in on is are do does did you your why how what which can it its and or for with this that "
            "so be at by from as was were they them their our we us business".split())
@@ -62,17 +66,19 @@ def grade(s: dict, stem: str = "", taken: list[str] | None = None) -> dict:
     first = sc[0]["lines"][0]
     n = len(first.split())
     opens = bool(re.search(r"[$\d]", " ".join(first.split()[:6])) or "?" in first)
-    parts["hook"] = 25 if opens and n <= 13 else 12 if opens and n <= 16 else 0
+    hp = growth.hook_problems(first)
+    parts["hook"] = 25 if not hp else 12 if opens and n <= 13 else 0
     if parts["hook"] < 25:
-        probs.append(f"hook: first line {n} words{'' if opens else ', no number or question'}")
+        probs.append(hp[0] if hp else f"hook: first line {n} words")
     hook_text = " ".join(sc[0]["lines"]).lower()
     parts["reveal"] = 0 if re.search(r"\b(because|that's why|which is why|the reason is|the answer is)\b", hook_text) else 20
     if not parts["reveal"]:
         probs.append("reveal: scene 1 gives the answer away")
     w = sum(len(x.split()) for c in sc for x in c.get("lines", []))
-    parts["length"] = 15 if 75 <= w <= 95 else 7 if w <= 120 else 0
+    lo, hi = growth.WORDS
+    parts["length"] = 15 if lo <= w <= hi else 7 if w <= 95 else 0
     if parts["length"] < 15:
-        probs.append(f"length: {w} spoken words (best 75-95)")
+        probs.append(f"length: {w} spoken words (best {lo}-{hi}, 20-25 s)")
     long = [t for c in sc for t in screen_texts(c) if len(t) > 18]
     parts["captions"] = 10 if not long else 5 if len(long) == 1 else 0
     if long:

@@ -2,7 +2,9 @@
 
 ## Shape (JSON keys)
 id, title, description, tags, scenes. (module, place, narrator and sources are filled in by code.)
-- title: "<hooky question or claim> #<brand> #business", under 90 characters.
+- title: "<topic keyword> <hooky claim> #<brand> #business": open with the topic people search for (one of
+  your tags, not the brand), the brand after it only if it fits, 50 characters or fewer before the hashtags
+  (e.g. "Hot Dog Prices: Why Costco Never Raises Them #costco #business").
 - description: 2 short sentences that tease the mechanic. Sources are added by code.
 - tags: 6-9 lowercase search words (company, industry, "business", "money", "shorts").
 
@@ -15,14 +17,19 @@ id, title, description, tags, scenes. (module, place, narrator and sources are f
   products, rankings or rival comparisons.
 
 ## Writing
-- 7 or 8 scenes, 75-90 spoken words total (about 30 seconds; 2026-12-24: the 110-140 word Shorts held few viewers). Lines 6-13 words, plain English, punchy, one idea each, no jargon
+- 6 to 8 scenes, 55-66 spoken words total (20-25 seconds; 2026-12-27: shorter Shorts get watched to the end and
+  replayed; the brand and follow lines count). Lines 4-12 words, plain English, punchy, one idea each, no jargon
   without a plain explanation in the same line. Every line earns its place.
-- Scene 1 `l_hook`: the most surprising figure or contradiction in the first line. Do not give away the answer
+- Scene 1 `l_hook`: the first line opens ON the number or the twist, in its first 3 words (said inside the first
+  second), 10 words or fewer, no warm-up ("Did you know", "Here's", "Today"): "$8.2 billion. Amex paid Delta that."
+  Do not give away the answer
   in scene 1: say the shocking fact and the question it raises; the reveal comes after scene 2, around second 8. Fields: emoji, tag (a short
   figure, at most 6 characters, like "$1.2B" or "92%"), pill (optional, short), stamp (2-3 words).
 - Scene 2 `l_brand` with exactly one line: "This is Unseen Ledger, where we follow the money."
 - Last scene `l_payoff`: emoji, card (2-3 words), answer (the strategic "why" in 3-5 words), "follow":
-  "FOLLOW UNSEEN LEDGER", and the last line exactly "Follow Unseen Ledger for more."
+  "FOLLOW UNSEEN LEDGER", then the line "Follow Unseen Ledger for more.", then ONE loop line (12 words or fewer)
+  that repeats the hook's number or key word and runs straight back into the first line, so a replay feels like
+  one story (e.g. hook "$8.2 billion. Amex paid Delta that." -> loop "So who really pays that $8.2 billion?").
 - Middle scenes, use at least 4 different ones and build a real mechanic:
   - `l_bars`: header, left {value, label, emoji}, right {value, label, emoji}. Left said in the FIRST line,
     right in the LAST line. Labels at most 12 characters. The smaller number goes on the LEFT
