@@ -13,6 +13,7 @@ Env: YT_TOKEN_JSON (Blobby World sign-in); ALL_SECRETS (the repo secrets as JSON
 holding YT_TOKEN_<CHANNEL> for every other channel, set by shorts/connect_channel.py).
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -66,6 +67,38 @@ def channel_privacy(record_dir: str, channel: str) -> str:
         if norm(pol.get("channel", "")) == norm(channel) and pol.get("privacy") == "public":
             return "public"
     return "private"
+
+
+def experiment_next(record_dir: str) -> dict:
+    f = Path(record_dir) / "uploads" / "_experiment_next.json"
+    try:
+        return json.loads(f.read_text()) if f.exists() else {}
+    except ValueError:
+        return {}
+
+
+def publish_time(record_dir: str, channel: str, now=None):
+    """UTC publishAt string when the channel's policy file sets "publish_et" (e.g. "12:00"): today at that US Eastern
+    time, or None when that time is less than 15 minutes away or already past (then the video goes public at once).
+    Unseen Ledger, 2026-12-24: build at 5 AM ET as before, go public at midday ET when more viewers scroll."""
+    f = Path(record_dir) / "channel.json"
+    if not f.exists():
+        return None
+    pol = json.loads(f.read_text())
+    if norm(pol.get("channel", "")) != norm(channel) or not pol.get("publish_et"):
+        return None
+    nxt = experiment_next(record_dir)       # the slot being tested (ledger/experiments.py) wins over the default
+    if re.fullmatch(r"\d{1,2}:\d{2}", str(nxt.get("publish_et", ""))):
+        pol["publish_et"] = nxt["publish_et"]
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    now = now or dt.datetime.now(dt.timezone.utc)
+    h, m = (int(x) for x in str(pol["publish_et"]).split(":"))
+    at = now.astimezone(et).replace(hour=h, minute=m, second=0, microsecond=0)
+    if at - now < dt.timedelta(minutes=15):
+        return None
+    return at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def youtube(channel: str):
@@ -187,7 +220,7 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         print(f"{vid_id}: replacing {old_id} with the corrected render")
     if record.exists() and not old_id:
         rec = json.loads(record.read_text())
-        if privacy == "public" and rec.get("privacy") != "public":
+        if privacy == "public" and rec.get("privacy") != "public" and not rec.get("publish_at"):
             # uploaded before the owner chose public posting: publish it now
             yt = youtube(want_channel)
             item = yt.videos().list(part="status", id=rec["video_id"]).execute()["items"][0]
@@ -202,6 +235,11 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         print(f"{vid_id}: already uploaded ({rec.get('video_id')}), skipping")
         return 0
 
+    if os.environ.get("GITHUB_ACTIONS") == "true" and BLOBBY not in norm(want_channel):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import token_health                          # dead key: one clear error, not an upload traceback
+        if token_health.gate(want_channel):
+            return 2
     video = Path(render_dir) / vid_id / f"{vid_id}.mp4"
     meta = json.loads((Path(render_dir) / vid_id / "metadata.json").read_text())
     if not video.exists():
@@ -231,6 +269,11 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         "status": status_block(mfk),
     }
     body["status"]["privacyStatus"] = privacy
+    when = publish_time(record_dir, want_channel) if privacy == "public" and not old_id else None
+    if when:                                         # scheduled: private until publishAt, then public by itself
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = when
+        print(f"{vid_id}: goes public at {when} (channel.json publish_et)")
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     request = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None
@@ -243,12 +286,19 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
     out = {"id": vid_id, "video_id": video_id, "channel": names,
            "title": got["snippet"]["title"], "privacy": st.get("privacyStatus"),
            "made_for_kids": st.get("madeForKids"), "upload_status": st.get("uploadStatus")}
+    if when:
+        out["publish_at"] = st.get("publishAt") or when
+    nxt = experiment_next(record_dir)
+    if nxt:
+        out["experiment"] = {k: nxt.get(k) for k in ("short", "test_factor", "want", "publish_et", "voice")}
     print(json.dumps(out, indent=1))
     if old_id:
         out["replaced"] = old_id
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(out, indent=1))
     persist(record, f"Unseen Ledger: record upload {vid_id}")
+    if when and out["privacy"] == "private" and out.get("publish_at"):
+        return 0                                     # scheduled as planned
     if out["privacy"] != privacy:
         print(f"YouTube set this video to {out['privacy']}, not {privacy} "
               "(an unverified Google API project keeps uploads private)")
@@ -264,6 +314,18 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         if not gone:
             return 3
     return 0
+
+
+def weekly(record_dir: str) -> None:
+    """Unseen Ledger only: on Sunday (Monday catch-up) the week's Shorts become one long video (ledger/weekly.py).
+    It checks the time left in the job itself. Never fails the upload."""
+    script = Path(record_dir) / "weekly.py"
+    if not script.exists():
+        return
+    try:
+        subprocess.run([sys.executable, str(script)], timeout=40 * 60, check=False)
+    except Exception as e:                            # noqa: BLE001
+        print(f"weekly long video skipped: {e}")
 
 
 def refill(record_dir: str) -> None:
@@ -283,4 +345,5 @@ if __name__ == "__main__":
     finally:
         if len(sys.argv) > 3:
             refill(sys.argv[3])
+            weekly(sys.argv[3])
     sys.exit(rc)
