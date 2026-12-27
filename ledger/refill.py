@@ -37,7 +37,8 @@ ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
 STATE = ROOT / "refill_state.json"
 LOW, PER_RUN, MAX_TRIES = 10, 3, 2
-WORDS = (70, 95)   # spoken words per Short, checked as 70-95, asked for as 75-90 (about 30 s; was 100-145)
+import growth  # noqa: E402  hook / 20-25 s length / loop / title rules (owner 2026-12-27: views must grow)
+WORDS = growth.WORDS   # spoken words per Short: 20-25 s (was 70-95, about 30 s; before that 100-145)
 BUDGET_S = 15 * 60
 MODELS = ["openai/gpt-4.1", "openai/gpt-4o"]
 MODELS_URL = "https://models.github.ai/inference/chat/completions"
@@ -354,8 +355,8 @@ MIDDLE = {"l_bars", "l_cards", "l_flip", "l_stats", "l_split"}
 def house_problems(s: dict) -> list[str]:
     p = []
     sc = s.get("scenes") or []
-    if not 7 <= len(sc) <= 8:
-        p.append(f"use 7 or 8 scenes (has {len(sc)})")
+    if not 6 <= len(sc) <= 8:
+        p.append(f"use 6 to 8 scenes (has {len(sc)})")
     if not sc:
         return p
     if sc[0].get("painter") != "l_hook":
@@ -363,8 +364,8 @@ def house_problems(s: dict) -> list[str]:
     if len(sc) < 2 or sc[1].get("painter") != "l_brand" or sc[1].get("lines") != [BRAND_LINE]:
         p.append(f'scene 2 must be l_brand with exactly one line: "{BRAND_LINE}"')
     last = sc[-1]
-    if last.get("painter") != "l_payoff" or not last.get("lines") or last["lines"][-1] != FOLLOW_LINE:
-        p.append(f'last scene must be l_payoff ending with the line "{FOLLOW_LINE}"')
+    if last.get("painter") != "l_payoff" or growth.follow_index(last.get("lines") or [], FOLLOW_LINE) is None:
+        p.append(f'last scene must be l_payoff with the line "{FOLLOW_LINE}", then one loop line after it')
     if len({x.get("painter") for x in sc[2:-1]} & MIDDLE) < 4:
         p.append("use at least 4 different middle painters (l_bars, l_cards, l_flip, l_stats, l_split)")
     words = 0
@@ -389,10 +390,9 @@ def house_problems(s: dict) -> list[str]:
                 p.append(f'scene {i + 1}: on-screen text too long (keep it 18 characters or fewer): "{t}"')
     lo, hi = WORDS
     if not lo <= words <= hi:
-        p.append(f"total spoken words {words}: keep it between {lo + 5} and {hi - 5} so the Short runs about 30 seconds")
-    t = s.get("title", "")
-    if len(t) > 95 or "#business" not in t:
-        p.append('title: under 90 characters, ending with "#<brand> #business"')
+        p.append(f"total spoken words {words}: keep it between {growth.ASK[0]} and {growth.ASK[1]} so the Short "
+                 "runs 20-25 seconds")
+    p += growth.script_problems(s, FOLLOW_LINE)
     return p
 
 
@@ -481,7 +481,7 @@ def parse_json(text: str) -> dict:
 def system_prompt() -> str:
     bar = (ROOT / "SCRIPT_BAR.md").read_text()
     brief = (ROOT / "WRITER_BRIEF.md").read_text()
-    short = sorted(p for p in SCRIPTS.glob("*.json") if '"tightened"' in p.read_text())   # a ~30 s script, if any
+    short = sorted(p for p in SCRIPTS.glob("*.json") if '"v": 2' in p.read_text())   # a 20-25 s looped script, if any
     example = (short[0] if short else SCRIPTS / "ul003_delta_amex.json").read_text()
     return (f"You write scripts for Unseen Ledger, a faceless YouTube Shorts channel on business secrets for "
             f"business-minded viewers. Reply with one JSON object only: the script.\n\n{brief}\n\n# Quality bar\n{bar}\n\n"

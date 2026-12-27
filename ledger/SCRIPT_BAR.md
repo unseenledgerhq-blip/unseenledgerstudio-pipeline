@@ -13,8 +13,12 @@ make sense to folks while being very interesting".
    the claim ("under 2 cents" for 1.94%, never "2 cents" for 2.4%).
 4. **Sharp, plain lines.** Short lines (about 12 words or fewer), one idea each, no jargon without a plain
    explanation in the same line. If a line doesn't move the story, cut it.
-5. **Strong hook.** The first line is a surprising quote, number or contradiction, said in the first 3 seconds.
+5. **Strong hook.** The first line opens on the number or the twist in its first 3 words, said inside the first
+   second, 10 words or fewer, no warm-up (2026-12-27).
    The hook raises the question; it never answers it. The reveal waits until after the brand line (about second 8).
 6. **Spoken like a person.** Money is written "$1.50" and the engine says "a dollar fifty"; the build fails if
    any spoken line still has a currency sign or a raw decimal. No swoosh or whoosh sound effects.
-7. **About 30 seconds** (75-90 spoken words, 2026-12-24), every on-screen word said in its own scene (rule 23), checks run automatically.
+7. **20-25 seconds** (55-66 spoken words, 2026-12-27), every on-screen word said in its own scene (rule 23), checks run automatically.
+8. **Loops.** After "Follow Unseen Ledger for more." one last line repeats the hook's number or key word and runs
+   back into the first line, so the replay reads as one story.
+9. **Searchable title.** The brand in the first 2 words, 50 characters or fewer before "#<brand> #business".
