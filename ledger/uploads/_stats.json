@@ -1,9 +1,18 @@
 {
- "checked": "2026-12-26 10:24Z",
+ "checked": "2026-12-27 10:25Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 4,
  "videos": {
+  "FHhxu3WzMyg": {
+   "title": "Why You Can't Just Buy a Birkin Bag #hermes #business",
+   "published": "2026-12-26",
+   "privacy": "public",
+   "script": "ul010_hermes_birkin",
+   "views": 25,
+   "likes": 1,
+   "comments": 0
+  },
   "jflu9WnD5Ok": {
    "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
    "published": "2026-12-25",
