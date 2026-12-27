@@ -143,5 +143,6 @@
     "Follow Unseen Ledger for more."
    ]
   }
- ]
+ ],
+ "tighten_tries": 1
 }
