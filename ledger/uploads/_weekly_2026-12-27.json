@@ -1,0 +1,42 @@
+{
+ "tries": 1,
+ "status": "uploaded",
+ "video_id": "Z7Rj99gjvZc",
+ "title": "Closed Sundays, Still Beats McDonald's? + 4 More Hidden Money Moves",
+ "publish_at": "2026-12-27T17:00:00Z",
+ "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=Z7Rj99gjvZc&alt=json&uploadType=media returned \"The authe",
+ "seconds": 292.6,
+ "extras": "fallback",
+ "chapters": [
+  {
+   "video_id": "jflu9WnD5Ok",
+   "title": "Closed Sundays, Still Beats McDonald's?",
+   "views_then": 70,
+   "takeaway": ""
+  },
+  {
+   "video_id": "toTdXrZFBm8",
+   "title": "Why Rolex Makes Fewer Watches on Purpose",
+   "views_then": 39,
+   "takeaway": ""
+  },
+  {
+   "video_id": "FHhxu3WzMyg",
+   "title": "Why You Can't Just Buy a Birkin Bag",
+   "views_then": 26,
+   "takeaway": ""
+  },
+  {
+   "video_id": "W-w7ggz9TmQ",
+   "title": "Google Paid Apple $20 Billion in One Year. Why?",
+   "views_then": 22,
+   "takeaway": ""
+  },
+  {
+   "video_id": "UaXkRHeloyQ",
+   "title": "Amex Paid Delta More Than Delta's Whole Profit",
+   "views_then": 20,
+   "takeaway": ""
+  }
+ ]
+}
