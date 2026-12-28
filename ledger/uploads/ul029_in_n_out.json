@@ -1,0 +1,24 @@
+{
+ "id": "ul029_in_n_out",
+ "video_id": "jN1zRKaZsWA",
+ "channel": [
+  "Unseen Ledger Studio"
+ ],
+ "title": "Why In-N-Out Will Never Franchise #innout #business",
+ "privacy": "private",
+ "made_for_kids": null,
+ "upload_status": "uploaded",
+ "publish_at": "2026-12-28T17:00:00Z",
+ "experiment": {
+  "short": 13,
+  "test_factor": null,
+  "want": {
+   "slot": "12:00",
+   "hook": "number first",
+   "title": "why",
+   "voice": "af_heart"
+  },
+  "publish_et": "12:00",
+  "voice": "af_heart"
+ }
+}
