@@ -1,20 +1,39 @@
 {
- "checked": "2026-12-27 15:16Z",
+ "checked": "2026-12-28 10:43Z",
  "source": "YouTube Data API + YouTube Analytics API",
- "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
+ "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
+ "retention": "ok: 8 videos",
  "subscribers": 4,
  "missing_from_channel": {
-  "TMCofoV6Adw": "ul012_berkshire_float",
+  "jN1zRKaZsWA": "ul029_in_n_out",
   "e-yJ8AT03os": "ul001_costco_hot_dog"
  },
  "videos": {
+  "TMCofoV6Adw": {
+   "title": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business",
+   "published": "2026-12-27",
+   "privacy": "public",
+   "script": "ul012_berkshire_float",
+   "views": 7,
+   "likes": 0,
+   "comments": 0
+  },
+  "Z7Rj99gjvZc": {
+   "title": "Closed Sundays, Still Beats McDonald's? + 4 More Hidden Money Moves",
+   "published": "2026-12-27",
+   "privacy": "public",
+   "script": "",
+   "views": 2,
+   "likes": 1,
+   "comments": 0
+  },
   "DayEBfI4Fe4": {
    "title": "Why Movie Popcorn Costs So Much #movies #business",
    "published": "2026-12-27",
    "privacy": "public",
    "script": "ul011_movie_popcorn",
-   "views": 12,
-   "likes": 1,
+   "views": 19,
+   "likes": 2,
    "comments": 0
   },
   "FHhxu3WzMyg": {
@@ -22,7 +41,7 @@
    "published": "2026-12-26",
    "privacy": "public",
    "script": "ul010_hermes_birkin",
-   "views": 26,
+   "views": 32,
    "likes": 1,
    "comments": 0
   },
@@ -33,7 +52,11 @@
    "script": "ul008_chickfila_sundays",
    "views": 70,
    "likes": 2,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 68.8,
+   "avg_view_s": 36.0,
+   "analytics_views": 70,
+   "subs_gained": 0
   },
   "J9yjTkl1nyY": {
    "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
@@ -42,7 +65,11 @@
    "script": "ul009_visa_network",
    "views": 17,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 54.0,
+   "avg_view_s": 28.0,
+   "analytics_views": 17,
+   "subs_gained": 0
   },
   "W-w7ggz9TmQ": {
    "title": "Google Paid Apple $20 Billion in One Year. Why? #apple #business",
@@ -51,7 +78,11 @@
    "script": "ul006_google_pays_apple",
    "views": 22,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 65.5,
+   "avg_view_s": 33.0,
+   "analytics_views": 22,
+   "subs_gained": 0
   },
   "UaXkRHeloyQ": {
    "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
@@ -60,7 +91,11 @@
    "script": "ul003_delta_amex",
    "views": 20,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 57.2,
+   "avg_view_s": 29.0,
+   "analytics_views": 20,
+   "subs_gained": 0
   },
   "toTdXrZFBm8": {
    "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
@@ -69,7 +104,11 @@
    "script": "ul007_rolex_scarcity",
    "views": 39,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 36.0,
+   "avg_view_s": 18.0,
+   "analytics_views": 39,
+   "subs_gained": 0
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
@@ -78,7 +117,11 @@
    "script": "ul005_starbucks_stored_value",
    "views": 13,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 35.3,
+   "avg_view_s": 19.0,
+   "analytics_views": 13,
+   "subs_gained": 0
   },
   "gjYahdtOyOs": {
    "title": "Why Printer Ink Costs More Than Champagne #hp #business",
@@ -87,7 +130,11 @@
    "script": "ul004_printer_ink",
    "views": 52,
    "likes": 2,
-   "comments": 1
+   "comments": 1,
+   "avg_view_pct": 66.6,
+   "avg_view_s": 36.0,
+   "analytics_views": 52,
+   "subs_gained": 1
   },
   "u3Sp67M_itI": {
    "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
@@ -96,7 +143,11 @@
    "script": "ul002_mcdonalds_real_estate",
    "views": 248,
    "likes": 5,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 41.3,
+   "avg_view_s": 21.0,
+   "analytics_views": 248,
+   "subs_gained": 0
   }
  }
 }

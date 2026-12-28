@@ -145,5 +145,6 @@
    ]
   }
  ],
- "tighten_tries": 1
+ "tighten_tries": 1,
+ "tighten_tries_v2": 1
 }

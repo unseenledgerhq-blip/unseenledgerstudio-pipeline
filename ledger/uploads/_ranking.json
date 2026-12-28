@@ -1,15 +1,15 @@
 {
- "checked": "2026-12-27 15:16Z",
- "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
+ "checked": "2026-12-28 10:43Z",
+ "retention": "ok: 8 videos",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
   "clever business model": {
    "n": 1,
-   "score": 0.77,
+   "score": 0.61,
    "status": "testing",
    "weight": 1,
    "views": 17,
-   "avg_view_pct": null,
+   "avg_view_pct": 54.0,
    "best": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business"
   },
   "giant spending": {
@@ -23,29 +23,29 @@
   },
   "hidden money maker": {
    "n": 3,
-   "score": 0.75,
-   "status": "testing",
-   "weight": 1,
+   "score": 0.81,
+   "status": "dropped",
+   "weight": 0,
    "views": 290,
-   "avg_view_pct": null,
+   "avg_view_pct": 57.2,
    "best": "McDonald's Is Secretly a Landlord #mcdonalds #business"
   },
   "holds your money": {
    "n": 1,
-   "score": 0.43,
+   "score": 0.27,
    "status": "testing",
    "weight": 1,
    "views": 13,
-   "avg_view_pct": null,
+   "avg_view_pct": 35.3,
    "best": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business"
   },
   "less on purpose": {
-   "n": 2,
-   "score": 2.55,
+   "n": 3,
+   "score": 1.52,
    "status": "winner",
    "weight": 3,
-   "views": 109,
-   "avg_view_pct": null,
+   "views": 141,
+   "avg_view_pct": 52.4,
    "best": "Closed Sundays, Still Beats McDonald's? #chickfila #business"
   },
   "margin shock": {
@@ -59,11 +59,11 @@
   },
   "pricing psychology": {
    "n": 1,
-   "score": 2.36,
+   "score": 2.83,
    "status": "testing",
    "weight": 1,
    "views": 52,
-   "avg_view_pct": null,
+   "avg_view_pct": 66.6,
    "best": "Why Printer Ink Costs More Than Champagne #hp #business"
   },
   "sheer scale": {
@@ -85,7 +85,21 @@
    "best": ""
   }
  },
- "set_aside": [],
+ "dropped": {
+  "hidden money maker": {
+   "on": "2026-12-28",
+   "score": 0.81,
+   "n": 3
+  }
+ },
+ "set_aside": [
+  "ul014_pepsi_snacks",
+  "ul016_red_bull_media",
+  "ul021_aws_profit",
+  "ul023_dominos_tech",
+  "ul030_tesla_credits",
+  "ul031_ryanair_fees"
+ ],
  "videos": {
   "u3Sp67M_itI": {
    "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
@@ -93,17 +107,17 @@
    "type": "hidden money maker",
    "views": 248,
    "rel_views": 8.407,
-   "rel_retention": 1.0,
-   "score": 8.407
+   "rel_retention": 0.743,
+   "score": 6.246
   },
   "jflu9WnD5Ok": {
    "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
    "script": "ul008_chickfila_sundays",
    "type": "less on purpose",
    "views": 70,
-   "rel_views": 3.333,
-   "rel_retention": 1.0,
-   "score": 3.333
+   "rel_views": 3.182,
+   "rel_retention": 1.237,
+   "score": 3.936
   },
   "gjYahdtOyOs": {
    "title": "Why Printer Ink Costs More Than Champagne #hp #business",
@@ -111,8 +125,17 @@
    "type": "pricing psychology",
    "views": 52,
    "rel_views": 2.364,
+   "rel_retention": 1.198,
+   "score": 2.832
+  },
+  "FHhxu3WzMyg": {
+   "title": "Why You Can't Just Buy a Birkin Bag #hermes #business",
+   "script": "ul010_hermes_birkin",
+   "type": "less on purpose",
+   "views": 32,
+   "rel_views": 1.524,
    "rel_retention": 1.0,
-   "score": 2.364
+   "score": 1.524
   },
   "toTdXrZFBm8": {
    "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
@@ -120,35 +143,35 @@
    "type": "less on purpose",
    "views": 39,
    "rel_views": 1.773,
-   "rel_retention": 1.0,
-   "score": 1.773
-  },
-  "J9yjTkl1nyY": {
-   "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
-   "script": "ul009_visa_network",
-   "type": "clever business model",
-   "views": 17,
-   "rel_views": 0.773,
-   "rel_retention": 1.0,
-   "score": 0.773
+   "rel_retention": 0.647,
+   "score": 1.147
   },
   "W-w7ggz9TmQ": {
    "title": "Google Paid Apple $20 Billion in One Year. Why? #apple #business",
    "script": "ul006_google_pays_apple",
    "type": "hidden money maker",
    "views": 22,
-   "rel_views": 0.746,
-   "rel_retention": 1.0,
-   "score": 0.746
+   "rel_views": 0.688,
+   "rel_retention": 1.178,
+   "score": 0.81
+  },
+  "J9yjTkl1nyY": {
+   "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
+   "script": "ul009_visa_network",
+   "type": "clever business model",
+   "views": 17,
+   "rel_views": 0.63,
+   "rel_retention": 0.971,
+   "score": 0.612
   },
   "UaXkRHeloyQ": {
    "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
    "script": "ul003_delta_amex",
    "type": "hidden money maker",
    "views": 20,
-   "rel_views": 0.513,
-   "rel_retention": 1.0,
-   "score": 0.513
+   "rel_views": 0.563,
+   "rel_retention": 1.029,
+   "score": 0.579
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
@@ -156,8 +179,8 @@
    "type": "holds your money",
    "views": 13,
    "rel_views": 0.426,
-   "rel_retention": 1.0,
-   "score": 0.426
+   "rel_retention": 0.635,
+   "score": 0.271
   }
  }
 }

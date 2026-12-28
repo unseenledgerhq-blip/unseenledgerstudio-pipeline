@@ -1,7 +1,7 @@
-# Unseen Ledger experiments (updated 2026-12-27, written by ledger/experiments.py)
+# Unseen Ledger experiments (updated 2026-12-28, written by ledger/experiments.py)
 
 View check: **not enough Shorts yet**
-Scored Shorts: 8. Retention: needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)
+Scored Shorts: 9. Retention: ok: 8 videos
 
 ## slot
 | arm | Shorts | median score | status |
@@ -9,48 +9,48 @@ Scored Shorts: 8. Retention: needs re-sign-in: channel key lacks yt-analytics.re
 | 12:00 | 0 | - | untested |
 | 08:00 | 0 | - | untested |
 | 17:00 | 0 | - | untested |
-| 05:00 | 8 | 1.273 | best |
+| 05:00 | 9 | 1.147 | best |
 
 ## length
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | short | 0 | - | untested |
-| medium | 1 | 8.407 | testing |
-| long | 7 | 0.773 | best |
+| medium | 1 | 6.246 | testing |
+| long | 8 | 0.979 | best |
 
 ## hook
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| number first | 4 | 1.438 | best |
+| number first | 4 | 1.705 | best |
 | question | 0 | - | untested |
-| statement | 4 | 1.273 | live |
+| statement | 5 | 1.147 | live |
 
 ## title
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| why | 2 | 2.068 | best |
+| why | 3 | 1.524 | live |
 | how | 0 | - | untested |
-| secretly | 1 | 8.407 | testing |
-| number | 3 | 0.746 | live |
-| other | 2 | 1.923 | live |
+| secretly | 1 | 6.246 | testing |
+| number | 3 | 0.612 | live |
+| other | 2 | 2.257 | best |
 
 ## type
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| clever business model | 1 | 0.773 | testing |
+| clever business model | 1 | 0.612 | testing |
 | giant spending | 0 | - | untested |
-| hidden money maker | 3 | 0.746 | live |
-| holds your money | 1 | 0.426 | testing |
-| less on purpose | 2 | 2.553 | best |
+| hidden money maker | 3 | 0.81 | live |
+| holds your money | 1 | 0.271 | testing |
+| less on purpose | 3 | 1.524 | best |
 | margin shock | 0 | - | untested |
-| pricing psychology | 1 | 2.364 | testing |
+| pricing psychology | 1 | 2.832 | testing |
 | sheer scale | 0 | - | untested |
 | where the cash goes | 0 | - | untested |
 
 ## voice
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| af_heart | 8 | 1.273 | best |
+| af_heart | 9 | 1.147 | best |
 | af_bella | 0 | - | untested |
 
-## Next Short (number 13): best arms -> slot=12:00, hook=number first, title=why, voice=af_heart
+## Next Short (number 14): best arms -> slot=12:00, hook=number first, title=other, voice=af_heart

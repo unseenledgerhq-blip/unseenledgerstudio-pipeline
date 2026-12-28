@@ -1,53 +1,51 @@
 {
- "updated": "2026-12-27T15:16Z",
+ "updated": "2026-12-28T10:43Z",
  "heartbeat": {
-  "updated": "2026-12-27T15:16Z",
+  "updated": "2026-12-28T10:43Z",
   "state": "ok",
-  "last_public": "2026-12-27T10:00Z",
-  "hours_since_last_public": 5.3,
-  "next_scheduled": "2026-12-27T17:00Z",
+  "last_public": "2026-12-27T17:00Z",
+  "hours_since_last_public": 17.7,
+  "next_scheduled": "2026-12-28T17:00Z",
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch unseen_ledger.yml"
  },
  "health": {
-  "score": 90,
+  "score": 100,
   "parts": {
    "posting": 30,
    "key": 15,
    "queue": 15,
    "views": 20,
-   "data": 0,
+   "data": 10,
    "scripts": 10
   },
-  "fixes": [
-   "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission."
-  ],
+  "fixes": [],
   "key": {
    "state": "ok",
    "reason": "key works",
-   "retention": false
+   "retention": true
   },
   "views_change_pct": null
  },
  "revenue": {
   "subscribers": 4,
-  "views_90d": 519,
-  "views_per_day_14d": 37,
+  "views_90d": 541,
+  "views_per_day_14d": 39,
   "subs_per_day_14d": null,
   "goals": [
    {
     "goal": "Fan Funding",
     "subscribers": "4/500",
-    "views_90d": "519/3,000,000",
+    "views_90d": "541/3,000,000",
     "views_pct": 0.02,
-    "days_at_pace": 80911,
+    "days_at_pace": 77620,
     "subs_days_at_pace": null
    },
    {
     "goal": "Shorts ad revenue",
     "subscribers": "4/1000",
-    "views_90d": "519/10,000,000",
+    "views_90d": "541/10,000,000",
     "views_pct": 0.01,
-    "days_at_pace": 269736,
+    "days_at_pace": 258766,
     "subs_days_at_pace": null
    }
   ],
