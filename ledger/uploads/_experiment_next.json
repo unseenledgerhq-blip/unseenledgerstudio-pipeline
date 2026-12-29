@@ -1,10 +1,10 @@
 {
- "short": 14,
- "test_factor": null,
+ "short": 15,
+ "test_factor": "title",
  "want": {
   "slot": "12:00",
-  "hook": "number first",
-  "title": "other",
+  "hook": "statement",
+  "title": "how",
   "voice": "af_heart"
  },
  "publish_et": "12:00",
