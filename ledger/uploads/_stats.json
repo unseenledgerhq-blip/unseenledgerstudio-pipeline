@@ -1,20 +1,30 @@
 {
- "checked": "2026-12-29 10:43Z",
+ "checked": "2026-12-30 03:08Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
- "retention": "ok: 9 videos",
+ "retention": "ok: 12 videos",
  "subscribers": 4,
  "missing_from_channel": {
-  "Ab_fxqjDZ04": "ul018_arm_royalties",
+  "wLGRvbGHhpk": "ul019_planet_fitness",
   "e-yJ8AT03os": "ul001_costco_hot_dog"
  },
+ "gone_videos": {},
  "videos": {
+  "Ab_fxqjDZ04": {
+   "title": "Arm Barely Makes Chips, Yet Earns on Billions #arm #business",
+   "published": "2026-12-29",
+   "privacy": "public",
+   "script": "ul018_arm_royalties",
+   "views": 5,
+   "likes": 0,
+   "comments": 0
+  },
   "jN1zRKaZsWA": {
    "title": "Why In-N-Out Will Never Franchise #innout #business",
    "published": "2026-12-28",
    "privacy": "public",
    "script": "ul029_in_n_out",
-   "views": 11,
+   "views": 13,
    "likes": 0,
    "comments": 1
   },
@@ -23,9 +33,13 @@
    "published": "2026-12-27",
    "privacy": "public",
    "script": "ul012_berkshire_float",
-   "views": 9,
+   "views": 10,
    "likes": 1,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 31.8,
+   "avg_view_s": 18.0,
+   "analytics_views": 7,
+   "subs_gained": 0
   },
   "Z7Rj99gjvZc": {
    "title": "Closed Sundays, Still Beats McDonald's? + 4 More Hidden Money Moves",
@@ -34,7 +48,11 @@
    "script": "",
    "views": 3,
    "likes": 1,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 49.1,
+   "avg_view_s": 143.0,
+   "analytics_views": 2,
+   "subs_gained": 0
   },
   "DayEBfI4Fe4": {
    "title": "Why Movie Popcorn Costs So Much #movies #business",
@@ -43,7 +61,11 @@
    "script": "ul011_movie_popcorn",
    "views": 24,
    "likes": 2,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 43.9,
+   "avg_view_s": 19.0,
+   "analytics_views": 23,
+   "subs_gained": 0
   },
   "FHhxu3WzMyg": {
    "title": "Why You Can't Just Buy a Birkin Bag #hermes #business",
@@ -53,10 +75,22 @@
    "views": 33,
    "likes": 1,
    "comments": 0,
-   "avg_view_pct": 42.3,
-   "avg_view_s": 20.0,
-   "analytics_views": 25,
-   "subs_gained": 0
+   "avg_view_pct": 46.0,
+   "avg_view_s": 22.0,
+   "analytics_views": 32,
+   "subs_gained": 0,
+   "curve10": [
+    0.85,
+    0.69,
+    0.54,
+    0.46,
+    0.46,
+    0.31,
+    0.23,
+    0.23,
+    0.23,
+    0.23
+   ]
   },
   "jflu9WnD5Ok": {
    "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
@@ -69,7 +103,19 @@
    "avg_view_pct": 68.8,
    "avg_view_s": 36.0,
    "analytics_views": 70,
-   "subs_gained": 0
+   "subs_gained": 0,
+   "curve10": [
+    1.13,
+    0.83,
+    0.73,
+    0.6,
+    0.6,
+    0.6,
+    0.57,
+    0.53,
+    0.53,
+    0.47
+   ]
   },
   "J9yjTkl1nyY": {
    "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",

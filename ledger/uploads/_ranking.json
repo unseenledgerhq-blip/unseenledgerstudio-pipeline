@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-29 10:43Z",
- "retention": "ok: 9 videos",
+ "checked": "2026-12-30 03:08Z",
+ "retention": "ok: 12 videos",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
   "clever business model": {
    "n": 1,
-   "score": 0.74,
+   "score": 0.91,
    "status": "testing",
    "weight": 1,
    "views": 17,
@@ -23,7 +23,7 @@
   },
   "hidden money maker": {
    "n": 3,
-   "score": 1.11,
+   "score": 1.31,
    "status": "dropped",
    "weight": 0,
    "views": 290,
@@ -32,20 +32,20 @@
   },
   "holds your money": {
    "n": 2,
-   "score": 0.33,
+   "score": 0.31,
    "status": "testing",
    "weight": 1,
-   "views": 22,
-   "avg_view_pct": 35.3,
-   "best": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business"
+   "views": 23,
+   "avg_view_pct": 33.5,
+   "best": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business"
   },
   "less on purpose": {
-   "n": 3,
-   "score": 1.23,
+   "n": 4,
+   "score": 1.52,
    "status": "winner",
    "weight": 3,
-   "views": 142,
-   "avg_view_pct": 42.3,
+   "views": 155,
+   "avg_view_pct": 46.0,
    "best": "Closed Sundays, Still Beats McDonald's? #chickfila #business"
   },
   "margin shock": {
@@ -59,11 +59,11 @@
   },
   "pricing psychology": {
    "n": 2,
-   "score": 2.0,
+   "score": 2.3,
    "status": "winner",
    "weight": 3,
    "views": 76,
-   "avg_view_pct": 66.6,
+   "avg_view_pct": 55.2,
    "best": "Why Printer Ink Costs More Than Champagne #hp #business"
   },
   "sheer scale": {
@@ -107,17 +107,17 @@
    "type": "hidden money maker",
    "views": 248,
    "rel_views": 8.407,
-   "rel_retention": 0.765,
-   "score": 6.431
+   "rel_retention": 0.898,
+   "score": 7.549
   },
   "jflu9WnD5Ok": {
    "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
    "script": "ul008_chickfila_sundays",
    "type": "less on purpose",
    "views": 70,
-   "rel_views": 3.182,
-   "rel_retention": 1.274,
-   "score": 4.054
+   "rel_views": 3.333,
+   "rel_retention": 1.496,
+   "score": 4.986
   },
   "gjYahdtOyOs": {
    "title": "Why Printer Ink Costs More Than Champagne #hp #business",
@@ -125,17 +125,17 @@
    "type": "pricing psychology",
    "views": 52,
    "rel_views": 2.364,
-   "rel_retention": 1.233,
-   "score": 2.915
+   "rel_retention": 1.448,
+   "score": 3.423
   },
   "FHhxu3WzMyg": {
    "title": "Why You Can't Just Buy a Birkin Bag #hermes #business",
    "script": "ul010_hermes_birkin",
    "type": "less on purpose",
    "views": 33,
-   "rel_views": 1.571,
-   "rel_retention": 0.783,
-   "score": 1.23
+   "rel_views": 1.65,
+   "rel_retention": 1.0,
+   "score": 1.65
   },
   "toTdXrZFBm8": {
    "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
@@ -143,8 +143,8 @@
    "type": "less on purpose",
    "views": 39,
    "rel_views": 1.773,
-   "rel_retention": 0.667,
-   "score": 1.183
+   "rel_retention": 0.783,
+   "score": 1.388
   },
   "W-w7ggz9TmQ": {
    "title": "Google Paid Apple $20 Billion in One Year. Why? #apple #business",
@@ -152,26 +152,26 @@
    "type": "hidden money maker",
    "views": 22,
    "rel_views": 0.917,
-   "rel_retention": 1.213,
-   "score": 1.112
+   "rel_retention": 1.424,
+   "score": 1.306
   },
   "DayEBfI4Fe4": {
    "title": "Why Movie Popcorn Costs So Much #movies #business",
    "script": "ul011_movie_popcorn",
    "type": "pricing psychology",
    "views": 24,
-   "rel_views": 1.091,
-   "rel_retention": 1.0,
-   "score": 1.091
+   "rel_views": 1.231,
+   "rel_retention": 0.954,
+   "score": 1.174
   },
   "J9yjTkl1nyY": {
    "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
    "script": "ul009_visa_network",
    "type": "clever business model",
    "views": 17,
-   "rel_views": 0.739,
-   "rel_retention": 1.0,
-   "score": 0.739
+   "rel_views": 0.773,
+   "rel_retention": 1.174,
+   "score": 0.908
   },
   "UaXkRHeloyQ": {
    "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
@@ -179,17 +179,17 @@
    "type": "hidden money maker",
    "views": 20,
    "rel_views": 0.556,
-   "rel_retention": 1.059,
-   "score": 0.589
+   "rel_retention": 1.243,
+   "score": 0.691
   },
-  "TMCofoV6Adw": {
-   "title": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business",
-   "script": "ul012_berkshire_float",
-   "type": "holds your money",
-   "views": 9,
-   "rel_views": 0.375,
+  "jN1zRKaZsWA": {
+   "title": "Why In-N-Out Will Never Franchise #innout #business",
+   "script": "ul029_in_n_out",
+   "type": "less on purpose",
+   "views": 13,
+   "rel_views": 0.542,
    "rel_retention": 1.0,
-   "score": 0.375
+   "score": 0.542
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
@@ -197,8 +197,17 @@
    "type": "holds your money",
    "views": 13,
    "rel_views": 0.426,
-   "rel_retention": 0.654,
-   "score": 0.279
+   "rel_retention": 0.767,
+   "score": 0.327
+  },
+  "TMCofoV6Adw": {
+   "title": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business",
+   "script": "ul012_berkshire_float",
+   "type": "holds your money",
+   "views": 10,
+   "rel_views": 0.435,
+   "rel_retention": 0.691,
+   "score": 0.301
   }
  }
 }
