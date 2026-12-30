@@ -14,7 +14,7 @@ from scenes import SceneTime  # noqa: E402
 from topics import ledger as L  # noqa: E402
 from topics import iso  # noqa: E402
 
-V2 = ["ul017_ikea_maze", "ul019_planet_fitness", "ul001_costco_hot_dog"]
+V2 = ["ul017_ikea_maze", "ul001_costco_hot_dog"]   # ul019 posted Dec 30 under the earlier 95-word limit
 
 
 def load(stem):
@@ -158,3 +158,17 @@ def test_scorer_check_and_calibration_math():
     cal = {"ours": [{"id": "w", "views": 500}, {"id": "f", "views": 2}], "anchors": [{"id": "z", "views": 10 ** 7}]}
     res = calibrate.measure(cal, {"r": {"w": 8, "f": 3, "z": 9}})
     assert res["auc"] == 1.0 and res["anchors"] == 1.0 and res["trusted"]
+
+
+def test_voice_check_flags_rushed_narration():
+    import numpy as np
+    import voice
+    sr = 24000
+    burst = lambda s: np.full(int(sr * s), 0.3, np.float32)          # noqa: E731
+    gap = lambda s: np.zeros(int(sr * s), np.float32)                 # noqa: E731
+    natural = np.concatenate([burst(3.0), gap(0.35), burst(3.0), gap(0.35), burst(3.0)])
+    ok = voice.check(natural, sr, words=24, sentences=3)
+    assert not ok["problems"] and ok["pauses"] == 2
+    rushed = np.concatenate([burst(4.0), gap(0.1), burst(4.0)])
+    bad = voice.check(rushed, sr, words=30, sentences=3)
+    assert any("too fast" in p for p in bad["problems"]) and any("pauses" in p for p in bad["problems"])

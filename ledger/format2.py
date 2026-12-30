@@ -16,7 +16,7 @@ import re
 import flow
 import gates
 
-WORDS = (45, 95)              # spoken words: about 20-30 s with Kokoro af_heart
+WORDS = (45, 85)              # spoken words: about 25-31 s at the natural pace (voice.py), owner Dec 30
 MAX_S = 32.0                  # rendered length cap (gate.py)
 TITLE_MAX = 50
 BANNED_LINES = ("this is unseen ledger", "follow unseen ledger", "did you know", "here's", "today we")

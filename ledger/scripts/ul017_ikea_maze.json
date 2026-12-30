@@ -716,6 +716,7 @@
    ],
    "q": "WHY IS IKEA A MAZE?",
    "nocap": true,
+   "frame0": true,
    "lines": [
     "Why is IKEA built like a maze?"
    ],
@@ -843,7 +844,7 @@
     1.6
    ],
    "lines": [
-    "The one long path walks you past every room they've set up, so you see everything."
+    "One long path walks you past every room. So you see it all."
    ],
    "hi": [
     "every"
@@ -875,12 +876,12 @@
     {
      "do": "glow",
      "id": "sofa2",
-     "say": "set"
+     "say": "see"
     },
     {
      "do": "emote",
      "who": "you",
-     "say": "everything",
+     "say": "all",
      "face": "happy"
     }
    ]
@@ -893,7 +894,7 @@
     1.8
    ],
    "lines": [
-    "An architecture professor says it's so confusing, you can't easily go back for something you passed."
+    "An architecture professor says it's so confusing, you can't go back for something you passed."
    ],
    "hi": [
     "confusing",

@@ -3,7 +3,7 @@ channel, and safe to run again on an existing one).
 
   python universal_rules/install_rules.py <channel_repo_path>
 
-It copies UNIVERSAL_RULES.md and the shared code (gates, flow, steady, frames, calibrate, scorer_check) into
+It copies UNIVERSAL_RULES.md and the shared code (gates, flow, steady, frames, voice, calibrate, scorer_check) into
 <repo>/rules/, creates an empty rules/gate_scores.json, and adds the universal rules section to <repo>/AGENTS.md
 once per version (v1 then v2; it never removes text). Safe to run again, before or after the v1 pack."""
 from __future__ import annotations
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FILES = ("UNIVERSAL_RULES.md", "gates.py", "flow.py", "steady.py", "frames.py", "calibrate.py", "scorer_check.py")
+FILES = ("UNIVERSAL_RULES.md", "gates.py", "flow.py", "steady.py", "frames.py", "voice.py", "calibrate.py", "scorer_check.py")
 MARK = "<!-- universal-rules v2 -->"
 
 
