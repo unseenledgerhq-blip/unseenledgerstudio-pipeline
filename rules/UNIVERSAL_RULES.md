@@ -63,6 +63,12 @@ After posting, a free daily job compares the scores with real views.
 
 ## 5. Sound
 - Natural AI narrator. No swoosh sound effects.
+- Natural pace, never rushed (owner, Dec 30: "Not too slow, not too fast, the right balance. Natural."): the voice
+  at its own pace or a touch slower (Kokoro 0.95), never sped up to fit a time. Each sentence on its own breath
+  with a real pause after it (about 0.4 s after a full stop, 0.5 s after a question, a short one at a comma) and a
+  breath before the aha line. A script that runs long is trimmed, not sped up; long sentences are split so the
+  voice can breathe. `rules/voice.py` fails narration outside 2.2-2.85 words a second or without a pause at most
+  sentence breaks.
 - Shorts: no background music. Long videos: music only on the intro, outro and short section transitions,
   never under the narrator; enticing but never jarring.
 

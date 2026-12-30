@@ -12,6 +12,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import time
@@ -63,13 +64,29 @@ def utterances(lines: list[str]) -> list[list[int]]:
     return groups
 
 
+MAX_SPEED = 0.95         # natural pace for af_heart; 1.1 sounded rushed (owner, Dec 30)
+AHA_BEAT = 0.35         # extra breath before the aha line
+
+
+def clauses(text: str) -> list[str]:
+    """A spoken line split into sentences and at commas, colons and dashes, each said on its own breath."""
+    out = []
+    for sent in tts.split_sentences(text):
+        out += [p.strip() for p in re.split(r"(?<=[:,])\s+|\s+(?:—|--)\s+", sent) if p.strip()]
+    return out or [text]
+
+
 def pause_after(text: str) -> float:
     """A person's pause: longer after a question or a full stop than after a colon or a cut-off line."""
     t = text.rstrip().rstrip("\"')")
     if t.endswith("?"):
-        return 0.42
+        return 0.50
     if t.endswith(("!", ".", "\u2026")):
-        return 0.30
+        return 0.42
+    if t.endswith(":"):
+        return 0.26
+    if t.endswith(","):
+        return 0.18
     return 0.16
 
 
@@ -77,9 +94,17 @@ def narrate(script: dict, cache: Path, spoken_log: list | None = None):
     cache.mkdir(parents=True, exist_ok=True)
     scenes, pieces, t = [], [], 0.0
     nar = script.get("narrator") or {}             # per-Short narrator (voice test); default is the channel voice
-    n_engine, n_voice, n_speed = nar.get("tts"), nar.get("voice"), nar.get("speed")   # speed: format v2 1.1
+    n_engine, n_voice, n_speed = nar.get("tts"), nar.get("voice"), nar.get("speed")
+    # owner Dec 30: "Not too slow, not too fast, the right balance. Natural." Never faster than the voice's own
+    # pace; a long script is trimmed, never sped up (voice.py checks the words per second after narration)
+    n_speed = min(float(n_speed or tts.SPEED), MAX_SPEED)
+    aha = (script.get("story") or {}).get("aha")
+    line_no = 0
     for sc in script["scenes"]:
         lead, tail = sc.get("lead", 0.10), sc.get("tail", 0.22)
+        if isinstance(aha, int) and line_no <= aha < line_no + len(sc["lines"]):
+            lead += AHA_BEAT                       # a breath before the aha line, so it lands
+        line_no += len(sc["lines"])
         start, cur = t, lead
         starts, durs = [0.0] * len(sc["lines"]), [0.0] * len(sc["lines"])
         last_pause = 0.0
@@ -90,14 +115,19 @@ def narrate(script: dict, cache: Path, spoken_log: list | None = None):
                 raise SystemExit(f"speech check: {tts.speech_problems(said)} in {said!r}")
             if spoken_log is not None:
                 spoken_log.append(said)
-            key = hashlib.sha1(f"{n_voice or tts.VOICE}|{n_engine}|{tts.EDGE_VOICE}|{tts.SPEED}|{os.environ.get("SHORTS_TTS", tts.ENGINE)}|{n_speed or ''}|{said}".encode()).hexdigest()[:16]
-            f = cache / f"{key}.npy"
-            if f.exists():
-                a = np.load(f)
-            else:
-                a = (tts.say(text, voice=n_voice, engine=n_engine, speed=n_speed) if n_voice
-                     else tts.say(text, speed=n_speed))
-                np.save(f, a)
+            parts = []
+            for part in clauses(text):               # each sentence on its own breath, with a real pause after it
+                key = hashlib.sha1(f"{n_voice or tts.VOICE}|{n_engine}|{tts.EDGE_VOICE}|{tts.SPEED}|{os.environ.get("SHORTS_TTS", tts.ENGINE)}|{n_speed}|{tts.speakable(part)}".encode()).hexdigest()[:16]
+                f = cache / f"{key}.npy"
+                if f.exists():
+                    a = np.load(f)
+                else:
+                    a = (tts.say(part, voice=n_voice, engine=n_engine, speed=n_speed) if n_voice
+                         else tts.say(part, speed=n_speed))
+                    np.save(f, a)
+                parts.append(a)
+                parts.append(np.zeros(int(SR * pause_after(part)), np.float32))
+            a = np.concatenate(parts[:-1])
             d = len(a) / SR
             pieces.append((start + cur, a))
             weights = [len(sc["lines"][i]) + 4 for i in grp]          # time inside a sentence, shared by letters
@@ -497,6 +527,14 @@ def main():
     env = talk_envelope(voice, n_frames)
     chunks = caption_chunks(scenes)
     print(f"narration done: {total:.1f}s, {n_frames} frames ({time.time() - t0:.0f}s)", flush=True)
+    import voice as voice_check                     # natural pace with real pauses (owner Dec 30)
+    said = " ".join(spoken)
+    vc = voice_check.check(voice, SR, len(said.split()), max(1, len(re.findall(r"[.!?]", said))))
+    (out / "voice.json").write_text(json.dumps(vc, indent=1, default=float))
+    print(f"voice: {vc['wps']} words a second, {vc['pauses']} pauses", flush=True)
+    if vc["problems"] and not a.layout_check:
+        print(f"VOICE PROBLEM: {vc['problems'][0]}", flush=True)
+        sys.exit(3)
     sync_report = sync_pass(scenes, chunks, env, script, n_frames)
     (out / "sync.json").write_text(json.dumps(sync_report, indent=1))
     print(f"rule 23 sync: {'passed' if sync_report['passed'] else 'FAILED'} {sync_report['problems'][:3]}", flush=True)

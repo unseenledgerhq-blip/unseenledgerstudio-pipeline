@@ -374,6 +374,7 @@
    ],
    "q": "COSTCO HOT DOG: STILL $1.50?",
    "nocap": true,
+   "frame0": true,
    "lines": [
     "Why is Costco's hot dog still $1.50?"
    ],
@@ -414,7 +415,7 @@
     1.6
    ],
    "lines": [
-    "With inflation, it'd be $4.40 today."
+    "With inflation, it'd be $4.40."
    ],
    "hi": [
     "$4.40"
@@ -443,7 +444,7 @@
     1.75
    ],
    "lines": [
-    "Costco's CEO told its co-founder: we're losing money on these."
+    "Its CEO told the co-founder: we're losing money."
    ],
    "hi": [
     "losing"
@@ -556,7 +557,7 @@
     1.6
    ],
    "lines": [
-    "How can it afford that? Costco makes almost nothing on what it sells."
+    "How? Costco makes almost nothing on what it sells."
    ],
    "hi": [
     "almost",
@@ -673,7 +674,7 @@
     1.5
    ],
    "lines": [
-    "And 9 in 10 pay again every year."
+    "And 9 in 10 renew every year."
    ],
    "hi": [
     "9",
@@ -707,12 +708,12 @@
     {
      "do": "glow",
      "id": "msign",
-     "say": "again"
+     "say": "renew"
     },
     {
      "do": "note",
-     "text": "9 IN 10 PAY AGAIN",
-     "say": "again",
+     "text": "9 IN 10 RENEW",
+     "say": "renew",
      "style": "answer",
      "who": "clerk"
     }
