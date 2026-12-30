@@ -677,6 +677,12 @@ def refresh_ranking() -> list[Path]:
         extra = experiments.main()
     except Exception as e:                                   # noqa: BLE001
         log("experiments skipped:", e)
+    try:                       # stage 8: predicted script scores against real views (ledger/scorer_check.py)
+        import scorer_check
+        scorer_check.main()
+        extra.append(scorer_check.OUT)
+    except Exception as e:                                   # noqa: BLE001
+        log("scorer check skipped:", e)
     try:                       # heartbeat, health score with its fixes, revenue progress (ledger/health.py)
         import health
         extra += health.main()

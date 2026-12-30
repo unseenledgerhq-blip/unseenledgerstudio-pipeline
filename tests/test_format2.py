@@ -142,3 +142,19 @@ def test_world_keeps_building_across_scenes():
 def test_render_rule_in_repo_doc():
     doc = (ROOT.parent / "AGENTS.md").read_text()
     assert "2160x3840" in doc and "3840x2160" in doc and "useVideoConfig" in doc
+
+
+def test_scorer_check_and_calibration_math():
+    import datetime as dt
+    import calibrate
+    import scorer_check
+    stats = {"videos": {f"v{i}": {"script": f"s{i}", "published": "2026-12-01", "views": v}
+                        for i, v in enumerate((10, 50, 200, 900, 5))}}
+    scores = {"topic": {f"s{i}": {"reviewers": {"a": {"overall": o}, "b": {"overall": o + 0.5}}}
+                        for i, o in enumerate((5, 6, 7, 8, 4))}}
+    rows = scorer_check.pairs(stats, scores, dt.date(2026, 12, 30))
+    assert len(rows) == 5 and scorer_check.agreement(rows) == 1.0          # higher score, more views: agrees
+    assert calibrate.auc([8, 9], [3, 4]) == 1.0 and calibrate.auc([3], [8]) == 0.0
+    cal = {"ours": [{"id": "w", "views": 500}, {"id": "f", "views": 2}], "anchors": [{"id": "z", "views": 10 ** 7}]}
+    res = calibrate.measure(cal, {"r": {"w": 8, "f": 3, "z": 9}})
+    assert res["auc"] == 1.0 and res["anchors"] == 1.0 and res["trusted"]
