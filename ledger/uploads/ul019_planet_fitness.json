@@ -1,0 +1,23 @@
+{
+ "id": "ul019_planet_fitness",
+ "video_id": "wLGRvbGHhpk",
+ "channel": [
+  "Unseen Ledger Studio"
+ ],
+ "title": "How Is Planet Fitness So Cheap?",
+ "privacy": "public",
+ "made_for_kids": null,
+ "upload_status": "uploaded",
+ "experiment": {
+  "short": 15,
+  "test_factor": "title",
+  "want": {
+   "slot": "12:00",
+   "hook": "statement",
+   "title": "how",
+   "voice": "af_heart"
+  },
+  "publish_et": "12:00",
+  "voice": "af_heart"
+ }
+}
