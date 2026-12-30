@@ -13,12 +13,15 @@ from __future__ import annotations
 
 import re
 
-WORDS = (45, 80)              # spoken words: about 20-30 s with Kokoro af_heart
+import flow
+import gates
+
+WORDS = (45, 95)              # spoken words: about 20-30 s with Kokoro af_heart
 MAX_S = 32.0                  # rendered length cap (gate.py)
 TITLE_MAX = 50
 BANNED_LINES = ("this is unseen ledger", "follow unseen ledger", "did you know", "here's", "today we")
 V2_PAINTERS = {"l_iso"}
-REVIEW_PASS = 8.0             # 2 independent reviewers, lowest score; the owner's Gus pass mark (2026-12-28)
+REVIEW_PASS = gates.PASS               # 2 independent reviewers, lowest score; the owner's Gus pass mark (2026-12-28)
 
 
 def spoken_words(s: dict) -> int:
@@ -69,16 +72,20 @@ def check(s: dict) -> list[str]:
         p.append("a scene where nobody acts: every scene needs the characters doing what is said")
     if not s.get("sources"):
         p.append("no sources")
-    rv = s.get("review") or {}
-    if not s.get("owner_ok") and float(rv.get("score") or 0) < REVIEW_PASS:
-        p.append(f"review score {rv.get('score')} is under the {REVIEW_PASS:g} pass mark: held until it is raised "
-                 'or the owner says to post it ("owner_ok": true)')
+    if s.get("hold"):                                  # the owner rejected it: never posts, whatever its score
+        p.append(f"held: {s['hold']}")
+    p += flow.structure(s)                             # the story flow shared with Gus Asks Why
+    if not s.get("owner_ok"):                          # the owner can post a Short himself ("owner_ok": true)
+        for fn, label in ((gates.topic, "gate 1, the script"), (gates.video, "gate 2, the video")):
+            good, why = fn(s)
+            if not good:
+                p.append(f"review {label}: {why}")
     return p
 
 
 def structure(s: dict) -> list[str]:
-    """Every format rule except the review score (used by tests and while a script is being improved)."""
-    return [x for x in check(s) if not x.startswith("review score")]
+    """Every format rule except the two review gates and a hold (used by tests and while a script is being improved)."""
+    return [x for x in check(s) if not x.startswith(("review ", "held:"))]
 
 
 def ok(s: dict) -> bool:

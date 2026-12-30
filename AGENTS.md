@@ -43,11 +43,50 @@ it, so you reduce the number of reruns."
    why it can't get there). No render before that.
 4. Build the script JSON exactly from the approved storyboard, render once at low resolution (two renders at
    most), check the frames against the storyboard, then have the reviewers score the render.
-5. A Short posts only when the render's review score passes `format2.REVIEW_PASS` (8/10) or the owner says so
-   (`"owner_ok": true`). Scores live in the script's `"review"` field.
+5. A Short posts only when both gates in `ledger/gates.py` pass (below) or the owner says so (`"owner_ok": true`).
+   A script the owner rejected carries `"hold"` and never posts until it is rewritten and the hold is removed.
 6. Never delete a Short people are watching: `shorts/upload_short.py` keeps any video at 100+ views when
    replacing or cleaning up (the Costco Short was lost this way). `ledger/stats.py` keeps the analytics of
    videos no longer on the channel under `gone_videos`.
+
+## Shared with Gus Asks Why: the story flow and the two gates (owner 2026-12-30)
+"Is it not a universal rule? ... in my other channel, Gus asks why, it is already set up correctly ... make sure
+it's perfectly aligned." These rules are the same as blobbyworldllc-lab/gus-asks-why-pipeline (AGENTS.md,
+topics/flow.py, topics/gates.py, topics/RUBRIC.md, codeart/steady.py). Change them in both repos together.
+
+**The story (every Short, `ledger/flow.py` story_ok).** The owner: "How should it explain? ... And then here is the
+aha idea behind it. It should build up correctly, cohesively." Each script carries a `story` map:
+1. `question`: the question a viewer already wonders, in line 0 or 1, with a "?".
+2. `tension`: why it seems impossible or wrong.
+3. `how`: how it works, built step by step; every line follows from the one before.
+4. `aha`: the idea that flips how you see it.
+5. `number`: one checked number, written in digits, that is in a fact's claim.
+6. `payoff`: the last line, the answer that closes the loop back to the question. Never a dangling "remember:".
+No quote dumps, no name without saying who they are (CEO, co-founder, professor: tag them on screen), no list of
+numbers, no jargon a 12-year-old wouldn't know. Every fact is `facts: [{claim, source(http)}]`.
+
+**The place (`world.place`, rubric line `place`).** "It looks like an office building": a viewer must know the
+real place in 1 second from the drawing alone. Warehouse club: steel pallet racks to the roof, cardboard cases
+on pallets, flatbed carts, a red food-court counter under a "HOT DOG + SODA $1.50" board, a store-name sign.
+Flat-pack store: blue walls with a yellow band, one winding path with floor arrows, showroom rooms, marketplace
+bins. Budget gym: purple walls with a yellow band, rows of treadmills with belts and screens, purple front desk.
+Use the brand's colours and a plain-text name sign; never copy a logo.
+
+**Gate 1, the script, before any render (`ledger/gates.py`, scores in `ledger/gate_scores.json`).** Two
+independent reviewers score every line of `TOPIC_RUBRIC` 0-10: topic_potential, hook, what, number, how,
+interesting, clarity, dialogue (sounds like a real person, each line follows the last), payoff_loop, storyboard
+(every line acted on screen, matching its words at that moment), place, cold_open. `cold_open` comes only from a
+third, blind reviewer who sees just the first 5 seconds (six frames and the words said). Pass: every reviewer
+overall >= 8 and every line >= 7.5; a missing line fails. A score counts only for the exact lines it was given.
+Reviewers score the read-aloud script and the storyboard frames together; aim for 9.5.
+
+**Gate 2, the video, after one render of that exact script.** Two reviewers score `VIDEO_RUBRIC`: hook,
+acting_motion, steady_camera, clarity, pacing, voice_sound, payoff_loop, title_frame0, place. Same pass mark.
+
+**Steady camera (`ledger/steady.py`, from Gus).** A scene opens on its own framing (a cut); inside a scene the
+camera only pushes or pans slowly. make_short checks the place camera of every frame before drawing and fails
+on a jump, shake, bounce or zoom punch. Never an action twice (`flow.storyboard_ok`). Title: one plain
+Why/How/What question ending in "?", no emoji, no hashtags.
 
 ## Owner's universal render rule (2026-12-29, every channel, every video)
 - Long videos: Remotion composition `MainVideo` at 4K 3840x2160 (16:9), 30 or 60 fps, text inside the TV safe

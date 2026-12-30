@@ -188,7 +188,8 @@ def _init(scenes, chunks, env, script=None):
         load_topic(script)
 
 
-def render_frame(i: int):
+def scene_time(i: int):
+    """Which scene frame i is in, and its SceneTime (no drawing)."""
     T = i / FPS
     scenes = _G["scenes"]
     k = 0
@@ -203,11 +204,29 @@ def render_frame(i: int):
     env = _G["env"]
     st = SceneTime(t=t, dur=sc["dur"], sent=sent, sp=min(1, max(0, (t - s0) / max(sd, 0.1))), sstart=sc["sstart"],
                    talk=float(env[min(i, len(env) - 1)]), T=T, sc=sc)
+    return k, sc, st
+
+
+def steady_problems(n_frames: int) -> list:
+    """Steady camera (shared with Gus Asks Why): the place camera of every frame, checked before any drawing."""
+    import steady
+    from topics import iso
+    frames = []
+    for i in range(n_frames):
+        k, sc, st = scene_time(i)
+        if sc["painter"] == "l_iso":
+            frames.append((i, k, st))
+    return steady.check(iso.cam_track(frames)) if frames else []
+
+
+def render_frame(i: int):
+    T = i / FPS
+    k, sc, st = scene_time(i)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = SafeContext(surf)
     c.set_antialias(cairo.ANTIALIAS_BEST)
     PAINTERS[sc["painter"]](c, st)
-    for ch in _G["chunks"]:
+    for ch in ([] if sc.get("_hide_cap") else _G["chunks"]):
         if ch["t0"] <= T < ch["t1"]:
             caption(c, ch["words"], H * ch["y"], pop=(T - ch["t0"]) / 0.16, hi=ch["hi"])
             break
@@ -484,9 +503,13 @@ def main():
     timeline = [{"painter": s["painter"], "start": round(s["start"], 2), "dur": round(s["dur"], 2),
                  "lines": s["lines"]} for s in scenes]
     (out / "timeline.json").write_text(json.dumps(timeline, indent=1))
+    _init(scenes, chunks, env, script)
+    shaky = steady_problems(n_frames)
+    if shaky:
+        print(f"STEADY CAMERA PROBLEM: {shaky[0]}", flush=True)
+        sys.exit(3)
     if a.layout_check:
         from layout import LayoutError
-        _init(scenes, chunks, env, script)
         for i in range(0, n_frames, 3):
             try:
                 render_frame(i)
@@ -507,11 +530,16 @@ def main():
                             "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
     cues = []
     with Pool(a.workers, initializer=_init, initargs=(scenes, chunks, env, script)) as pool:
-        for i, (data, cc) in enumerate(pool.imap(render_frame, range(n_frames), chunksize=6)):
-            enc.stdin.write(data)
-            cues.extend(cc)
-            if i % 150 == 0:
-                print(f"frame {i}/{n_frames} ({time.time() - t0:.0f}s)", flush=True)
+        try:
+            for i, (data, cc) in enumerate(pool.imap(render_frame, range(n_frames), chunksize=6)):
+                enc.stdin.write(data)
+                cues.extend(cc)
+                if i % 150 == 0:
+                    print(f"frame {i}/{n_frames} ({time.time() - t0:.0f}s)", flush=True)
+        except Exception as e:        # a worker error must end the run, not hang it in Pool.terminate
+            print(f"RENDER FAILED: {e}", flush=True)
+            enc.kill()
+            os._exit(3)
     enc.stdin.close()
     enc.wait()
     audio = mix(voice, total, scenes, cues, out)

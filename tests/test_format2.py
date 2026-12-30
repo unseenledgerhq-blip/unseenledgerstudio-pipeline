@@ -14,7 +14,7 @@ from scenes import SceneTime  # noqa: E402
 from topics import ledger as L  # noqa: E402
 from topics import iso  # noqa: E402
 
-V2 = ["ul017_ikea_maze", "ul019_planet_fitness"]
+V2 = ["ul017_ikea_maze", "ul019_planet_fitness", "ul001_costco_hot_dog"]
 
 
 def load(stem):
@@ -26,13 +26,46 @@ def test_v2_scripts_pass_the_gate():
         assert format2.structure(load(stem)) == [], stem
 
 
-def test_review_score_holds_a_weak_short():
+def test_review_gates_hold_a_weak_short():
+    import gates
     s = load("ul017_ikea_maze")
     s.pop("owner_ok", None)
-    s["review"] = {"score": 6}
-    assert any(x.startswith("review score") for x in format2.check(s))
-    s["review"] = {"score": 8.5}
-    assert format2.check(s) == []
+    s.pop("hold", None)
+    items = {k: 9 for k in gates.TOPIC_RUBRIC}
+    good = {"topic": {s["id"]: {"lines_hash": gates.lines_hash(s), "reviewers": {
+        "a": {"overall": 9, "items": items}, "b": {"overall": 9, "items": items}}}}, "video": {}}
+    assert gates.topic(s, good)[0]
+    weak = copy.deepcopy(good)
+    weak["topic"][s["id"]]["reviewers"]["b"]["items"] = dict(items, dialogue=7)
+    assert not gates.topic(s, weak)[0]                       # one weak line fails, whatever the overall
+    changed = copy.deepcopy(s)
+    changed["scenes"][1]["lines"] = ["Something else entirely."]
+    assert not gates.topic(changed, good)[0]                 # a score is only for the exact lines it was given
+    assert not gates.video(s, good)[0]                       # no video review yet
+    assert any(x.startswith("review gate") for x in format2.check(s))
+    s["hold"] = "owner rejected"
+    assert any(x.startswith("held:") for x in format2.check(s))
+
+
+def test_story_flow_catches_a_broken_story():
+    import flow
+    s = load("ul001_costco_hot_dog")
+    assert flow.story_ok(s) == []
+    bad = copy.deepcopy(s)
+    bad["scenes"][-1]["lines"] = ["So next time you grab that hot dog, remember:"]
+    assert any("dangles" in p for p in flow.story_ok(bad))
+    nofacts = dict(s, facts=[])
+    assert flow.facts_ok(nofacts)
+    emoji = dict(s, title="Why Costco's Hot Dog Is Still $1.50 \U0001F914")
+    assert flow.title_ok(emoji)
+
+
+def test_steady_camera_catches_a_punch():
+    import steady
+    calm = [(f, 0, [("iso", 180 * (1 + 0.0005 * f), 500 + f * 2.0, 900.0)]) for f in range(60)]
+    assert steady.check(calm) == []
+    punch = [(f, 0, [("iso", 180 * (1.0 if f < 30 else 1.3), 500.0, 900.0)]) for f in range(60)]
+    assert steady.check(punch)
 
 
 def test_old_scripts_are_parked():
