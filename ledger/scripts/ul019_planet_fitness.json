@@ -8,96 +8,210 @@
   "voice": "af_heart",
   "speed": 1.1
  },
- "title": "Why Is Planet Fitness So Cheap? 🤔",
- "description": "One club averages over 7,000 members, but most clubs hold around 300 people at once. The gym is built for the members who don't come.",
+ "title": "How Is Planet Fitness So Cheap?",
+ "description": "The average Planet Fitness has over 7,000 members, but its gyms only hold about 300 at once.",
  "tags": [
   "planet fitness",
+  "gym",
   "gym membership",
-  "cheap gym",
   "business",
   "money",
   "shorts"
  ],
  "sources": [
-  "Planet Fitness Q4 and FY2025 results: 'approximately 20.8 million' members; 2,896 clubs system-wide at year-end",
-  "Members per club = 20.8M / 2,896 = 7,182 (over 7,000)",
-  "NPR, 30 Dec 2014: 'Most of its gyms can hold around 300 people.'; 'Planet Fitness can do this because it knows that members won't show up.'",
-  "CBS News, 9 May 2024: Classic Card '$10 it had been priced at since 1998' rising to '$15 per month' for new members; Black Card tier is where 'more than 60%' of members join",
-  "Years at $10 = 2024 - 1998 = 26",
-  "At most 300 / 7,182 = 4.2% of a club's members fit inside at once, so most are not there at any moment"
+  "https://www.cbsnews.com/news/planet-fitness-raises-membership-fee-for-first-time-since-1998",
+  "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000009/plntq42025pressreleaseex991.htm",
+  "https://www.npr.org/sections/money/2014/12/30/373996649/why-we-sign-up-for-gym-memberships"
+ ],
+ "facts": [
+  {
+   "claim": "CBS News, May 2024: the Classic Card, $10 a month since 1998, rose to $15 per month for new members",
+   "source": "https://www.cbsnews.com/news/planet-fitness-raises-membership-fee-for-first-time-since-1998"
+  },
+  {
+   "claim": "Planet Fitness FY2025: about 20.8 million members and 2,896 clubs, an average of 7,182 members per club (over 7,000)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000009/plntq42025pressreleaseex991.htm"
+  },
+  {
+   "claim": "NPR Planet Money, Dec 30 2014: 'Most of its gyms can hold around 300 people' (a tenth of 7,000 = 700, more than 300); 'Planet Fitness can do this because it knows that members won't show up' (300 at once, 2014 figure)",
+   "source": "https://www.npr.org/sections/money/2014/12/30/373996649/why-we-sign-up-for-gym-memberships"
+  }
  ],
  "story_type": "store tricks",
- "review": {
-  "score": 6,
-  "by": "2 independent reviewer agents",
-  "date": "2026-12-30",
-  "notes": "6/10 and 6.5/10 (Dec 30 round 4: 300-inside vs rest-outside picture, shorter $10 beat)"
+ "story": {
+  "question": 0,
+  "tension": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "how": [
+   5
+  ],
+  "aha": 6,
+  "number": 2,
+  "payoff": 7,
+  "loop": true
  },
+ "hold": "owner rejected the dialogue and scenes (Dec 30); rewrite before it can post",
  "world": {
+  "place": "Planet Fitness-style budget gym: purple walls with a yellow band, rows of purple treadmills, a purple front desk",
   "floor": {
    "w": 12,
-   "d": 12,
-   "wall_h": 2.4
+   "d": 13,
+   "wall_h": 2.6,
+   "wall": "pfpurple",
+   "color": "lilac",
+   "bands": [
+    [
+     "pfyellow",
+     1.9,
+     2.25
+    ]
+   ]
   },
   "walls": true,
   "props": [
    {
-    "id": "tm1",
+    "id": "tm01.2",
     "kind": "treadmill",
-    "x": 1.6,
+    "x": 1.2,
+    "y": 1.4,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm03.0",
+    "kind": "treadmill",
+    "x": 3.0,
+    "y": 1.4,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm04.8",
+    "kind": "treadmill",
+    "x": 4.8,
+    "y": 1.4,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm06.6",
+    "kind": "treadmill",
+    "x": 6.6,
+    "y": 1.4,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm11.2",
+    "kind": "treadmill",
+    "x": 1.2,
     "y": 2.8,
     "w": 1.4,
     "d": 0.7,
-    "color": "purple"
+    "color": "pfpurple"
    },
    {
-    "id": "tm2",
+    "id": "tm13.0",
     "kind": "treadmill",
-    "x": 1.6,
-    "y": 4.1,
+    "x": 3.0,
+    "y": 2.8,
     "w": 1.4,
     "d": 0.7,
-    "color": "purple"
+    "color": "pfpurple"
    },
    {
-    "id": "tm3",
+    "id": "tm14.8",
     "kind": "treadmill",
-    "x": 1.6,
-    "y": 5.4,
+    "x": 4.8,
+    "y": 2.8,
     "w": 1.4,
     "d": 0.7,
-    "color": "purple"
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm16.6",
+    "kind": "treadmill",
+    "x": 6.6,
+    "y": 2.8,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm21.2",
+    "kind": "treadmill",
+    "x": 1.2,
+    "y": 4.2,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm23.0",
+    "kind": "treadmill",
+    "x": 3.0,
+    "y": 4.2,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm24.8",
+    "kind": "treadmill",
+    "x": 4.8,
+    "y": 4.2,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
+   },
+   {
+    "id": "tm26.6",
+    "kind": "treadmill",
+    "x": 6.6,
+    "y": 4.2,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "pfpurple"
    },
    {
     "kind": "rack",
-    "x": 5.2,
-    "y": 0.6,
+    "x": 9.0,
+    "y": 1.0,
     "w": 0.8,
-    "d": 2.4,
+    "d": 2.6,
     "h": 1.0
    },
    {
-    "kind": "rack",
-    "x": 0.3,
-    "y": 7.0,
-    "w": 0.7,
-    "d": 1.4,
-    "h": 1.0
+    "kind": "box",
+    "x": 9.0,
+    "y": 4.2,
+    "w": 1.6,
+    "d": 1.0,
+    "h": 0.5,
+    "color": "pfyellow"
    },
    {
     "id": "desk",
     "kind": "counter",
-    "x": 6.6,
-    "y": 6.2,
+    "x": 7.0,
+    "y": 6.4,
     "w": 0.8,
     "d": 1.8,
-    "h": 0.9,
-    "color": "purple"
+    "h": 1.0,
+    "color": "pfpurple"
    },
    {
     "kind": "plant",
-    "x": 7.8,
-    "y": 1.0,
+    "x": 10.6,
+    "y": 6.0,
     "w": 0.6,
     "d": 0.6,
     "h": 1.1
@@ -108,8 +222,8 @@
     "y": 8.7,
     "w": 1.0,
     "d": 0.25,
-    "h": 0.55,
-    "color": "teal"
+    "h": 1.0,
+    "color": "pfpurple"
    },
    {
     "kind": "box",
@@ -117,8 +231,8 @@
     "y": 8.7,
     "w": 1.0,
     "d": 0.25,
-    "h": 0.55,
-    "color": "teal"
+    "h": 1.0,
+    "color": "pfpurple"
    },
    {
     "kind": "box",
@@ -126,8 +240,8 @@
     "y": 8.7,
     "w": 1.0,
     "d": 0.25,
-    "h": 0.55,
-    "color": "teal"
+    "h": 1.0,
+    "color": "pfpurple"
    },
    {
     "kind": "box",
@@ -135,8 +249,8 @@
     "y": 8.7,
     "w": 1.0,
     "d": 0.25,
-    "h": 0.55,
-    "color": "teal"
+    "h": 1.0,
+    "color": "pfpurple"
    },
    {
     "kind": "box",
@@ -144,8 +258,8 @@
     "y": 8.7,
     "w": 1.0,
     "d": 0.25,
-    "h": 0.55,
-    "color": "teal"
+    "h": 1.0,
+    "color": "pfpurple"
    },
    {
     "kind": "box",
@@ -153,8 +267,8 @@
     "y": 8.7,
     "w": 1.0,
     "d": 0.25,
-    "h": 0.55,
-    "color": "teal"
+    "h": 1.0,
+    "color": "pfpurple"
    },
    {
     "kind": "box",
@@ -162,73 +276,129 @@
     "y": 8.7,
     "w": 1.0,
     "d": 0.25,
-    "h": 0.55,
-    "color": "teal"
+    "h": 1.0,
+    "color": "pfpurple"
    },
    {
     "kind": "box",
+    "x": 7.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 1.0,
+    "color": "pfpurple"
+   },
+   {
+    "kind": "box",
+    "x": 9.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 1.0,
+    "color": "pfpurple"
+   },
+   {
+    "kind": "box",
+    "x": 10.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 1.0,
+    "color": "pfpurple"
+   },
+   {
+    "kind": "box",
+    "x": 11.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 1.0,
+    "color": "pfpurple"
+   },
+   {
+    "kind": "house",
+    "x": 1.0,
+    "y": 10.6,
+    "w": 1.5,
+    "d": 1.5,
+    "h": 1.1,
+    "id": "home1.0",
+    "hidden": true
+   },
+   {
+    "kind": "house",
+    "x": 3.4,
+    "y": 11.2,
+    "w": 1.5,
+    "d": 1.5,
+    "h": 1.1,
+    "id": "home3.4",
+    "hidden": true
+   },
+   {
+    "kind": "house",
+    "x": 10.2,
+    "y": 10.6,
+    "w": 1.5,
+    "d": 1.5,
+    "h": 1.1,
+    "id": "home10.2",
+    "hidden": true
+   },
+   {
+    "id": "price",
+    "kind": "tag",
+    "text": "$15 A MONTH",
+    "x": 7.4,
+    "y": 7.2,
+    "z": 2.3,
+    "size": 0.36,
+    "color": "pfyellow",
+    "hidden": true
+   },
+   {
+    "id": "door",
+    "kind": "door",
     "x": 8.0,
     "y": 8.7,
     "w": 1.0,
     "d": 0.25,
-    "h": 0.55,
-    "color": "teal"
-   },
-   {
-    "kind": "arrow",
-    "x": 7.5,
-    "y": 9.6,
-    "w": 0.8,
-    "dir": [
-     0,
-     -1
-    ]
-   },
-   {
-    "id": "home1",
-    "kind": "sofa",
-    "x": 11.0,
-    "y": 9.0,
-    "w": 0.9,
-    "d": 1.6,
-    "h": 0.9,
-    "color": "orange"
+    "h": 1.0,
+    "color": "pfyellow"
    }
   ],
   "actors": {
    "you": {
-    "x": 2.2,
+    "x": 3.7,
     "y": 3.15,
-    "shirt": "yellow",
+    "shirt": "pfyellow",
     "hair": "brown",
     "skin": "skin2",
     "dir": 1
    },
    "m2": {
-    "x": 2.2,
-    "y": 5.75,
+    "x": 1.9,
+    "y": 4.55,
     "shirt": "teal",
     "hair": "black",
     "skin": "skin3",
     "dir": 1
    },
    "m3": {
-    "x": 4.6,
-    "y": 1.8,
+    "x": 5.5,
+    "y": 1.75,
     "shirt": "red",
     "hair": "blond",
     "skin": "skin1",
     "dir": 1
    },
    "staff": {
-    "x": 7.0,
-    "y": 7.4,
-    "shirt": "purple",
+    "x": 7.9,
+    "y": 7.3,
+    "shirt": "pfpurple",
     "hair": "black",
     "skin": "skin1",
-    "dir": -1,
-    "role": "boss",
-    "hidden": true
+    "dir": -1
    }
   }
  },
@@ -236,81 +406,38 @@
   {
    "painter": "l_iso",
    "cam": [
-    3.6,
-    6.9,
-    0.92
+    3.8,
+    3.4,
+    1.7
    ],
-   "q": "7,000 MEMBERS. ROOM FOR 300.",
+   "q": "HOW IS PLANET FITNESS SO CHEAP?",
+   "nocap": true,
    "lines": [
-    "Over 7,000 members. Room for around 300.",
-    "That's the average Planet Fitness club."
-   ],
-   "hi": [
-    "7,000",
-    "300"
+    "How is Planet Fitness so cheap?"
    ],
    "beats": [
     {
      "do": "jog",
      "who": "you",
-     "at": 0
+     "at": 0.0,
+     "dur": 3.0
     },
     {
      "do": "jog",
      "who": "m2",
-     "at": 0
-    },
-    {
-     "do": "crowd",
-     "id": "members",
      "at": 0.0,
-     "x": 2.2,
-     "y": 9.3,
-     "cols": 6,
-     "rows": 4,
-     "gap": 0.6,
-     "dir": -1,
-     "lit": 1,
-     "scale": 0.6,
-     "leave_to": [
-      9.8,
-      10.8
-     ]
+     "dur": 3.0
     },
     {
-     "do": "glow",
-     "id": "tm1",
-     "say": "room"
+     "do": "jog",
+     "who": "m3",
+     "at": 0.0,
+     "dur": 3.0
     },
-    {
-     "do": "glow",
-     "id": "tm2",
-     "say": "room"
-    },
-    {
-     "do": "glow",
-     "id": "tm3",
-     "say": "300"
-    }
-   ]
-  },
-  {
-   "painter": "l_iso",
-   "cam": {
-    "on": "you",
-    "zoom": 2.1
-   },
-   "lines": [
-    "So how is it this cheap?"
-   ],
-   "hi": [
-    "cheap"
-   ],
-   "beats": [
     {
      "do": "emote",
      "who": "you",
-     "say": "how",
+     "say": "cheap",
      "face": "confused",
      "mark": "?"
     }
@@ -319,48 +446,152 @@
   {
    "painter": "l_iso",
    "cam": [
-    3.8,
-    9.4,
-    1.15
+    6.6,
+    6.6,
+    1.6
    ],
    "lines": [
-    "Only about 1 in 24 members fits inside at once."
+    "A basic membership costs just $15 a month."
    ],
    "hi": [
-    "24"
+    "$15"
    ],
    "beats": [
     {
-     "do": "dim",
-     "id": "members",
-     "say": "1"
+     "do": "show",
+     "id": "price",
+     "say": "$15",
+     "swell": true
     },
     {
-     "do": "note",
-     "text": "1 IN 24 FITS",
-     "say": "24",
-     "style": "big",
-     "sy": 0.17
-    },
-    {
-     "do": "cam",
-     "say": "inside",
-     "x": 3.0,
-     "y": 6.6,
-     "zoom": 1.0,
-     "dur": 0.9
+     "do": "emote",
+     "who": "staff",
+     "say": "membership",
+     "face": "happy"
     }
    ]
   },
   {
    "painter": "l_iso",
    "cam": [
-    5.8,
-    8.6,
-    0.95
+    7.0,
+    10.4,
+    1.15
    ],
    "lines": [
-    "As NPR put it, it knows members won't show up."
+    "The average Planet Fitness has over 7,000 members."
+   ],
+   "hi": [
+    "7,000"
+   ],
+   "beats": [
+    {
+     "do": "crowd",
+     "id": "members",
+     "at": 0.0,
+     "x": 2.0,
+     "y": 9.4,
+     "cols": 12,
+     "rows": 4,
+     "gap": 0.55,
+     "dir": -1,
+     "scale": 0.55
+    },
+    {
+     "do": "note",
+     "text": "OVER 7,000 MEMBERS",
+     "say": "7,000",
+     "style": "big",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.0,
+    5.0,
+    1.05
+   ],
+   "lines": [
+    "But NPR found most of its gyms only fit about 300 people at once."
+   ],
+   "hi": [
+    "300"
+   ],
+   "beats": [
+    {
+     "do": "crowd",
+     "id": "inside",
+     "say": "fit",
+     "x": 1.4,
+     "y": 5.6,
+     "cols": 6,
+     "rows": 2,
+     "gap": 0.6,
+     "dir": 1,
+     "scale": 0.55,
+     "scene_only": true
+    },
+    {
+     "do": "glow",
+     "id": "door",
+     "say": "fit"
+    },
+    {
+     "do": "note",
+     "text": "ONLY ABOUT 300 AT ONCE",
+     "say": "300",
+     "style": "big",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    7.6,
+    9.4,
+    1.35
+   ],
+   "lines": [
+    "So if just a tenth came at the same time, that's 700 people for 300 spots."
+   ],
+   "hi": [
+    "700"
+   ],
+   "beats": [
+    {
+     "do": "xmark",
+     "say": "spots",
+     "x": 8.5,
+     "y": 9.6
+    },
+    {
+     "do": "note",
+     "text": "700 PEOPLE, 300 SPOTS",
+     "say": "700",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "emote",
+     "who": "staff",
+     "say": "came",
+     "face": "surprised",
+     "mark": "!"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    7.0,
+    10.0,
+    1.15
+   ],
+   "lines": [
+    "Planet Fitness knows lots of members won't show up."
    ],
    "hi": [
     "won't"
@@ -369,70 +600,12 @@
     {
      "do": "leave",
      "id": "members",
-     "say": "NPR"
-    },
-    {
-     "do": "note",
-     "text": "MEMBERS WON'T SHOW UP",
-     "say": "members",
-     "style": "big",
-     "sy": 0.17
-    },
-    {
-     "do": "cam",
-     "say": "won't",
-     "x": 8.4,
-     "y": 9.4,
-     "zoom": 1.35,
-     "dur": 0.9
-    }
-   ]
-  },
-  {
-   "painter": "l_iso",
-   "cam": [
-    5.0,
-    5.0,
-    2.4
-   ],
-   "lines": [
-    "Its basic plan was $10 a month from 1998 to 2024."
-   ],
-   "hi": [
-    "$10"
-   ],
-   "beats": [
-    {
-     "do": "enter",
-     "who": "staff",
-     "at": 0.05
-    },
-    {
-     "do": "note",
-     "text": "$10 A MONTH",
-     "say": "$10",
-     "style": "big",
-     "sy": 0.17
-    },
-    {
-     "do": "note",
-     "text": "1998 TO 2024",
-     "say": "1998",
-     "style": "note",
-     "sy": 0.26
-    },
-    {
-     "do": "cam",
-     "say": "1998",
-     "x": 5.6,
-     "y": 6.2,
-     "zoom": 1.6,
-     "dur": 0.9
+     "say": "won't"
     },
     {
      "do": "emote",
      "who": "staff",
-     "say": "month",
+     "say": "knows",
      "face": "happy"
     }
    ]
@@ -440,81 +613,94 @@
   {
    "painter": "l_iso",
    "cam": [
-    8.4,
-    9.2,
-    1.1
+    6.4,
+    8.6,
+    1.15
    ],
    "lines": [
-    "The no-shows pay for the gym."
+    "Members who stay home still pay, and their money covers the ones who come."
    ],
    "hi": [
-    "no-shows"
+    "pay"
    ],
    "beats": [
     {
+     "do": "show",
+     "id": "home1.0",
+     "say": "home"
+    },
+    {
+     "do": "show",
+     "id": "home3.4",
+     "say": "home"
+    },
+    {
+     "do": "show",
+     "id": "home10.2",
+     "say": "stay"
+    },
+    {
      "do": "coins",
-     "say": "no-shows",
+     "say": "pay",
      "path": [
       [
-       10.3,
-       11.2
-      ],
-      [
-       9.0,
-       9.6
-      ],
-      [
-       7.6,
-       8.4
+       3.6,
+       11.6
       ],
       [
        7.0,
+       10.2
+      ],
+      [
+       8.4,
+       8.4
+      ],
+      [
+       7.4,
        7.2
       ]
      ],
-     "n": 16
+     "n": 14
     },
     {
-     "do": "note",
-     "text": "THE NO-SHOWS PAY",
-     "say": "pay",
-     "style": "answer",
-     "sy": 0.17
+     "do": "emote",
+     "who": "staff",
+     "say": "come",
+     "face": "happy",
+     "mark": "!"
     }
    ]
   },
   {
    "painter": "l_iso",
    "cam": [
-    6.0,
-    7.0,
-    1.0
+    3.8,
+    3.4,
+    1.7
    ],
    "lines": [
-    "So next time your gym feels empty, remember:"
+    "That's how it stays so cheap. And if your gym feels empty, that's the plan working."
    ],
    "hi": [
     "empty"
    ],
    "beats": [
     {
-     "do": "cam",
-     "say": "next",
-     "x": 3.6,
-     "y": 6.9,
-     "zoom": 0.92,
-     "dur": 1.2
-    },
-    {
      "do": "jog",
      "who": "you",
-     "say": "gym"
+     "at": 0.0,
+     "dur": 9.0
     },
     {
      "do": "emote",
      "who": "you",
      "say": "empty",
      "face": "happy"
+    },
+    {
+     "do": "glow",
+     "id": "tm11.2",
+     "say": "plan"
     }
    ]
   }

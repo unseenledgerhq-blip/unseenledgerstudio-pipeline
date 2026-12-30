@@ -1,0 +1,131 @@
+{
+ "topic": {
+  "ul019_planet_fitness": {
+   "lines_hash": "7bfe4df47b1790f6",
+   "date": "2026-12-30",
+   "rubric": "v3-ledger",
+   "note": "round 5; cold_open from the blind reviewer (7.5), as Gus scores it",
+   "reviewers": {
+    "panel-a": {
+     "overall": 8.3,
+     "items": {
+      "topic_potential": 9,
+      "hook": 8,
+      "what": 8.5,
+      "number": 9,
+      "how": 7.5,
+      "interesting": 8.5,
+      "clarity": 8.5,
+      "dialogue": 8.5,
+      "payoff_loop": 8.5,
+      "storyboard": 8,
+      "place": 8.5,
+      "cold_open": 7.5
+     }
+    },
+    "panel-b": {
+     "overall": 8.1,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.5,
+      "what": 8.5,
+      "number": 7.5,
+      "how": 8.5,
+      "interesting": 8.5,
+      "clarity": 8,
+      "dialogue": 8,
+      "payoff_loop": 8.5,
+      "storyboard": 7.5,
+      "place": 8,
+      "cold_open": 7.5
+     }
+    }
+   }
+  },
+  "ul001_costco_hot_dog": {
+   "lines_hash": "dfa34cb3a9350b6b",
+   "date": "2026-12-30",
+   "rubric": "v3-ledger",
+   "note": "round 6; fails: how 7, cold_open 6.5 (blind). Fix next: split line 5 and act 'almost nothing on what it sells' at a till; add the renewal step; CEO faces the co-founder",
+   "reviewers": {
+    "panel-a": {
+     "overall": 7.8,
+     "items": {
+      "topic_potential": 9,
+      "hook": 9,
+      "what": 8.5,
+      "number": 8.5,
+      "how": 7,
+      "interesting": 8.5,
+      "clarity": 7.5,
+      "dialogue": 8,
+      "payoff_loop": 8,
+      "storyboard": 7.5,
+      "place": 7.5,
+      "cold_open": 6.5
+     }
+    },
+    "panel-b": {
+     "overall": 7.5,
+     "items": {
+      "topic_potential": 9,
+      "hook": 8,
+      "what": 8,
+      "number": 8,
+      "how": 7,
+      "interesting": 7.5,
+      "clarity": 7,
+      "dialogue": 7.5,
+      "payoff_loop": 7.5,
+      "storyboard": 7,
+      "place": 8,
+      "cold_open": 6.5
+     }
+    }
+   }
+  },
+  "ul017_ikea_maze": {
+   "lines_hash": "cec05e419876c364",
+   "date": "2026-12-30",
+   "rubric": "v3-ledger",
+   "note": "round 6; fails: storyboard 7 (panel-b). Fix next: X over the way back, not a chair; bag and cart visibly filling next to a short list",
+   "reviewers": {
+    "panel-a": {
+     "overall": 8.2,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.5,
+      "what": 8,
+      "number": 7.5,
+      "how": 8.5,
+      "interesting": 8,
+      "clarity": 8.5,
+      "dialogue": 8.5,
+      "payoff_loop": 8.5,
+      "storyboard": 8,
+      "place": 8,
+      "cold_open": 8
+     }
+    },
+    "panel-b": {
+     "overall": 7.5,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8,
+      "what": 8,
+      "number": 7.5,
+      "how": 7.5,
+      "interesting": 8,
+      "clarity": 8,
+      "dialogue": 8,
+      "payoff_loop": 8,
+      "storyboard": 7,
+      "place": 7.5,
+      "cold_open": 8
+     }
+    }
+   }
+  }
+ },
+ "video": {}
+}

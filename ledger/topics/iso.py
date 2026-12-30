@@ -61,12 +61,15 @@ PAL = {
     "brown": (0.45, 0.30, 0.20), "black": (0.18, 0.17, 0.20), "navy": (0.16, 0.22, 0.42),
     "skin1": (0.98, 0.80, 0.66), "skin2": (0.85, 0.62, 0.45), "skin3": (0.55, 0.38, 0.27),
     "blond": (0.95, 0.80, 0.42),
+    "concrete": (0.80, 0.80, 0.78), "steel": (0.86, 0.88, 0.90), "ikeablue": (0.10, 0.32, 0.63),
+    "pfpurple": (0.45, 0.22, 0.62), "pfyellow": (1.0, 0.84, 0.12), "lilac": (0.80, 0.72, 0.90),
 }
 FLOOR = (0.93, 0.86, 0.74)
 WALL_L, WALL_R = (0.80, 0.88, 0.95), (0.70, 0.80, 0.90)
 SKY_T, SKY_B = (0.99, 0.95, 0.88), (0.98, 0.86, 0.72)
 WALK_SPEED = 2.4            # world units per second
 LAND = 0.10                 # a move starts this long before its word
+FPS = 30
 CAM_EASE = 0.8              # seconds to glide from the last scene's framing to this one's
 TEXT_EVENTS = ("note",)
 
@@ -109,18 +112,36 @@ def cam_target(ev, cur, state):
     return [ev.get("x", cur[0]), ev.get("y", cur[1]), ev.get("zoom", cur[2])]
 
 
+def _origin(cur):
+    cam = Cam(*cur)
+    return cam.ox - (cam.cx - cam.cy) * 0.866 * cam.u, cam.oy - (cam.cx + cam.cy) * 0.5 * cam.u, cam.u
+
+
+def steady_dur(a, b, d):
+    """The shortest eased move from framing a to b that steady.py allows (a slow push or pan, never a punch)."""
+    import steady
+    x0, y0, u0 = _origin(a)
+    x1, y1, u1 = _origin(b)
+    dz = abs(math.log(max(u1, 1e-6) / max(u0, 1e-6)))
+    dxy = max(abs(x1 - x0), abs(y1 - y0))
+    f = 1.35                                           # margin: the eased path is not a straight line
+    need = max(1.5 * dz / steady.MAX_DK, 1.5 * dxy / steady.MAX_DXY,
+               math.sqrt(6 * dz / steady.MAX_AK), math.sqrt(6 * dxy / steady.MAX_AXY)) * f / FPS
+    return max(d, need)
+
+
 def cam_at(st, prev, here, moves, state=None):
-    """Glide from the previous scene's framing to this one's, then any cam beats in this scene (eased)."""
-    k = ease(clamp(st.t / CAM_EASE))
+    """A scene opens on its own framing (a clean cut, never a whip), then any cam beats move it slowly (eased,
+    stretched to what steady.py allows), with a slow steady push over the scene."""
     if isinstance(here, dict):
         here = cam_target(here, list(prev), state)
-    cur = [lerp(a, b, k) for a, b in zip(prev, here)]
+    cur = list(here)
     for t0, ev in moves:
-        d = ev.get("dur", 0.9)
+        tgt = cam_target(ev, cur, state)
+        d = steady_dur(cur, tgt, ev.get("dur", 0.9))
         k = ease(clamp((st.t - t0) / d))
         if k <= 0:
             continue
-        tgt = cam_target(ev, cur, state)
         cur = [lerp(a, b, k) for a, b in zip(cur, tgt)]
     drift = 1 + 0.025 * ease(clamp(st.t / max(st.dur, 0.1)))   # a slow steady push, never a punch
     return Cam(cur[0], cur[1], cur[2] * drift)
@@ -196,12 +217,76 @@ def products(c, cam, pr, side, rows=3):
             fill_stroke(c, q, cols[(seed + i * 3 + r * 5) % len(cols)], cam.u * 0.02)
 
 
-def prop(c, cam, pr, glow=0.0):
+def prop(c, cam, pr, glow=0.0, vis=1.0):
     k = pr.get("kind", "box")
+    if vis <= 0:
+        return
     x, y = pr["x"], pr["y"]
     w, d, h = pr.get("w", 1), pr.get("d", 1), pr.get("h", 1)
     base = col(pr.get("color"), "wood")
-    if k == "shelf":
+    if k == "pallet_rack":                             # warehouse club racking: steel uprights, orange beams, pallets
+        levels = pr.get("levels", 3)
+        up = col("blue")
+        for ux in (0.0, w - 0.08):
+            for uy in (0.0, d - 0.08):
+                iso_box(c, cam, x + ux, y + uy, 0.08, 0.08, h, up, lw=cam.u * 0.025)
+        cardboard = (0.80, 0.62, 0.40)
+        wrap = [(0.80, 0.62, 0.40), (0.95, 0.95, 0.97), (0.86, 0.30, 0.26), (0.30, 0.52, 0.82), (0.98, 0.82, 0.30)]
+        seed = int(abs(x * 5 + y * 11))
+        for lv in range(levels):
+            z = h * lv / levels
+            iso_box(c, cam, x, y, w, d, 0.07, col("orange"), z=z + (0.02 if lv else 0), lw=cam.u * 0.025)
+            n = max(1, int(w / 0.9))
+            for i in range(n):                         # a pallet with a shrink-wrapped stack of bulk boxes
+                px0 = x + 0.06 + i * (w - 0.12) / n
+                pw = (w - 0.12) / n - 0.06
+                iso_box(c, cam, px0, y + 0.08, pw, d - 0.16, 0.06, (0.72, 0.55, 0.36), z=z + 0.07, lw=cam.u * 0.02)
+                bh = (h / levels - 0.28) / 2              # two layers of cardboard cases, a few bulk packs
+                for j in range(2):
+                    colr = cardboard if (seed + lv + i + j) % 3 else wrap[(seed + lv * 2 + i) % len(wrap)]
+                    for q_ in range(2):
+                        iso_box(c, cam, px0 + 0.04 + q_ * (pw - 0.08) / 2, y + 0.12, (pw - 0.08) / 2 - 0.02,
+                                d - 0.24, bh - 0.02, colr, z=z + 0.13 + j * bh, lw=cam.u * 0.02)
+        iso_box(c, cam, x, y, w, d, 0.07, col("orange"), z=h - 0.07, lw=cam.u * 0.025)
+    elif k == "house":                                 # a little home (where the no-shows are, on the couch)
+        iso_box(c, cam, x, y, w, d, h, col(pr.get("color"), "cream"), glow=glow)
+        top = h + w * 0.45
+        fill_stroke(c, [cam.p(x, y, h), cam.p(x + w, y, h), cam.p(x + w, y + d / 2, top), cam.p(x, y + d / 2, top)],
+                    col("red"), cam.u * 0.035)
+        fill_stroke(c, [cam.p(x, y + d / 2, top), cam.p(x + w, y + d / 2, top), cam.p(x + w, y + d, h),
+                        cam.p(x, y + d, h)], shade(col("red"), 0.85), cam.u * 0.035)
+        fill_stroke(c, [cam.p(x + w, y + d * 0.3, h * 0.45), cam.p(x + w, y + d * 0.7, h * 0.45),
+                        cam.p(x + w, y + d * 0.7, h * 0.85), cam.p(x + w, y + d * 0.3, h * 0.85)],
+                    col("yellow"), cam.u * 0.025)
+    elif k == "flatcart":                              # flatbed cart with a few bulk packs on it
+        iso_box(c, cam, x, y, w, d, 0.12, col("grey"), z=0.12, glow=glow)
+        iso_box(c, cam, x, y + d * 0.05, 0.05, 0.05, 1.0, col("grey"), lw=cam.u * 0.02)     # a tall U handle
+        iso_box(c, cam, x, y + d * 0.9, 0.05, 0.05, 1.0, col("grey"), lw=cam.u * 0.02)
+        iso_box(c, cam, x, y + d * 0.05, 0.05, d * 0.9, 0.05, col("grey"), z=0.95, lw=cam.u * 0.02)
+        iso_box(c, cam, x + w * 0.25, y + d * 0.15, w * 0.4, d * 0.7, 0.35, (0.80, 0.62, 0.40), z=0.24)
+        iso_box(c, cam, x + w * 0.3, y + d * 0.25, w * 0.3, d * 0.5, 0.25, (0.95, 0.95, 0.97), z=0.59)
+    elif k == "table":                                 # food court table with a red umbrella pole
+        iso_box(c, cam, x + w * 0.45, y + d * 0.45, w * 0.1, d * 0.1, 0.7, col("grey"))
+        iso_box(c, cam, x, y, w, d, 0.06, col("red"), z=0.7, glow=glow)
+    elif k == "bag":                                   # the big blue flat-pack shopping bag
+        iso_box(c, cam, x, y, w, d, h, col("blue"), glow=glow)
+        iso_box(c, cam, x, y + d * 0.2, w, d * 0.08, h * 0.35, col("yellow"), z=h)
+        iso_box(c, cam, x, y + d * 0.72, w, d * 0.08, h * 0.35, col("yellow"), z=h)
+    elif k == "board":                                 # a menu board on posts: big words that read on a phone
+        px, py = cam.p(x, y, pr.get("z", 2.6))
+        size = cam.u * pr.get("size", 0.32)
+        lines = pr["text"].split("|")
+        wd = max(text_size(c, ln, size, "Black").x_advance for ln in lines) + size * 1.2
+        ht = size * (1.5 * len(lines) + 0.6)
+        rrect(c, px - wd / 2, py - ht / 2, wd, ht, size * 0.3)
+        soft(c, col(pr.get("color"), "red"), py - ht / 2, py + ht / 2)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(cam.u * 0.04)
+        c.stroke()
+        for i, ln in enumerate(lines):
+            text(c, ln, px, py - ht / 2 + size * (1.45 + 1.5 * i), size, fill=WHITE, stroke=None, sw=0, weight="Black")
+    elif k == "shelf":
         iso_box(c, cam, x, y, w, d, h, base, glow=glow)
         products(c, cam, pr, "L")
         products(c, cam, pr, "R")
@@ -234,11 +319,20 @@ def prop(c, cam, pr, glow=0.0):
             c.set_source_rgb(*INK)
             c.set_line_width(cam.u * 0.04)
             c.stroke()
-    elif k == "treadmill":                               # belt, posts and a console
+    elif k == "treadmill":                               # belt, posts and a console with a screen
         iso_box(c, cam, x, y, w, d, 0.18, col("black"), glow=glow)
+        c.set_source_rgba(1, 1, 1, 0.5)
+        c.set_line_width(cam.u * 0.02)
+        for i in range(1, 6):
+            c.move_to(*cam.p(x + w * 0.75 * i / 6, y + d * 0.12, 0.18))
+            c.line_to(*cam.p(x + w * 0.75 * i / 6, y + d * 0.88, 0.18))
+        c.stroke()
         iso_box(c, cam, x + w * 0.82, y + d * 0.1, w * 0.06, d * 0.08, 0.95, col("grey"))
         iso_box(c, cam, x + w * 0.82, y + d * 0.82, w * 0.06, d * 0.08, 0.95, col("grey"))
         iso_box(c, cam, x + w * 0.78, y + d * 0.05, w * 0.2, d * 0.9, 0.16, base, z=0.95)
+        q = [cam.p(x + w * 0.8, y + d * 0.25, 1.13), cam.p(x + w * 0.8, y + d * 0.75, 1.13),
+             cam.p(x + w * 0.8, y + d * 0.75, 1.45), cam.p(x + w * 0.8, y + d * 0.25, 1.45)]
+        fill_stroke(c, q, (0.35, 0.75, 0.95), cam.u * 0.025)
     elif k == "rack":                                    # dumbbell rack
         iso_box(c, cam, x, y, w, d, h * 0.55, col("grey"), glow=glow)
         for i in range(max(2, int(d * 3))):
@@ -246,6 +340,35 @@ def prop(c, cam, pr, glow=0.0):
             c.arc(px, py, cam.u * 0.1, 0, 2 * math.pi)
             c.set_source_rgb(*col("black"))
             c.fill()
+    elif k in ("sign", "tag"):                           # a hanging sign or a price tag with words on it
+        px, py = cam.p(x, y, pr.get("z", 2.2))
+        size = cam.u * pr.get("size", 0.42)
+        e = text_size(c, pr["text"], size, "Black")
+        pw, ph = e.x_advance + size * 1.0, size * 1.6
+        k2 = back_out(clamp(vis)) * (1 + 0.25 * pr.get("_swell", 0.0))
+        c.save()
+        c.translate(px, py)
+        c.scale(k2, k2)
+        if k == "sign":
+            c.move_to(-pw * 0.35, -ph / 2)
+            c.line_to(-pw * 0.35, -ph / 2 - size)
+            c.move_to(pw * 0.35, -ph / 2)
+            c.line_to(pw * 0.35, -ph / 2 - size)
+            c.set_source_rgb(*INK)
+            c.set_line_width(cam.u * 0.03)
+            c.stroke()
+        rrect(c, -pw / 2, -ph / 2, pw, ph, ph * 0.25)
+        soft(c, col(pr.get("color"), "yellow"), -ph / 2, ph / 2)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(cam.u * 0.04)
+        if pr.get("dashed"):
+            c.set_dash([cam.u * 0.12, cam.u * 0.08])
+        c.stroke()
+        c.set_dash([])
+        text(c, pr["text"], 0, size * 0.36, size, fill=INK if pr.get("color") != "red" else WHITE, stroke=None,
+             sw=0, weight="Black")
+        c.restore()
     elif k == "hotdog":                                  # a big hot dog on a tray (food court)
         px, py = cam.p(x, y, pr.get("z", 0.95))
         L = cam.u * 0.55 * pr.get("s", 1.0)
@@ -304,8 +427,24 @@ def floor(c, cam, world):
     lw = cam.u * 0.045
     if world.get("walls", True):
         wh = fl.get("wall_h", 2.6)
-        fill_stroke(c, [cam.p(0, 0, 0), cam.p(fw, 0, 0), cam.p(fw, 0, wh), cam.p(0, 0, wh)], WALL_R, lw)
-        fill_stroke(c, [cam.p(0, 0, 0), cam.p(0, fd, 0), cam.p(0, fd, wh), cam.p(0, 0, wh)], WALL_L, lw)
+        wr = col(fl["wall"]) if fl.get("wall") else WALL_R
+        wl = shade(wr, 1.1) if fl.get("wall") else WALL_L
+        fill_stroke(c, [cam.p(0, 0, 0), cam.p(fw, 0, 0), cam.p(fw, 0, wh), cam.p(0, 0, wh)], wr, lw)
+        fill_stroke(c, [cam.p(0, 0, 0), cam.p(0, fd, 0), cam.p(0, fd, wh), cam.p(0, 0, wh)], wl, lw)
+        for colr, z0, z1 in fl.get("bands", []):         # the store's colours along the wall (no logo)
+            fill_stroke(c, [cam.p(0, 0, z0), cam.p(fw, 0, z0), cam.p(fw, 0, z1), cam.p(0, 0, z1)], col(colr), lw * 0.6)
+            fill_stroke(c, [cam.p(0, 0, z0), cam.p(0, fd, z0), cam.p(0, fd, z1), cam.p(0, 0, z1)],
+                        shade(col(colr), 1.08), lw * 0.6)
+        if fl.get("trusses"):                            # a warehouse roof: steel joists across the top
+            c.set_source_rgb(*INK)
+            c.set_line_width(cam.u * 0.03)
+            for i in range(1, int(fw), 2):
+                c.move_to(*cam.p(i, 0, wh))
+                c.line_to(*cam.p(i, 0, wh - 0.35))
+            for j in range(1, int(fd), 2):
+                c.move_to(*cam.p(0, j, wh))
+                c.line_to(*cam.p(0, j, wh - 0.35))
+            c.stroke()
     fill_stroke(c, [cam.p(0, 0), cam.p(fw, 0), cam.p(fw, fd), cam.p(0, fd)], base, lw)
     c.set_line_width(cam.u * 0.012)
     c.set_source_rgba(*shade(base, 0.85), 0.8)
@@ -594,7 +733,9 @@ def new_state(world):
         acts[k] = dict(a, x=a["x"], y=a["y"], dir=a.get("dir", 1), walk=0.0, phase=0.0, face="neutral",
                        alpha=0.0 if a.get("hidden") else 1.0, items=[], reach=0.0, shrug=0.0, squash=0.0,
                        mark="", mark_k=0.0)
-    return {"actors": acts, "notes": [], "trails": [], "coins": [], "glow": {}, "crowds": {}, "pops": [], "xmarks": [], "ticker": None}
+    return {"actors": acts, "notes": [], "trails": [], "coins": [], "glow": {}, "crowds": {}, "pops": [], "xmarks": [], "ticker": None,
+            "shown": {}, "swell": {}, "stacks": {}, "crowns": {}, "catalog": None, "plan": None, "picks": [],
+            "links": []}
 
 
 def apply(state, ev, t0, t, scene_end, st=None, prior=False):
@@ -636,6 +777,8 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
         if ev.get("dir"):
             a["dir"] = ev["dir"]
     elif kind == "crowd":                              # a block of small people pops in, one by one
+        if prior and ev.get("scene_only"):
+            return
         state["crowds"][ev["id"]] = {"ev": ev, "p": 99.0 if prior else el, "leave": None, "dim": None}
         if st is not None and not prior and 0 < el < 1.2 and int(el * 8) != int(max(0, el - 1 / 30) * 8):
             st.cues.append((st.t, "pop"))
@@ -658,12 +801,27 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
     elif kind == "pick" and a is not None:
         r = 0.0 if prior else math.sin(clamp(el / 0.6) * math.pi)
         a["reach"] = max(a["reach"], r)
+        state["picks"].append((a["x"], a["y"], ev.get("color", "red")))
         if el >= 0.35:
             a["items"].append([ev.get("color", "red"), 1.0 if prior else (el - 0.35) / 0.35])
             if not prior and el < 1.3:
                 state["pops"].append((a, el - 0.35, ev.get("pop", "+1")))
         if st is not None and st.at(t0 + 0.6):
             st.cues.append((st.t, "boop"))
+    elif kind == "link":                               # an arrow from one thing to another, drawn in, with a label
+        if not prior:
+            state["links"].append((ev, clamp(el / ev.get("dur", 0.8))))
+    elif kind == "place" and a is not None:            # after a cut: they are already somewhere else
+        a["x"], a["y"] = ev["x"], ev["y"]
+        a["dir"] = ev.get("dir", a["dir"])
+    elif kind == "fill" and a is not None:             # the cart fills up with things they never planned to buy
+        cols = ("yellow", "teal", "pink", "orange", "green", "blue", "red", "purple")
+        for i in range(ev.get("n", 6)):
+            k = 1.0 if prior else clamp((el - i * 0.14) / 0.3)
+            if k > 0:
+                a["items"].append([cols[i % len(cols)], k])
+    elif kind == "exit" and a is not None:         # they step out of the story (shrink away)
+        a["alpha"] = 0.0 if prior else 1.0 - clamp(el / 0.35)
     elif kind == "enter" and a is not None:
         a["alpha"] = clamp(el / 0.35)
         if st is not None and st.at(t0):
@@ -690,6 +848,34 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
             st.cues.append((st.t, "slap"))
     elif kind == "ticker":                             # a year (or any count) running from a to b
         state["ticker"] = (ev, 99.0 if prior else el)
+    elif kind == "show":                               # a hidden prop pops in (and can swell); gone next scene
+        if prior and not ev.get("keep"):
+            state["shown"].pop(ev["id"], None)
+            return
+        state["shown"][ev["id"]] = 1.0 if prior else clamp(el / 0.35)
+        if ev.get("swell"):
+            state["swell"][ev["id"]] = 1.0 if prior else ease(clamp((el - 0.3) / 0.8))
+        if st is not None and st.at(t0):
+            st.cues.append((st.t, "pop"))
+    elif kind == "stack":                              # a coin column grows; a crown can land on top
+        state["stacks"][ev["id"]] = (ev, 99.0 if prior else el)
+        if st is not None and not prior and 0 < el < ev.get("dur", 1.2) and int(el * 7) != int(max(0, el - 1 / 30) * 7):
+            st.cues.append((st.t, "coin"))
+    elif kind == "crown":
+        state["crowns"][ev["on"]] = 1.0 if prior else clamp(el / 0.4)
+        if st is not None and st.at(t0):
+            st.cues.append((st.t, "thunk"))
+    elif kind == "age" and a is not None:              # hair turns grey over the years
+        k = 1.0 if prior else clamp(el / ev.get("dur", 2.0))
+        h0 = col(a.get("hair0") or a.get("hair"), "brown")
+        a["hair0"] = h0
+        a["hair"] = tuple(lerp(h0[i], 0.86, k) for i in range(3))
+    elif kind == "catalog":                            # a catalog book pops open, then closes
+        if not prior:
+            state["catalog"] = (ev, el)
+    elif kind == "plan":                               # the top-down floor plan takes the frame for "dur" s
+        if not prior:
+            state["plan"] = (ev, el)
     elif kind == "glow":
         state["glow"][ev["id"]] = 1.0 if prior else clamp(el / 0.4)
 
@@ -735,6 +921,46 @@ def question(c, st, q):
     c.restore()
     hgt = len(lines) * size * 1.12
     LY.add(c, "question", "text", W * 0.08, y0 - size * 0.6, W * 0.92, y0 + hgt, vis=p)
+
+
+def draw_link(c, cam, ev, k):
+    """A thick curved arrow from point a to point b (world x, y, z), drawn in over its duration, with a label."""
+    (ax, ay, az), (bx, by, bz) = ev["a"], ev["b"]
+    x0, y0 = cam.p(ax, ay, az)
+    x1, y1 = cam.p(bx, by, bz)
+    mx, my = (x0 + x1) / 2, min(y0, y1) - abs(x1 - x0) * 0.25
+    pts = []
+    for i in range(41):
+        u = i / 40 * k
+        pts.append(((1 - u) ** 2 * x0 + 2 * (1 - u) * u * mx + u * u * x1,
+                    (1 - u) ** 2 * y0 + 2 * (1 - u) * u * my + u * u * y1))
+    if len(pts) < 2 or k <= 0:
+        return
+    c.move_to(*pts[0])
+    for p_ in pts[1:]:
+        c.line_to(*p_)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_source_rgb(*INK)
+    c.set_line_width(cam.u * 0.16)
+    c.stroke_preserve()
+    c.set_source_rgb(*col(ev.get("color"), "yellow"))
+    c.set_line_width(cam.u * 0.09)
+    c.stroke()
+    (ex, ey), (fx, fy) = pts[-2], pts[-1]
+    ang = math.atan2(fy - ey, fx - ex)
+    L = cam.u * 0.35
+    c.move_to(fx + math.cos(ang) * L * 0.4, fy + math.sin(ang) * L * 0.4)
+    c.line_to(fx + math.cos(ang + 2.5) * L, fy + math.sin(ang + 2.5) * L)
+    c.line_to(fx + math.cos(ang - 2.5) * L, fy + math.sin(ang - 2.5) * L)
+    c.close_path()
+    c.set_source_rgb(*col(ev.get("color"), "yellow"))
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(cam.u * 0.04)
+    c.stroke()
+    if ev.get("label") and k >= 1:
+        g.pop_pill(c, mx, my + abs(x1 - x0) * 0.1, ev["label"], 1.0, f"link {ev['label']}", size=cam.u * 0.3,
+                   max_w=W * 0.5, bg=col("yellow"), fg=INK)
 
 
 def draw_note(c, st, n):
@@ -800,6 +1026,201 @@ def draw_coins(c, cam, path, el, n, t):
             text(c, "$", px, py + r * 0.4, r * 1.1, fill=(0.75, 0.52, 0.05), stroke=None, sw=0)
 
 
+def draw_stack(c, cam, ev, el):
+    """A column of gold coins rising at a world point, with its label under it."""
+    n_max = int(ev.get("coins", 14))
+    k = ease(clamp(el / ev.get("dur", 1.2)))
+    n = max(1, int(round(n_max * k)))
+    x, y = ev["x"], ev["y"]
+    px, py = cam.p(x, y, 0)
+    r = cam.u * 0.42
+    step = cam.u * 0.13
+    for i in range(n):
+        c.save()
+        c.translate(px, py - i * step)
+        c.scale(1, 0.42)
+        c.arc(0, 0, r, 0, 2 * math.pi)
+        soft(c, GOLD, -r, r, k0=1.15, k1=0.8)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(cam.u * 0.03 / 0.42)
+        c.stroke()
+        c.restore()
+    if ev.get("label"):
+        size = cam.u * 0.42
+        text(c, ev["label"], px, py + r * 0.9 + size, size, fill=WHITE, stroke=INK, sw=size * 0.2)
+        LY.add(c, f"stack {ev['label']}", "text", px - size * 3, py + r * 0.9, px + size * 3, py + r * 0.9 + size * 1.3)
+    return px, py - n * step
+
+
+def draw_crown(c, x, y, s_, k):
+    if k <= 0:
+        return
+    c.save()
+    c.translate(x, y - s_ * 0.5 * back_out(k) - s_ * 0.2)
+    sc_ = back_out(k)
+    c.scale(sc_, sc_)
+    pts = [(-s_, s_ * 0.4), (-s_, -s_ * 0.3), (-s_ * 0.5, s_ * 0.05), (0, -s_ * 0.55), (s_ * 0.5, s_ * 0.05),
+           (s_, -s_ * 0.3), (s_, s_ * 0.4)]
+    face_path(c, pts)
+    soft(c, GOLD, -s_ * 0.55, s_ * 0.4, k0=1.2, k1=0.85)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(s_ * 0.09)
+    c.stroke()
+    c.restore()
+
+
+def draw_catalog(c, ev, el):
+    """An open catalog book: a sofa page and a bed page (screen space)."""
+    d = ev.get("dur", 1.6)
+    k = clamp(el / 0.3) * clamp((d - el) / 0.3)
+    if k <= 0:
+        return
+    bw, bh = W * 0.5, H * 0.15
+    cx, cy = W * 0.5, H * 0.2
+    c.save()
+    c.translate(cx, cy)
+    c.scale(back_out(k) if el < 0.3 else k, 1.0 if el < 0.3 else k)
+    for side in (-1, 1):
+        x0 = 0 if side > 0 else -bw / 2
+        rrect(c, x0, -bh / 2, bw / 2, bh, bh * 0.06)
+        soft(c, (0.99, 0.97, 0.92), -bh / 2, bh / 2, k0=1.0, k1=0.9)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(W * 0.005)
+        c.stroke()
+        ix = x0 + bw / 4
+        if side < 0:                                    # sofa icon
+            rrect(c, ix - bw * 0.14, -bh * 0.05, bw * 0.28, bh * 0.22, bh * 0.05)
+            c.set_source_rgb(*col("teal"))
+            c.fill()
+            rrect(c, ix - bw * 0.14, -bh * 0.2, bw * 0.28, bh * 0.16, bh * 0.05)
+            c.set_source_rgb(*shade(col("teal"), 0.85))
+            c.fill()
+        else:                                           # bed icon
+            rrect(c, ix - bw * 0.15, -bh * 0.02, bw * 0.3, bh * 0.2, bh * 0.04)
+            c.set_source_rgb(*col("pink"))
+            c.fill()
+            rrect(c, ix - bw * 0.15, -bh * 0.12, bw * 0.08, bh * 0.1, bh * 0.03)
+            c.set_source_rgb(*WHITE)
+            c.fill()
+        for j in range(3):                               # little text lines
+            c.rectangle(x0 + bw * 0.06, bh * (0.25 + j * 0.06), bw * 0.3, bh * 0.025)
+        c.set_source_rgba(*INK, 0.25)
+        c.fill()
+    c.restore()
+
+
+def draw_plan(c, world, ev, el, state, t):
+    """The same set from straight above: shelves, bins, the route drawing itself and a big shopper-head marker."""
+    d = ev.get("dur", 2.0)
+    fade = clamp(el / 0.25) * (1 if ev.get("hold") else clamp((d - el) / 0.25))
+    if fade <= 0:
+        return False
+    fl = world.get("floor", {})
+    fw, fd = fl.get("w", 12), fl.get("d", 12)
+    inset = ev.get("inset")
+    c.save()
+    c.push_group()
+    if inset:                                            # a corner map; the hero stays big in the shot
+        bx, by, bw, bh = W * 0.52, H * 0.09, W * 0.42, W * 0.42
+        rrect(c, bx - W * 0.015, by - W * 0.015, bw + W * 0.03, bh + W * 0.03, W * 0.03)
+        c.set_source_rgba(1, 1, 1, 0.94)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(W * 0.006)
+        c.stroke()
+        sc_ = min(bw / fw, bh / fd)
+        ox, oy = bx + (bw - fw * sc_) / 2, by + (bh - fd * sc_) / 2
+        LY.add(c, "map inset", "image", bx, by, bx + bw, by + bh)
+    else:
+        m = W * 0.06
+        sc_ = min((W - 2 * m) / fw, (H * 0.62) / fd)
+        ox, oy = (W - fw * sc_) / 2, H * 0.17
+        grad = cairo.LinearGradient(0, 0, 0, H)
+        grad.add_color_stop_rgb(0, *SKY_T)
+        grad.add_color_stop_rgb(1, *SKY_B)
+        c.set_source(grad)
+        c.paint()
+    P = lambda x, y: (ox + x * sc_, oy + y * sc_)          # noqa: E731
+    rrect(c, ox, oy, fw * sc_, fd * sc_, sc_ * 0.2)
+    soft(c, FLOOR, oy, oy + fd * sc_)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(W * 0.006)
+    c.stroke()
+    for pr in world.get("props", []):
+        if pr.get("kind") in ("arrow", "hotdog", "sign", "tag"):
+            continue
+        x0, y0 = P(pr["x"], pr["y"])
+        rrect(c, x0, y0, pr.get("w", 1) * sc_, pr.get("d", 1) * sc_, sc_ * 0.08)
+        base = col(pr.get("color"), "wood")
+        soft(c, base, y0, y0 + pr.get("d", 1) * sc_)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(W * 0.004)
+        c.stroke()
+    pts = ev["path"]
+    L = path_len(pts)
+    k = ease(clamp(el / ev.get("draw", d)))
+    s0 = 0.0
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.move_to(*P(*pts[0]))
+    for a_, b_ in zip(pts, pts[1:]):
+        seg = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+        if s0 + seg <= L * k:
+            c.line_to(*P(*b_))
+        else:
+            f = (L * k - s0) / seg if seg else 0
+            c.line_to(*P(lerp(a_[0], b_[0], f), lerp(a_[1], b_[1], f)))
+            break
+        s0 += seg
+    c.set_source_rgb(*RED)
+    c.set_line_width(sc_ * 0.22)
+    c.stroke()
+    for i, (x, y, colr) in enumerate(ev.get("recall") and state.get("picks") or []):
+        kk = clamp((el - 0.4 - i * 0.35) / 0.3)
+        if kk > 0:
+            px, py = P(x, y)
+            r = sc_ * 0.45 * back_out(kk)
+            rrect(c, px - r, py - r, 2 * r, 2 * r, r * 0.3)
+            soft(c, GOLD, py - r, py + r)
+            c.fill_preserve()
+            c.set_source_rgb(*INK)
+            c.set_line_width(W * 0.005)
+            c.stroke()
+    (mx, my), _ = along(pts, L * k)
+    hx, hy = P(mx, my)
+    hr = W * (0.03 if inset else 0.055)                  # a big shopper-head marker
+    c.arc(hx, hy, hr, 0, 2 * math.pi)
+    soft(c, col(ev.get("skin"), "skin1"), hy - hr, hy + hr)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(W * 0.006)
+    c.stroke()
+    c.new_sub_path()
+    c.arc(hx, hy, hr, math.pi * 1.1, math.pi * 1.9)
+    c.close_path()
+    c.set_source_rgb(*col(ev.get("hair"), "brown"))
+    c.fill()
+    for sx_ in (-1, 1):
+        c.arc(hx + sx_ * hr * 0.38, hy + hr * 0.12, hr * 0.26, 0, 2 * math.pi)
+        c.set_source_rgb(*WHITE)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(W * 0.003)
+        c.stroke()
+        c.arc(hx + sx_ * hr * 0.38, hy + hr * 0.15, hr * 0.13, 0, 2 * math.pi)
+        c.set_source_rgb(*INK)
+        c.fill()
+    c.pop_group_to_source()
+    c.paint_with_alpha(fade)
+    c.restore()
+    return fade >= 1
+
+
 SHIRTS = ("purple", "yellow", "teal", "red", "orange", "green", "blue", "pink")
 HAIRS = ("brown", "black", "blond", "brown", "black")
 SKINS = ("skin1", "skin2", "skin3")
@@ -843,8 +1264,17 @@ def crowd_people(cr, t):
     return out
 
 
-@g.checked
-def l_iso(c, st):
+class _Quiet:
+    """A stand-in SceneTime for replaying where actors are: it logs no sounds."""
+
+    def __init__(self, t):
+        self.t, self.cues = t, []
+
+    def at(self, _t0):
+        return False
+
+
+def scene_state(st, log=True):
     sc = st.sc
     world = sc["_world"]
     state = new_state(world)
@@ -852,15 +1282,60 @@ def l_iso(c, st):
         apply(state, ev, 0, 0, 0, prior=True)
     state["notes"] = [n for n in state["notes"] if n["ev"].get("keep")]
     state["ticker"], state["pops"], state["xmarks"] = None, [], []   # these belong to their own scene
+    state["stacks"], state["crowns"], state["links"], state["coins"] = {}, {}, [], []
+    for a in state["actors"].values():                 # a "?" or "!" belongs to the moment it was felt
+        a["mark"] = ""
     timed = sorted(((when(st, ev), ev) for ev in sc.get("beats", [])), key=lambda p: p[0])
-    for ev in sc.get("beats", []):                     # every text is logged against its word (rule 23)
+    for ev in sc.get("beats", []) if log else []:      # every text is logged against its word (rule 23)
         if (ev.get("do") or ev.get("kind")) == "note":
             g.cue(st, ev["text"], when(st, ev))
-    moves = [(t0, ev) for t0, ev in timed if (ev.get("do") or ev.get("kind")) == "cam"]
+    base = dict(state, actors={k: dict(v) for k, v in state["actors"].items()})   # where everyone starts
+
+    def at(tt):                                        # where the actors are at time tt (for a follow camera)
+        if tt <= 0:
+            return base
+        s2 = {k: (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v) for k, v in base.items()}
+        s2["actors"] = {k: dict(v) for k, v in base["actors"].items()}
+        dummy = _Quiet(tt)
+        for t0, ev in timed:
+            if (ev.get("do") or ev.get("kind")) in ("walk", "jog", "enter", "face", "leave"):
+                apply(s2, ev, t0, tt, st.dur, st=dummy)
+        return s2
+    here = sc["cam"]
+    if isinstance(here, dict):                         # follow cam: framed on where the actor stands at the cut
+        here = cam_target(here, list(sc.get("_prev_cam") or [6, 6, 1]), at(0.0))
+    moves = []
+    for t0, ev in timed:
+        if (ev.get("do") or ev.get("kind")) == "cam":
+            if ev.get("on"):                           # aim at where they will be, so the move stays one slow ease
+                tgt = cam_target(ev, list(here), at(t0 + ev.get("dur", 0.9)))
+                ev = dict(ev, x=tgt[0], y=tgt[1], zoom=tgt[2])
+                ev.pop("on")
+            moves.append((t0, ev))
     for t0, ev in timed:
         if (ev.get("do") or ev.get("kind")) != "cam":
             apply(state, ev, t0, st.t, st.dur, st=st)
-    cam = cam_at(st, sc.get("_prev_cam") or [6, 6, 1], sc["cam"], moves, state)
+    cam = cam_at(st, sc.get("_prev_cam") or [6, 6, 1], here, moves, state)
+    state["timed"] = timed
+    return state, cam
+
+
+def cam_track(frames):
+    """[(frame, scene index, SceneTime)] -> the steady.py track of the place camera, one entry a frame."""
+    out = []
+    for f, k, st in frames:
+        _, cam = scene_state(st, log=False)
+        x0, y0, u = _origin([cam.cx, cam.cy, cam.zoom])
+        out.append((f, k, [("iso", round(u, 5), round(x0, 2), round(y0, 2))]))
+    return out
+
+
+@g.checked
+def l_iso(c, st):
+    sc = st.sc
+    world = sc["_world"]
+    state, cam = scene_state(st)
+    timed = state["timed"]
     floor(c, cam, world)
     for pts, k, colr in state["trails"]:
         draw_trail(c, cam, pts, k, colr)
@@ -869,7 +1344,9 @@ def l_iso(c, st):
             prop(c, cam, pr)
     items = []
     for pr in world.get("props", []):
-        if pr.get("kind") != "arrow":
+        if pr.get("kind") in ("sign", "tag"):
+            continue
+        if pr.get("kind") != "arrow" and (not pr.get("hidden") or pr.get("id") in state["shown"]):
             items.append((pr["x"] + pr.get("w", 1) + pr["y"] + pr.get("d", 1) - 0.4, "prop", pr))
     for name, a in state["actors"].items():
         items.append((a["x"] + a["y"] + 0.5, "actor", a))
@@ -879,7 +1356,8 @@ def l_iso(c, st):
                 items.append((a["x"] + a["y"] + 0.5, "actor", a))
     for _, kind, obj in sorted(items, key=lambda p: p[0]):
         if kind == "prop":
-            prop(c, cam, obj, glow=state["glow"].get(obj.get("id"), 0.0) * (0.6 + 0.4 * math.sin(st.T * 4)))
+            vis = state["shown"].get(obj.get("id"), 1.0) if obj.get("hidden") else 1.0
+            prop(c, cam, obj, glow=state["glow"].get(obj.get("id"), 0.0) * (0.6 + 0.4 * math.sin(st.T * 4)), vis=vis)
         else:
             if obj["dir"] < 0:
                 cart(c, cam, obj)
@@ -889,6 +1367,13 @@ def l_iso(c, st):
                 cart(c, cam, obj)
     for path, el, n in state["coins"]:
         draw_coins(c, cam, path, el, n, st.T)
+    for sid, (ev, el) in state["stacks"].items():
+        tx, ty = draw_stack(c, cam, ev, el)
+        draw_crown(c, tx, ty, cam.u * 0.45, state["crowns"].get(sid, 0.0))
+    for pr in world.get("props", []):                  # signs and tags hang in front of everything
+        if pr.get("kind") in ("sign", "tag") and (not pr.get("hidden") or pr.get("id") in state["shown"]):
+            pr["_swell"] = state["swell"].get(pr.get("id"), 0.0)
+            prop(c, cam, pr, vis=state["shown"].get(pr.get("id"), 1.0) if pr.get("hidden") else 1.0)
     for x, y, k in state["xmarks"]:
         px, py = cam.p(x, y, 0.05)
         r = cam.u * 0.45 * back_out(k)
@@ -915,16 +1400,49 @@ def l_iso(c, st):
         size = H * 0.06
         text(c, ev.get("fmt", "{}").format(v), W * ev.get("sx", 0.5), H * ev.get("sy", 0.29), size, fill=WHITE, stroke=INK, sw=size * 0.2)
         LY.add(c, "ticker", "text", W * 0.3, H * ev.get("sy", 0.29) - size, W * 0.7, H * ev.get("sy", 0.29) + size * 0.2)
+    if state["catalog"]:
+        draw_catalog(c, *state["catalog"])
+    if state["plan"]:
+        draw_plan(c, world, state["plan"][0], state["plan"][1], state, st.T)
     corner_logo(c)
     if sc.get("q"):
         question(c, st, sc["q"])
+    for ev, k in state["links"]:
+        draw_link(c, cam, ev, k)
+    for name, a in state["actors"].items():            # name tags: who this person is (CEO, CO-FOUNDER ...)
+        if a.get("label") and a["alpha"] > 0.5 and not any(n["p"] > 0 for n in state["notes"]):
+            px, py = cam.p(a["x"], a["y"])
+            ty = py - cam.u * 2.3 * a.get("scale", 1.0) * 1.42
+            if not (W * 0.2 < px < W * 0.72 and H * 0.12 < ty < H * 0.7):
+                continue                               # only a tag that sits fully in the safe frame
+            g.pop_pill(c, px, ty, a["label"], 1.0,
+                       f"tag {a['label']}", size=cam.u * 0.26, max_w=W * 0.4, bg=INK, fg=WHITE)
     for n in state["notes"]:
+        who = state["actors"].get(n["ev"].get("who", ""))
+        if who is not None:                            # a speech bubble: placed over the speaker, with a tail
+            px, py = cam.p(who["x"], who["y"])
+            top = py - cam.u * 2.3 * who.get("scale", 1.0) * 1.12
+            by = max(H * 0.13, top - H * 0.14)
+            bx = W * min(0.56, max(0.44, px / W))
+            n["ev"] = dict(n["ev"], sx=bx / W, sy=by / H)
+            c.move_to(bx - cam.u * 0.15, by + H * 0.02)
+            c.line_to(bx + cam.u * 0.15, by + H * 0.02)
+            c.line_to(px, top - H * 0.045)
+            c.close_path()
+            c.set_source_rgba(*INK, n["p"])
+            c.fill()
         draw_note(c, st, n)
+    # one text layer: captions step aside while a pill is up (make_short reads this flag per frame)
+    swelling = any(0 < v < 1 for v in state["swell"].values()) or any(
+        ev.get("do") == "show" and 0 <= st.t - t0 < 1.3 for t0, ev in timed)
+    sc["_hide_cap"] = bool(sc.get("hide_caps")) or swelling or any(n["p"] > 0 and not n.get("prior")
+                                                                    for n in state["notes"])
 
 
 def visual_texts(sc):
     out = [sc.get("q")] if sc.get("q") else []
     out += [ev["text"] for ev in sc.get("beats", []) if (ev.get("do") or ev.get("kind")) == "note"]
+    out += [ev["label"] for ev in sc.get("beats", []) if (ev.get("do") or ev.get("kind")) == "link" and ev.get("label")]
     return out
 
 
