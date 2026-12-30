@@ -112,3 +112,6 @@ gate code in `rules/` (gates.py, flow.py, steady.py, frames.py, calibrate.py, sc
 channel: change it in the channel factory and re-run `install_rules.py`, so all channels stay in step. A fix found
 on one channel goes to all of them. Nothing posts unless the script gate, the frame pass (section 7) and the video
 gate all pass (`rules/gate_scores.json`) or the owner says so.
+In this repo the live code is in `ledger/` (gates.py, flow.py, steady.py, calibrate.py, scorer_check.py) and the
+live scores are `ledger/gate_scores.json`, which the posting run reads. `rules/` is the channel factory's copy, kept
+for reference and in step with `ledger/`; record scores only in `ledger/gate_scores.json`.
