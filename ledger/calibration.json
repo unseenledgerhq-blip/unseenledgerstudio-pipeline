@@ -1,0 +1,123 @@
+{
+ "note": "Reviewers score these blind (no views shown). Views from uploads/_stats.json (2026-12-29 10:43Z); anchors from docs/V2_STUDY.md.",
+ "ours": [
+  {
+   "id": "DayEBfI4Fe4",
+   "script": "ul011_movie_popcorn",
+   "title": "Why Movie Popcorn Costs So Much #movies #business",
+   "views": 24,
+   "published": "2026-12-27"
+  },
+  {
+   "id": "FHhxu3WzMyg",
+   "script": "ul010_hermes_birkin",
+   "title": "Why You Can't Just Buy a Birkin Bag #hermes #business",
+   "views": 33,
+   "published": "2026-12-26"
+  },
+  {
+   "id": "J9yjTkl1nyY",
+   "script": "ul009_visa_network",
+   "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
+   "views": 17,
+   "published": "2026-12-24"
+  },
+  {
+   "id": "TMCofoV6Adw",
+   "script": "ul012_berkshire_float",
+   "title": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business",
+   "views": 9,
+   "published": "2026-12-27"
+  },
+  {
+   "id": "UaXkRHeloyQ",
+   "script": "ul003_delta_amex",
+   "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
+   "views": 20,
+   "published": "2026-12-22"
+  },
+  {
+   "id": "W-w7ggz9TmQ",
+   "script": "ul006_google_pays_apple",
+   "title": "Google Paid Apple $20 Billion in One Year. Why? #apple #business",
+   "views": 22,
+   "published": "2026-12-23"
+  },
+  {
+   "id": "Z7Rj99gjvZc",
+   "script": "",
+   "title": "Closed Sundays, Still Beats McDonald's? + 4 More Hidden Money Moves",
+   "views": 3,
+   "published": "2026-12-27"
+  },
+  {
+   "id": "gjYahdtOyOs",
+   "script": "ul004_printer_ink",
+   "title": "Why Printer Ink Costs More Than Champagne #hp #business",
+   "views": 52,
+   "published": "2026-12-19"
+  },
+  {
+   "id": "hVwNhN71r64",
+   "script": "ul005_starbucks_stored_value",
+   "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
+   "views": 13,
+   "published": "2026-12-20"
+  },
+  {
+   "id": "jN1zRKaZsWA",
+   "script": "ul029_in_n_out",
+   "title": "Why In-N-Out Will Never Franchise #innout #business",
+   "views": 11,
+   "published": "2026-12-28"
+  },
+  {
+   "id": "jflu9WnD5Ok",
+   "script": "ul008_chickfila_sundays",
+   "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
+   "views": 70,
+   "published": "2026-12-25"
+  },
+  {
+   "id": "toTdXrZFBm8",
+   "script": "ul007_rolex_scarcity",
+   "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
+   "views": 39,
+   "published": "2026-12-21"
+  },
+  {
+   "id": "u3Sp67M_itI",
+   "script": "ul002_mcdonalds_real_estate",
+   "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
+   "views": 248,
+   "published": "2026-12-18"
+  }
+ ],
+ "anchors": [
+  {
+   "id": "zack_walmart_navigate",
+   "title": "Why Walmart is hard to navigate (Zack D. Films)",
+   "views": 37000000
+  },
+  {
+   "id": "zack_no_windows",
+   "title": "Why stores have no windows (Zack D. Films)",
+   "views": 26000000
+  },
+  {
+   "id": "zack_spend_more",
+   "title": "How stores make you spend more (Zack D. Films)",
+   "views": 10000000
+  },
+  {
+   "id": "zack_self_checkout",
+   "title": "Why self-checkout exists (Zack D. Films)",
+   "views": 7200000
+  },
+  {
+   "id": "tilbury_costco",
+   "title": "How Costco makes money (Mark Tilbury)",
+   "views": 4100000
+  }
+ ]
+}

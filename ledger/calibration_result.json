@@ -1,0 +1,19 @@
+{
+ "reviewers": {
+  "blind-a (titles, Dec 30)": {
+   "auc": 0.7,
+   "winners": 1,
+   "flops": 5,
+   "anchors_above_avg_winner": 0.2
+  },
+  "blind-b (titles, Dec 30)": {
+   "auc": 0.8,
+   "winners": 1,
+   "flops": 5,
+   "anchors_above_avg_winner": 0.0
+  }
+ },
+ "auc": 0.75,
+ "anchors": 0.1,
+ "trusted": false
+}
