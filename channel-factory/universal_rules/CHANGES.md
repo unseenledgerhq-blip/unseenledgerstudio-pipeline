@@ -1,0 +1,11 @@
+# Universal rules pack
+
+- v1 (Dec 30, 2026, channel-factory/universal-rules.patch): video rules, the story map, script and video gates,
+  steady camera, and install_rules.py.
+- v2 (Dec 30, 2026, this folder): adds the frame pass (UNIVERSAL_RULES.md 7, frames.py), the first-time-viewer
+  reviewer, the storyboard-first loop, calibrate.py and scorer_check.py, and the rule that one channel's fix goes
+  to all channels (section 8).
+
+To apply v2 whether or not v1 was applied: copy every file in this folder over <channel-factory>/universal_rules/,
+then run `python universal_rules/install_rules.py <repo>` on every channel repo. It overwrites rules/ with the new
+files and adds the v2 AGENTS.md section once.
