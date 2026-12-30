@@ -127,5 +127,77 @@
    }
   }
  },
- "video": {}
+ "video": {
+  "d1b98f5501c750ce": {
+   "id": "ul019_planet_fitness",
+   "scored": "2026-12-30",
+   "render": "v3/ul019_planet_fitness.mp4",
+   "reviewers": {
+    "panel-a": {
+     "overall": 6.8,
+     "items": {
+      "hook": 6.0,
+      "acting_motion": 6.5,
+      "steady_camera": 8.5,
+      "clarity": 7.0,
+      "pacing": 7.0,
+      "voice_sound": 7.0,
+      "payoff_loop": 7.5,
+      "title_frame0": 5.0,
+      "place": 7.5
+     }
+    },
+    "panel-b": {
+     "overall": 6.4,
+     "items": {
+      "hook": 6.0,
+      "acting_motion": 5.5,
+      "steady_camera": 8.5,
+      "clarity": 7.5,
+      "pacing": 6.5,
+      "voice_sound": 6.5,
+      "payoff_loop": 7.0,
+      "title_frame0": 5.5,
+      "place": 6.0
+     }
+    }
+   }
+  },
+  "a4f4966c2518854b": {
+   "id": "ul019_planet_fitness",
+   "scored": "2026-12-30",
+   "render": "v3/ul019_planet_fitness_v4.mp4",
+   "round": 4,
+   "reviewers": {
+    "panel-a": {
+     "overall": 8.0,
+     "items": {
+      "hook": 7.9,
+      "acting_motion": 8.2,
+      "steady_camera": 8.4,
+      "clarity": 8.1,
+      "pacing": 7.8,
+      "voice_sound": 7.6,
+      "payoff_loop": 8.0,
+      "title_frame0": 8.3,
+      "place": 8.0
+     }
+    },
+    "panel-b": {
+     "overall": 8.1,
+     "items": {
+      "hook": 7.8,
+      "acting_motion": 7.9,
+      "steady_camera": 8.3,
+      "clarity": 8.4,
+      "pacing": 7.8,
+      "voice_sound": 7.6,
+      "payoff_loop": 8.1,
+      "title_frame0": 8.4,
+      "place": 8.0
+     }
+    }
+   }
+  }
+ }
 }
