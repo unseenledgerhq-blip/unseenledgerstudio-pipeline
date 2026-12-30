@@ -1,3 +1,6 @@
 {
- "ul001_costco_hot_dog": {"old": "_Hq4VKnKLgs", "why": "Owner 2026-12-18: replace the live Costco Short with the corrected render (no swoosh, says 'a dollar fifty'). New one goes up public first, then the old one is deleted."}
+ "ul001_costco_hot_dog": {
+  "old": "e-yJ8AT03os",
+  "why": "Owner 2026-12-30: 'The Costco video got a lot of views, but that got deleted.' e-yJ8AT03os is no longer on the channel (gone by Dec 23); re-post Costco in format v2 as a fresh take. Deleting the old id is a no-op (404 = already gone)."
+ }
 }

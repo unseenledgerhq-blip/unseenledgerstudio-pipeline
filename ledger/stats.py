@@ -49,6 +49,46 @@ def retention(creds, start: str) -> tuple[dict, str]:
         return {}, msg[:240]
 
 
+def shorts_depth(creds, start: str, vids: list[str]) -> dict:
+    """Format v2 measurement (2026-12-30): engaged views (YouTube counts a Shorts view as "engaged" only when the
+    viewer did not swipe straight past; engaged/views is the stay rate) and the retention curve of the newest
+    Shorts (audienceWatchRatio at 10% steps of the video), so we see the exact second people leave.
+    Free Analytics API calls; any error just leaves these out."""
+    from googleapiclient.discovery import build
+    out = {}
+    try:
+        ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+        end = dt.date.today().isoformat()
+        try:
+            r = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end, metrics="engagedViews,views",
+                                   dimensions="video", maxResults=200).execute()
+            cols = [c["name"] for c in r.get("columnHeaders", [])]
+            for row in r.get("rows", []) or []:
+                d = dict(zip(cols, row))
+                v = int(d.get("views") or 0)
+                out.setdefault(d["video"], {})["engaged_views"] = int(d.get("engagedViews") or 0)
+                if v:
+                    out[d["video"]]["stay_rate"] = round(int(d.get("engagedViews") or 0) / v, 2)
+        except Exception as e:  # noqa: BLE001
+            print(f"engaged views skipped: {str(e)[:160]}")
+        for vid in vids[:8]:
+            try:
+                r = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end,
+                                       metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio",
+                                       filters=f"video=={vid}").execute()
+                rows = r.get("rows", []) or []
+                if rows:
+                    curve = {round(float(t), 2): round(float(w), 2) for t, w in rows}
+                    pts = [curve[k] for k in sorted(curve) if round(k * 100) % 10 == 0]
+                    out.setdefault(vid, {})["curve10"] = pts
+            except Exception as e:  # noqa: BLE001
+                print(f"retention curve skipped for {vid}: {str(e)[:120]}")
+                break
+    except Exception as e:  # noqa: BLE001
+        print(f"shorts depth skipped: {str(e)[:160]}")
+    return out
+
+
 def script_of_video() -> dict:
     """video_id -> script id, from the upload records."""
     out = {}
@@ -94,9 +134,18 @@ def main() -> int:
                              "comments": int(s.get("commentCount", 0))}
     start = min([v["published"] for v in vids.values()] or [dt.date.today().isoformat()])
     ret, status = retention(creds, start)
+    gone = {}
     for vid, extra in ret.items():
         if vid in vids:
             vids[vid].update(extra)
+        else:                                         # deleted or removed: its lifetime numbers stay on record
+            gone[vid] = dict(extra, script=stem_of.get(vid, ""))
+    if status.startswith("ok"):
+        newest = sorted((v for v in vids if vids[v]["privacy"] == "public"), key=lambda v: vids[v]["published"],
+                        reverse=True)
+        for vid, extra in shorts_depth(creds, start, newest).items():
+            if vid in vids:
+                vids[vid].update(extra)
     now = dt.datetime.now(dt.timezone.utc)
     subs = int(ch["statistics"].get("subscriberCount", 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -109,6 +158,7 @@ def main() -> int:
                                "source": "YouTube Data API + YouTube Analytics API",
                                "channel_id": ch.get("id", ""),   # shorts/connect_channel.py checks a new key by this id
                                "retention": status, "subscribers": subs, "missing_from_channel": missing,
+                               "gone_videos": gone,
                                "videos": vids}, indent=1) + "\n")
     try:
         daily = json.loads(DAILY.read_text()) if DAILY.exists() else {}

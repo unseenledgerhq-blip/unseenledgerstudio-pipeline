@@ -125,6 +125,18 @@ def persist(path: Path, msg: str) -> None:
         run("pull", "-q", "--rebase")
 
 
+KEEP_VIEWS = 100   # owner 2026-12-30: "The Costco video got a lot of views, but that got deleted."
+
+
+def watched(yt, video_id: str) -> int:
+    """Views of a live video (0 if it is gone or unreadable)."""
+    try:
+        items = yt.videos().list(part="statistics", id=video_id).execute().get("items", [])
+        return int(items[0]["statistics"].get("viewCount", 0)) if items else 0
+    except Exception:                                 # noqa: BLE001
+        return 0
+
+
 def delete_video(yt, video_id: str) -> bool:
     """Delete a video; True when it is gone. 'Not found' means it is already gone. A successful delete can still
     show in a list call for a while, so a clean delete call counts as gone."""
@@ -150,6 +162,10 @@ def cleanup(yt, record_dir: str) -> None:
     changed = False
     for vid, why in json.loads(f.read_text()).items():
         if vid in done or vid in kept:
+            continue
+        v = watched(yt, vid)
+        if v >= KEEP_VIEWS:                           # a Short people watch is never removed by the pipeline
+            print(f"cleanup: kept {vid}: it has {v} views (never delete a Short at {KEEP_VIEWS}+ views)")
             continue
         gone = delete_video(yt, vid)
         print(f"cleanup: removed {vid} ({why.get('why', '') if isinstance(why, dict) else why}): {gone}")
@@ -320,6 +336,12 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         if old_id:
             print(f"kept the old video {old_id} because the new one is not {privacy}")
         return 3
+    if old_id and watched(yt, old_id) >= KEEP_VIEWS:  # never delete a Short people are watching (2026-12-30)
+        out["old_kept"] = old_id
+        record.write_text(json.dumps(out, indent=1))
+        persist(record, f"Unseen Ledger: kept watched video next to its replacement {vid_id}")
+        print(f"kept the old video {old_id}: {watched(yt, old_id)} views is too many to delete")
+        return 0
     if old_id:                                       # only once the new one is up and public
         gone = delete_video(yt, old_id)
         out["old_deleted"] = gone

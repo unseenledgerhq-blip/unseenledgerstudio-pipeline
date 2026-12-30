@@ -672,17 +672,21 @@ def l_payoff(c, st):
             g.cue_at(st, tf, "pop")
 
 
-PAINTERS = {"l_hook": l_hook, "l_brand": l_brand, "l_bars": l_bars, "l_cards": l_cards, "l_flip": l_flip,
+from topics import iso  # noqa: E402  format v2: the place in 3D-style isometric with an acting shopper
+
+PAINTERS = {"l_iso": iso.l_iso, "l_hook": l_hook, "l_brand": l_brand, "l_bars": l_bars, "l_cards": l_cards, "l_flip": l_flip,
             "l_stats": l_stats, "l_split": l_split, "l_payoff": l_payoff}
 sync.TIMED_PAINTERS.update(PAINTERS)          # every ledger text is timed against its word (rule 23)
 
-REQUIRED = {"l_hook": ("emoji", "tag", "stamp"), "l_brand": (), "l_bars": ("left", "right"),
+REQUIRED = {"l_iso": ("cam",), "l_hook": ("emoji", "tag", "stamp"), "l_brand": (), "l_bars": ("left", "right"),
             "l_cards": ("header", "cards"), "l_flip": ("emoji", "stamp", "pill", "card"),
             "l_stats": ("count", "ring"), "l_split": ("part", "whole"), "l_payoff": ("emoji", "card", "answer")}
 
 
 def visual_texts(sc: dict) -> list[str]:
     p = sc.get("painter")
+    if p == "l_iso":
+        return iso.visual_texts(sc)
     f = {"l_hook": lambda: [sc["tag"], sc.get("pill"), sc["stamp"]],
          "l_brand": lambda: [sc.get("title", "UNSEEN LEDGER"), sc.get("tagline", "THE MONEY YOU NEVER SEE")],
          "l_bars": lambda: [sc.get("header"), sc["left"]["value"], sc["left"]["label"], sc["right"]["value"],
@@ -710,6 +714,7 @@ def prepare(script: dict) -> None:
     """Validate a ledger script, fill defaults, fetch every emoji up front, and refuse a script that shows a word
     its own scene never says (rule 23)."""
     need = set()
+    iso.prepare_scenes(script)
     for idx, sc in enumerate(script["scenes"]):
         p = sc.get("painter", "")
         if p not in PAINTERS:

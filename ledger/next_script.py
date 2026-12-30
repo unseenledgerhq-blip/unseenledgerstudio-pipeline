@@ -12,10 +12,25 @@ root = Path(__file__).resolve().parent
 subprocess.run(["git", "pull", "-q", "--ff-only"], cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 want = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else ""
 repl = json.loads((root / "replace.json").read_text()) if (root / "replace.json").exists() else {}
+sys.path.insert(0, str(root))
+import format2  # noqa: E402
+
+
+def v2_ok(stem: str) -> bool:
+    """Old 45-50 s scripts stay parked: only scripts that pass the format v2 gate may post."""
+    try:
+        probs = format2.check(json.loads((root / "scripts" / f"{stem}.json").read_text()))
+    except (OSError, ValueError) as e:
+        probs = [str(e)]
+    if probs and not probs[0].startswith("format 1"):
+        print(f"{stem}: not posted, format v2 gate: {'; '.join(probs[:3])}", file=sys.stderr)
+    return not probs
 
 
 def pending(stem: str) -> bool:
     if (root / "failed" / f"{stem}.json").exists():       # set aside by ledger/skip.py
+        return False
+    if not v2_ok(stem):                                    # format v2 only (ledger/format2.py, 2026-12-30)
         return False
     rec = root / "uploads" / f"{stem}.json"
     if not rec.exists():
@@ -75,7 +90,7 @@ else:
                 nxt = json.loads((root / "uploads" / "_experiment_next.json").read_text())
                 s = json.loads(scripts[stem].read_text())
                 if nxt.get("voice") and (s.get("narrator") or {}).get("voice") != nxt["voice"]:
-                    s["narrator"] = {"tts": "kokoro", "voice": nxt["voice"]}
+                    s["narrator"] = dict(s.get("narrator") or {}, tts="kokoro", voice=nxt["voice"])
                     scripts[stem].write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n")
             except (OSError, ValueError):
                 pass

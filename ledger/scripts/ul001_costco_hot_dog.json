@@ -1,19 +1,21 @@
 {
  "id": "ul001_costco_hot_dog",
+ "format": 2,
  "module": "ledger",
  "place": null,
  "narrator": {
   "tts": "kokoro",
-  "voice": "af_heart"
+  "voice": "af_heart",
+  "speed": 1.1
  },
- "title": "Why Costco's $1.50 Hot Dog Never Goes Up #costco #business",
- "description": "Costco's hot dog and soda combo has cost $1.50 since the mid-1980s, and Costco says it loses money on it. Here's why that's genius: Costco sold $297 billion of goods last year at under 2 cents of profit per dollar, and earned $5.9 billion more from membership fees alone.\n\nSources: Costco fiscal 2026 results (net sales $297.2B, membership fees $5.9B, operating income $11.7B; 84.1M paid members, 92.3% US and Canada renewal); Craig Jelinek recalling Jim Sinegal (2018); NPR, June 2024, on the price and inflation. Profit on goods = operating income minus membership fees.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "title": "Why Costco's Hot Dog Is Still $1.50 🤔",
+ "description": "Costco's hot dog combo has cost $1.50 since the mid-1980s. The hot dog isn't the product: the membership is.",
  "tags": [
   "costco",
   "costco hot dog",
-  "business",
-  "loss leader",
+  "hot dog",
   "membership",
+  "business",
   "money",
   "shorts"
  ],
@@ -23,149 +25,551 @@
   "NPR, June 3 2024: the $1.50 combo since the mid-1980s; about $4.40 adjusted for inflation",
   "Craig Jelinek recalling Jim Sinegal, 2018: 'We are losing our rear ends' / 'If you raise the hot dog, I will kill you. Figure it out.'"
  ],
+ "story_type": "store tricks",
+ "world": {
+  "floor": {
+   "w": 12,
+   "d": 12,
+   "wall_h": 2.6
+  },
+  "walls": true,
+  "props": [
+   {
+    "kind": "shelf",
+    "x": 0.4,
+    "y": 0.8,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 1.6,
+    "y": 0.8,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.8,
+    "y": 0.8,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.0,
+    "y": 0.8,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 5.2,
+    "y": 0.8,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 6.4,
+    "y": 0.8,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 0.4,
+    "y": 3.2,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 1.6,
+    "y": 3.2,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.8,
+    "y": 3.2,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.0,
+    "y": 3.2,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 5.2,
+    "y": 3.2,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 6.4,
+    "y": 3.2,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 1.9,
+    "color": "orange"
+   },
+   {
+    "id": "foodcourt",
+    "kind": "counter",
+    "x": 7.4,
+    "y": 6.4,
+    "w": 0.8,
+    "d": 2.2,
+    "h": 0.95,
+    "color": "red"
+   },
+   {
+    "id": "hotdog",
+    "kind": "hotdog",
+    "x": 7.8,
+    "y": 7.5,
+    "z": 1.02,
+    "s": 1.0
+   },
+   {
+    "kind": "box",
+    "x": 9.8,
+    "y": 9.4,
+    "w": 0.8,
+    "d": 0.8,
+    "h": 0.6,
+    "color": "white"
+   },
+   {
+    "kind": "box",
+    "x": 9.8,
+    "y": 10.8,
+    "w": 0.8,
+    "d": 0.8,
+    "h": 0.6,
+    "color": "white"
+   },
+   {
+    "id": "desk",
+    "kind": "counter",
+    "x": 2.0,
+    "y": 8.6,
+    "w": 1.8,
+    "d": 0.7,
+    "h": 0.95,
+    "color": "blue"
+   },
+   {
+    "kind": "plant",
+    "x": 5.6,
+    "y": 9.0,
+    "w": 0.6,
+    "d": 0.6,
+    "h": 1.1
+   },
+   {
+    "kind": "door",
+    "x": 0.0,
+    "y": 10.4,
+    "w": 0.3,
+    "d": 1.4,
+    "h": 2.0,
+    "color": "green"
+   }
+  ],
+  "actors": {
+   "you": {
+    "x": 9.0,
+    "y": 7.6,
+    "shirt": "teal",
+    "hair": "brown",
+    "skin": "skin2",
+    "dir": -1
+   },
+   "staff": {
+    "x": 6.9,
+    "y": 7.3,
+    "shirt": "red",
+    "hair": "black",
+    "skin": "skin1",
+    "dir": 1
+   },
+   "ceo": {
+    "x": 9.9,
+    "y": 5.6,
+    "shirt": "navy",
+    "hair": "brown",
+    "skin": "skin1",
+    "role": "boss",
+    "hidden": true,
+    "dir": -1
+   },
+   "founder": {
+    "x": 10.7,
+    "y": 6.6,
+    "shirt": "grey",
+    "hair": "white",
+    "skin": "skin1",
+    "role": "boss",
+    "hidden": true,
+    "dir": -1
+   },
+   "clerk": {
+    "x": 2.9,
+    "y": 8.1,
+    "shirt": "blue",
+    "hair": "blond",
+    "skin": "skin2",
+    "dir": 1
+   }
+  }
+ },
  "scenes": [
   {
-   "painter": "l_hook",
-   "emoji": "🌭",
-   "tag": "$1.50",
-   "pill": "LOSING OUR REAR ENDS",
-   "stamp": "RAISE IT AND I'LL KILL YOU",
-   "hi": [
-    "$1.50",
-    "kill",
-    "losing"
-   ],
-   "lines": [
-    "Costco's CEO said they were losing their rear ends on this $1.50 hot dog.",
-    "The co-founder's reply? Raise it, and I'll kill you."
-   ]
-  },
-  {
-   "painter": "l_brand",
-   "lines": [
-    "This is Unseen Ledger, where we follow the money."
-   ]
-  },
-  {
-   "painter": "l_bars",
-   "header": "SAME PRICE FOR 40 YEARS",
-   "left": {
-    "value": "$1.50",
-    "label": "HOT DOG + SODA",
-    "num": 1.5,
-    "emoji": "🌭"
+   "painter": "l_iso",
+   "cam": {
+    "on": "you",
+    "zoom": 1.9,
+    "off": [
+     -0.6,
+     -0.2
+    ]
    },
-   "right": {
-    "value": "$4+",
-    "label": "WITH INFLATION",
-    "num": 4.4,
-    "emoji": "📈"
-   },
-   "hi": [
-    "$1.50",
-    "$4"
-   ],
+   "q": "$1.50 SINCE THE MID-1980s",
    "lines": [
-    "A hot dog and a soda: $1.50, for about 40 years.",
-    "With inflation, it should cost over $4."
-   ]
-  },
-  {
-   "painter": "l_flip",
-   "emoji": "🌭",
-   "stamp": "LOSING MONEY ON PURPOSE",
-   "pill": "THE REAL PRODUCT",
-   "card": "MEMBERSHIP",
-   "hi": [
-    "purpose",
-    "membership"
+    "Costco's hot dog has cost $1.50 since the mid-1980s."
    ],
-   "lines": [
-    "So why lose money on purpose?",
-    "Because the real product is the membership."
-   ]
-  },
-  {
-   "painter": "l_cards",
-   "header": "$297 BILLION OF STUFF",
-   "cards": [
+   "hi": [
+    "$1.50"
+   ],
+   "beats": [
     {
-     "emoji": "🛒",
-     "label": "SOLD NEAR COST"
+     "do": "walk",
+     "who": "you",
+     "at": 0,
+     "path": [
+      [
+       8.6,
+       7.6
+      ]
+     ],
+     "speed": 1.2
     },
     {
-     "emoji": "🪙",
-     "label": "2¢ PER DOLLAR"
+     "do": "pick",
+     "who": "you",
+     "say": "hot",
+     "color": "orange",
+     "pop": "$1.50"
+    },
+    {
+     "do": "emote",
+     "who": "staff",
+     "say": "cost",
+     "face": "happy"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "mid-1980s",
+     "face": "happy"
     }
-   ],
-   "hi": [
-    "297",
-    "2 cents"
-   ],
-   "lines": [
-    "Last year, Costco sold $297 billion of stuff, near cost.",
-    "Its profit on all of it? Under 2 cents per dollar."
-   ],
-   "tail": 0.8
+   ]
   },
   {
-   "painter": "l_bars",
-   "header": "THE MEMBERSHIP FEES",
-   "left": {
-    "value": "$5.9B",
-    "label": "MEMBERSHIP FEES",
-    "num": 5.907,
-    "emoji": "💳"
-   },
-   "right": {
-    "value": "$5.8B",
-    "label": "PROFIT ON GOODS",
-    "num": 5.778,
-    "emoji": "🛒"
-   },
+   "painter": "l_iso",
+   "cam": [
+    8.2,
+    7.0,
+    1.5
+   ],
+   "lines": [
+    "With inflation, it should cost about $4.40."
+   ],
+   "hi": [
+    "$4.40"
+   ],
+   "beats": [
+    {
+     "do": "note",
+     "text": "SHOULD BE $4.40",
+     "say": "$4.40",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "inflation",
+     "face": "surprised",
+     "mark": "!"
+    },
+    {
+     "do": "cam",
+     "say": "should",
+     "on": "you",
+     "zoom": 2.2,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    9.8,
+    6.0,
+    1.75
+   ],
+   "lines": [
+    "A Costco boss said they were losing their rear ends.",
+    "Co-founder Jim Sinegal: raise it, and I'll kill you."
+   ],
+   "hi": [
+    "losing",
+    "kill"
+   ],
+   "beats": [
+    {
+     "do": "enter",
+     "who": "ceo",
+     "say": "boss"
+    },
+    {
+     "do": "emote",
+     "who": "ceo",
+     "say": "losing",
+     "face": "sad"
+    },
+    {
+     "do": "enter",
+     "who": "founder",
+     "say": "Co-founder"
+    },
+    {
+     "do": "emote",
+     "who": "founder",
+     "say": "raise",
+     "face": "confused",
+     "mark": "!"
+    },
+    {
+     "do": "note",
+     "text": "RAISE IT, AND I'LL KILL YOU",
+     "say": "kill",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "emote",
+     "who": "ceo",
+     "say": "kill",
+     "face": "surprised",
+     "mark": "!"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    3.2,
+    8.0,
+    1.5
+   ],
+   "lines": [
+    "Because the hot dog isn't the product.",
+    "The membership is."
+   ],
+   "hi": [
+    "membership"
+   ],
+   "beats": [
+    {
+     "do": "glow",
+     "id": "desk",
+     "say": "membership"
+    },
+    {
+     "do": "note",
+     "text": "THE MEMBERSHIP",
+     "say": "membership",
+     "style": "answer",
+     "sy": 0.17
+    },
+    {
+     "do": "emote",
+     "who": "clerk",
+     "say": "membership",
+     "face": "happy"
+    },
+    {
+     "do": "cam",
+     "say": "membership",
+     "on": "clerk",
+     "zoom": 2.1,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    2.6,
+    9.6,
+    1.2
+   ],
+   "lines": [
+    "Fees brought in $5.9 billion in fiscal 2026.",
+    "More than its profit on everything it sold."
+   ],
    "hi": [
     "$5.9",
-    "beats"
-   ],
-   "lines": [
-    "Now the membership fees: $5.9 billion.",
-    "That beats its profit on goods, about $5.8 billion."
-   ]
-  },
-  {
-   "painter": "l_stats",
-   "count": {
-    "value": "84 MILLION",
-    "label": "PAYING MEMBERS"
-   },
-   "ring": {
-    "value": "92%",
-    "label": "RENEW EVERY YEAR",
-    "pct": 92.3
-   },
-   "hi": [
-    "84",
-    "92%"
-   ],
-   "lines": [
-    "84 million members pay that fee.",
-    "And 92% pay it again, every year."
-   ]
-  },
-  {
-   "painter": "l_payoff",
-   "emoji": "🌭",
-   "card": "MEMBERSHIP",
-   "answer": "THE HOT DOG SELLS THE MEMBERSHIP",
-   "follow": "FOLLOW UNSEEN LEDGER",
-   "hi": [
-    "membership",
     "profit"
    ],
+   "beats": [
+    {
+     "do": "crowd",
+     "id": "members",
+     "say": "Fees",
+     "x": 0.7,
+     "y": 10.4,
+     "cols": 6,
+     "rows": 2,
+     "gap": 0.55,
+     "dir": 1,
+     "scale": 0.6,
+     "lit": 11
+    },
+    {
+     "do": "coins",
+     "say": "$5.9",
+     "path": [
+      [
+       1.6,
+       10.6
+      ],
+      [
+       2.4,
+       9.8
+      ],
+      [
+       2.9,
+       9.0
+      ]
+     ],
+     "n": 16
+    },
+    {
+     "do": "note",
+     "text": "$5.9 BILLION IN FEES",
+     "say": "$5.9",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "note",
+     "text": "MORE THAN ITS PROFIT",
+     "say": "profit",
+     "style": "note",
+     "sy": 0.25
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    1.9,
+    10.6,
+    1.7
+   ],
    "lines": [
-    "The $1.50 hot dog makes the membership feel worth it.",
-    "And the membership is where the profit is.",
-    "Follow Unseen Ledger for more."
+    "And 92% renew in the US and Canada."
+   ],
+   "hi": [
+    "92%"
+   ],
+   "beats": [
+    {
+     "do": "dim",
+     "id": "members",
+     "say": "renew"
+    },
+    {
+     "do": "note",
+     "text": "92% RENEW",
+     "say": "92%",
+     "style": "big",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    6.0,
+    8.0,
+    1.1
+   ],
+   "lines": [
+    "So next time you grab that hot dog, remember:"
+   ],
+   "hi": [
+    "hot",
+    "dog"
+   ],
+   "beats": [
+    {
+     "do": "cam",
+     "say": "next",
+     "on": "you",
+     "zoom": 1.9,
+     "off": [
+      -0.6,
+      -0.2
+     ],
+     "dur": 1.2
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "grab",
+     "face": "happy"
+    },
+    {
+     "do": "pick",
+     "who": "you",
+     "say": "dog",
+     "color": "orange",
+     "pop": "$1.50"
+    }
    ]
   }
  ]
