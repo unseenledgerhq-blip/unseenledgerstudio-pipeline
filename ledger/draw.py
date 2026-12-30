@@ -521,18 +521,19 @@ def text(c, s, x, y, size, fill=(1, 1, 1), stroke=INK, sw=10, weight="Black", al
     return e
 
 
-def caption(c, words, y, pop=1.0, size=96, hi=(), maxw=860, cx=W * 0.47):
+def caption(c, words, y, pop=1.0, size=96, hi=(), maxw=780, cx=W * 0.46):
     """Big Shorts captions: 1-3 words, white with a heavy outline; highlighted words in yellow."""
     s = " ".join(words)
+    gap = 0.14                                       # extra word space: the heavy outline eats plain spaces
     e = text_size(c, s, size)
-    while e.x_advance > maxw and size > 50:
+    while e.x_advance + gap * size * (len(words) - 1) > maxw and size > 50:
         size -= 6
         e = text_size(c, s, size)
     c.save()
     k = 0.82 + 0.18 * back_out(pop)
     c.translate(cx, y)
     c.scale(k, k)
-    x = -e.x_advance / 2
+    x = -(e.x_advance + gap * size * (len(words) - 1)) / 2
     for i, w in enumerate(words):
         piece = w + (" " if i < len(words) - 1 else "")
         col = YELLOW if w.strip(".,!?;:'\"").lower() in hi else (1, 1, 1)
@@ -545,7 +546,7 @@ def caption(c, words, y, pop=1.0, size=96, hi=(), maxw=860, cx=W * 0.47):
         c.stroke_preserve()
         c.set_source_rgb(*col)
         c.fill()
-        x += ew.x_advance
+        x += ew.x_advance + gap * size
     c.restore()
 
 

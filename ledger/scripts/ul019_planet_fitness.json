@@ -1,19 +1,20 @@
 {
  "id": "ul019_planet_fitness",
+ "format": 2,
  "module": "ledger",
  "place": null,
  "narrator": {
   "tts": "kokoro",
-  "voice": "af_heart"
+  "voice": "af_heart",
+  "speed": 1.1
  },
- "title": "Why Planet Fitness Wants You to Skip the Gym #planetfitness #business",
- "description": "Planet Fitness averages over 7,000 members per club, but NPR reported most of its gyms hold around 300 people. The model works because most members rarely show up, and every one of them still pays.\n\nSources: Planet Fitness 2025 results (about 20.8 million members, 2,896 clubs); NPR Planet Money (Dec 2014) on club capacity and no-shows; CBS News (May 2024) on the $10 to $15 Classic price and Black Card share.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "title": "Why Is Planet Fitness So Cheap? 🤔",
+ "description": "One club averages over 7,000 members, but most clubs hold around 300 people at once. The gym is built for the members who don't come.",
  "tags": [
   "planet fitness",
-  "gym",
+  "gym membership",
+  "cheap gym",
   "business",
-  "subscription",
-  "membership",
   "money",
   "shorts"
  ],
@@ -25,124 +26,496 @@
   "Years at $10 = 2024 - 1998 = 26",
   "At most 300 / 7,182 = 4.2% of a club's members fit inside at once, so most are not there at any moment"
  ],
+ "story_type": "store tricks",
+ "review": {
+  "score": 6,
+  "by": "2 independent reviewer agents",
+  "date": "2026-12-30",
+  "notes": "6/10 and 6.5/10 (Dec 30 round 4: 300-inside vs rest-outside picture, shorter $10 beat)"
+ },
+ "world": {
+  "floor": {
+   "w": 12,
+   "d": 12,
+   "wall_h": 2.4
+  },
+  "walls": true,
+  "props": [
+   {
+    "id": "tm1",
+    "kind": "treadmill",
+    "x": 1.6,
+    "y": 2.8,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "purple"
+   },
+   {
+    "id": "tm2",
+    "kind": "treadmill",
+    "x": 1.6,
+    "y": 4.1,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "purple"
+   },
+   {
+    "id": "tm3",
+    "kind": "treadmill",
+    "x": 1.6,
+    "y": 5.4,
+    "w": 1.4,
+    "d": 0.7,
+    "color": "purple"
+   },
+   {
+    "kind": "rack",
+    "x": 5.2,
+    "y": 0.6,
+    "w": 0.8,
+    "d": 2.4,
+    "h": 1.0
+   },
+   {
+    "kind": "rack",
+    "x": 0.3,
+    "y": 7.0,
+    "w": 0.7,
+    "d": 1.4,
+    "h": 1.0
+   },
+   {
+    "id": "desk",
+    "kind": "counter",
+    "x": 6.6,
+    "y": 6.2,
+    "w": 0.8,
+    "d": 1.8,
+    "h": 0.9,
+    "color": "purple"
+   },
+   {
+    "kind": "plant",
+    "x": 7.8,
+    "y": 1.0,
+    "w": 0.6,
+    "d": 0.6,
+    "h": 1.1
+   },
+   {
+    "kind": "box",
+    "x": 0.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 0.55,
+    "color": "teal"
+   },
+   {
+    "kind": "box",
+    "x": 1.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 0.55,
+    "color": "teal"
+   },
+   {
+    "kind": "box",
+    "x": 2.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 0.55,
+    "color": "teal"
+   },
+   {
+    "kind": "box",
+    "x": 3.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 0.55,
+    "color": "teal"
+   },
+   {
+    "kind": "box",
+    "x": 4.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 0.55,
+    "color": "teal"
+   },
+   {
+    "kind": "box",
+    "x": 5.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 0.55,
+    "color": "teal"
+   },
+   {
+    "kind": "box",
+    "x": 6.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 0.55,
+    "color": "teal"
+   },
+   {
+    "kind": "box",
+    "x": 8.0,
+    "y": 8.7,
+    "w": 1.0,
+    "d": 0.25,
+    "h": 0.55,
+    "color": "teal"
+   },
+   {
+    "kind": "arrow",
+    "x": 7.5,
+    "y": 9.6,
+    "w": 0.8,
+    "dir": [
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "home1",
+    "kind": "sofa",
+    "x": 11.0,
+    "y": 9.0,
+    "w": 0.9,
+    "d": 1.6,
+    "h": 0.9,
+    "color": "orange"
+   }
+  ],
+  "actors": {
+   "you": {
+    "x": 2.2,
+    "y": 3.15,
+    "shirt": "yellow",
+    "hair": "brown",
+    "skin": "skin2",
+    "dir": 1
+   },
+   "m2": {
+    "x": 2.2,
+    "y": 5.75,
+    "shirt": "teal",
+    "hair": "black",
+    "skin": "skin3",
+    "dir": 1
+   },
+   "m3": {
+    "x": 4.6,
+    "y": 1.8,
+    "shirt": "red",
+    "hair": "blond",
+    "skin": "skin1",
+    "dir": 1
+   },
+   "staff": {
+    "x": 7.0,
+    "y": 7.4,
+    "shirt": "purple",
+    "hair": "black",
+    "skin": "skin1",
+    "dir": -1,
+    "role": "boss",
+    "hidden": true
+   }
+  }
+ },
  "scenes": [
   {
-   "painter": "l_hook",
-   "emoji": "🏋️",
-   "tag": "SKIP",
-   "stamp": "NO-SHOWS",
-   "hi": [
-    "skip",
-    "show up"
+   "painter": "l_iso",
+   "cam": [
+    3.6,
+    6.9,
+    0.92
    ],
+   "q": "7,000 MEMBERS. ROOM FOR 300.",
    "lines": [
-    "Planet Fitness is counting on you to skip the gym.",
-    "As NPR put it, it knows members won't show up."
-   ]
-  },
-  {
-   "painter": "l_brand",
-   "lines": [
-    "This is Unseen Ledger, where we follow the money."
-   ]
-  },
-  {
-   "painter": "l_bars",
-   "header": "ONE CLUB",
-   "left": {
-    "value": "7,000+",
-    "label": "MEMBERS",
-    "num": 7182,
-    "emoji": "🧍"
-   },
-   "right": {
-    "value": "300",
-    "label": "FIT AT ONCE",
-    "num": 300,
-    "emoji": "🚪"
-   },
+    "Over 7,000 members. Room for around 300.",
+    "That's the average Planet Fitness club."
+   ],
    "hi": [
     "7,000",
     "300"
    ],
-   "lines": [
-    "One club averages over 7,000 members.",
-    "But NPR found most clubs fit around 300 at once."
-   ]
-  },
-  {
-   "painter": "l_stats",
-   "count": {
-    "value": "20.8M",
-    "label": "MEMBERS"
-   },
-   "ring": {
-    "value": "60%+",
-    "label": "BLACK CARD",
-    "pct": 60
-   },
-   "hi": [
-    "20.8",
-    "60%"
-   ],
-   "lines": [
-    "That's 20.8 million members in total.",
-    "And over 60% pick the pricier Black Card."
-   ]
-  },
-  {
-   "painter": "l_flip",
-   "emoji": "💳",
-   "stamp": "$10 FOR 26 YEARS",
-   "pill": "NOW $15",
-   "card": "TOO CHEAP TO QUIT",
-   "hi": [
-    "$10",
-    "$15"
-   ],
-   "lines": [
-    "Its basic plan cost $10 a month for 26 years.",
-    "Now it's $15 for new members, still too cheap to quit."
-   ]
-  },
-  {
-   "painter": "l_cards",
-   "header": "WHY IT WORKS",
-   "cards": [
+   "beats": [
     {
-     "emoji": "🛋️",
-     "label": "MOST AREN'T THERE"
+     "do": "jog",
+     "who": "you",
+     "at": 0
     },
     {
-     "emoji": "💸",
-     "label": "EVERYONE PAYS"
+     "do": "jog",
+     "who": "m2",
+     "at": 0
+    },
+    {
+     "do": "crowd",
+     "id": "members",
+     "at": 0.0,
+     "x": 2.2,
+     "y": 9.3,
+     "cols": 6,
+     "rows": 4,
+     "gap": 0.6,
+     "dir": -1,
+     "lit": 1,
+     "scale": 0.6,
+     "leave_to": [
+      9.8,
+      10.8
+     ]
+    },
+    {
+     "do": "glow",
+     "id": "tm1",
+     "say": "room"
+    },
+    {
+     "do": "glow",
+     "id": "tm2",
+     "say": "room"
+    },
+    {
+     "do": "glow",
+     "id": "tm3",
+     "say": "300"
     }
-   ],
-   "hi": [
-    "aren't there",
-    "pays"
-   ],
-   "tail": 0.8,
-   "lines": [
-    "Here's why it works.",
-    "At any moment, most members aren't there.",
-    "But everyone pays, every month."
    ]
   },
   {
-   "painter": "l_payoff",
-   "emoji": "🏋️",
-   "card": "THE NO-SHOWS",
-   "answer": "NO-SHOWS PAY FOR THE GYM",
-   "follow": "FOLLOW UNSEEN LEDGER",
+   "painter": "l_iso",
+   "cam": {
+    "on": "you",
+    "zoom": 2.1
+   },
+   "lines": [
+    "So how is it this cheap?"
+   ],
    "hi": [
-    "no-shows",
-    "gym"
+    "cheap"
+   ],
+   "beats": [
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "how",
+     "face": "confused",
+     "mark": "?"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    3.8,
+    9.4,
+    1.15
    ],
    "lines": [
-    "The people who show up get a cheap, empty gym.",
-    "The no-shows pay for the gym.",
-    "Follow Unseen Ledger for more."
+    "Only about 1 in 24 members fits inside at once."
+   ],
+   "hi": [
+    "24"
+   ],
+   "beats": [
+    {
+     "do": "dim",
+     "id": "members",
+     "say": "1"
+    },
+    {
+     "do": "note",
+     "text": "1 IN 24 FITS",
+     "say": "24",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "cam",
+     "say": "inside",
+     "x": 3.0,
+     "y": 6.6,
+     "zoom": 1.0,
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.8,
+    8.6,
+    0.95
+   ],
+   "lines": [
+    "As NPR put it, it knows members won't show up."
+   ],
+   "hi": [
+    "won't"
+   ],
+   "beats": [
+    {
+     "do": "leave",
+     "id": "members",
+     "say": "NPR"
+    },
+    {
+     "do": "note",
+     "text": "MEMBERS WON'T SHOW UP",
+     "say": "members",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "cam",
+     "say": "won't",
+     "x": 8.4,
+     "y": 9.4,
+     "zoom": 1.35,
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.0,
+    5.0,
+    2.4
+   ],
+   "lines": [
+    "Its basic plan was $10 a month from 1998 to 2024."
+   ],
+   "hi": [
+    "$10"
+   ],
+   "beats": [
+    {
+     "do": "enter",
+     "who": "staff",
+     "at": 0.05
+    },
+    {
+     "do": "note",
+     "text": "$10 A MONTH",
+     "say": "$10",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "note",
+     "text": "1998 TO 2024",
+     "say": "1998",
+     "style": "note",
+     "sy": 0.26
+    },
+    {
+     "do": "cam",
+     "say": "1998",
+     "x": 5.6,
+     "y": 6.2,
+     "zoom": 1.6,
+     "dur": 0.9
+    },
+    {
+     "do": "emote",
+     "who": "staff",
+     "say": "month",
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    8.4,
+    9.2,
+    1.1
+   ],
+   "lines": [
+    "The no-shows pay for the gym."
+   ],
+   "hi": [
+    "no-shows"
+   ],
+   "beats": [
+    {
+     "do": "coins",
+     "say": "no-shows",
+     "path": [
+      [
+       10.3,
+       11.2
+      ],
+      [
+       9.0,
+       9.6
+      ],
+      [
+       7.6,
+       8.4
+      ],
+      [
+       7.0,
+       7.2
+      ]
+     ],
+     "n": 16
+    },
+    {
+     "do": "note",
+     "text": "THE NO-SHOWS PAY",
+     "say": "pay",
+     "style": "answer",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    6.0,
+    7.0,
+    1.0
+   ],
+   "lines": [
+    "So next time your gym feels empty, remember:"
+   ],
+   "hi": [
+    "empty"
+   ],
+   "beats": [
+    {
+     "do": "cam",
+     "say": "next",
+     "x": 3.6,
+     "y": 6.9,
+     "zoom": 0.92,
+     "dur": 1.2
+    },
+    {
+     "do": "jog",
+     "who": "you",
+     "say": "gym"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "empty",
+     "face": "happy"
+    }
    ]
   }
  ]

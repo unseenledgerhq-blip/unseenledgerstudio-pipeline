@@ -41,6 +41,13 @@ else:
     for line in json.loads(spoken_file.read_text()):
         if "$" in line or re.search(r"\d\.\d", line):
             problems.append(f"amount not spoken as words: {line!r}")
+script = Path(__file__).resolve().parent / "scripts" / f"{vid.stem}.json"
+if script.exists() and json.loads(script.read_text()).get("format") == 2:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import format2                                   # format v2: about 30 s, question first (2026-12-30)
+    if float(q.get("duration_s") or 0) > format2.MAX_S:
+        problems.append(f"format v2 Short is {q.get('duration_s')} s; the cap is {format2.MAX_S:.0f} s")
+    problems += [f"format v2: {x}" for x in format2.structure(json.loads(script.read_text()))]
 sync_file = d / "sync.json"
 if not sync_file.exists() or not json.loads(sync_file.read_text()).get("passed"):
     problems.append("rule 23 sync failed: a visual shows before (or without) its words")

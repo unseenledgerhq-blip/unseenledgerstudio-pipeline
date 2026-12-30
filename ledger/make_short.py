@@ -77,7 +77,7 @@ def narrate(script: dict, cache: Path, spoken_log: list | None = None):
     cache.mkdir(parents=True, exist_ok=True)
     scenes, pieces, t = [], [], 0.0
     nar = script.get("narrator") or {}             # per-Short narrator (voice test); default is the channel voice
-    n_engine, n_voice = nar.get("tts"), nar.get("voice")
+    n_engine, n_voice, n_speed = nar.get("tts"), nar.get("voice"), nar.get("speed")   # speed: format v2 1.1
     for sc in script["scenes"]:
         lead, tail = sc.get("lead", 0.10), sc.get("tail", 0.22)
         start, cur = t, lead
@@ -90,12 +90,13 @@ def narrate(script: dict, cache: Path, spoken_log: list | None = None):
                 raise SystemExit(f"speech check: {tts.speech_problems(said)} in {said!r}")
             if spoken_log is not None:
                 spoken_log.append(said)
-            key = hashlib.sha1(f"{n_voice or tts.VOICE}|{n_engine}|{tts.EDGE_VOICE}|{tts.SPEED}|{os.environ.get("SHORTS_TTS", tts.ENGINE)}|{said}".encode()).hexdigest()[:16]
+            key = hashlib.sha1(f"{n_voice or tts.VOICE}|{n_engine}|{tts.EDGE_VOICE}|{tts.SPEED}|{os.environ.get("SHORTS_TTS", tts.ENGINE)}|{n_speed or ''}|{said}".encode()).hexdigest()[:16]
             f = cache / f"{key}.npy"
             if f.exists():
                 a = np.load(f)
             else:
-                a = tts.say(text, voice=n_voice, engine=n_engine) if n_voice else tts.say(text)
+                a = (tts.say(text, voice=n_voice, engine=n_engine, speed=n_speed) if n_voice
+                     else tts.say(text, speed=n_speed))
                 np.save(f, a)
             d = len(a) / SR
             pieces.append((start + cur, a))
@@ -277,6 +278,23 @@ def sfx(name: str, rng) -> np.ndarray:
         n = int(SR * 0.25)
         x = np.arange(n) / SR
         return 0.35 * (np.sin(2 * np.pi * 120 * x) * _env(n, 0.002, 0.05) + 0.4 * rng.standard_normal(n) * _env(n, 0.001, 0.01))
+    if name == "step":                               # soft footstep (iso scenes, 2026-12-30)
+        n = int(SR * 0.08)
+        x = np.arange(n) / SR
+        return 0.07 * (np.sin(2 * np.pi * 95 * x) * _env(n, 0.002, 0.025)
+                       + 0.25 * rng.standard_normal(n) * _env(n, 0.001, 0.008))
+    if name == "thunk":                              # a number lands
+        n = int(SR * 0.3)
+        x = np.arange(n) / SR
+        return 0.32 * np.sin(2 * np.pi * (80 * x + 40 * x * x)) * _env(n, 0.002, 0.09)
+    if name == "coin":                               # coin clink
+        n = int(SR * 0.35)
+        x = np.arange(n) / SR
+        return 0.10 * (np.sin(2 * np.pi * 2093 * x) + 0.6 * np.sin(2 * np.pi * 3136 * x)) * _env(n, 0.001, 0.08)
+    if name == "boop":                               # cart drop
+        n = int(SR * 0.12)
+        x = np.arange(n) / SR
+        return 0.18 * np.sin(2 * np.pi * (700 * x - 1500 * x * x)) * _env(n, 0.002, 0.04)
     return np.zeros(1, np.float32)
 
 

@@ -1,0 +1,111 @@
+"""Format v2 (2026-12-30): question first, about 30 s, the place drawn in 3D-style isometric with acting people,
+no spoken brand line, old 45-50 s scripts parked."""
+import copy
+import json
+import sys
+from pathlib import Path
+
+import cairo
+
+ROOT = Path(__file__).resolve().parent.parent / "ledger"
+sys.path.insert(0, str(ROOT))
+import format2  # noqa: E402
+from scenes import SceneTime  # noqa: E402
+from topics import ledger as L  # noqa: E402
+from topics import iso  # noqa: E402
+
+V2 = ["ul017_ikea_maze", "ul019_planet_fitness"]
+
+
+def load(stem):
+    return json.loads((ROOT / "scripts" / f"{stem}.json").read_text())
+
+
+def test_v2_scripts_pass_the_gate():
+    for stem in V2:
+        assert format2.structure(load(stem)) == [], stem
+
+
+def test_review_score_holds_a_weak_short():
+    s = load("ul017_ikea_maze")
+    s.pop("owner_ok", None)
+    s["review"] = {"score": 6}
+    assert any(x.startswith("review score") for x in format2.check(s))
+    s["review"] = {"score": 8.5}
+    assert format2.check(s) == []
+
+
+def test_old_scripts_are_parked():
+    for p in (ROOT / "scripts").glob("*.json"):
+        s = json.loads(p.read_text())
+        if s.get("format") != 2:
+            assert format2.check(s)[0].startswith("format 1"), p.stem
+
+
+def test_gate_catches_the_old_habits():
+    s = load("ul017_ikea_maze")
+    bad = copy.deepcopy(s)
+    bad["title"] = "IKEA Maze Secret #ikea #business"
+    bad["scenes"][1]["lines"] = ["This is Unseen Ledger, where we follow the money."]
+    bad["scenes"][0]["lines"] = ["IKEA has been building stores since the 1950s in many countries around the world."]
+    probs = " | ".join(format2.check(bad))
+    assert "hashtags" in probs and "brand" in probs and "question" in probs
+    long = copy.deepcopy(s)
+    long["scenes"][2]["lines"] = long["scenes"][2]["lines"] * 6
+    assert any("spoken words" in x for x in format2.check(long))
+
+
+def test_rule23_every_note_is_said():
+    import sync
+    for stem in V2:
+        assert sync.script_problems(load(stem)) == [], stem
+
+
+def _frame(stem, k, t):
+    s = load(stem)
+    L.prepare(s)
+    sc = s["scenes"][k]
+    n = len(sc["lines"])
+    sc = dict(sc, start=0.0, dur=4.0, sstart=[i * 1.6 for i in range(n)], sdur=[1.5] * n)
+    st = SceneTime(t=t, dur=4.0, sent=0, sp=0.5, sstart=sc["sstart"], talk=0.5, T=t, sc=sc)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, L.W, L.H)
+    c = cairo.Context(surf)
+    L.PAINTERS["l_iso"](c, st)
+    return surf, st
+
+
+def test_iso_frame_is_bright_and_full():
+    import numpy as np
+    surf, _ = _frame("ul017_ikea_maze", 0, 1.0)
+    a = np.frombuffer(surf.get_data(), np.uint8).reshape(L.H, L.W, 4)[..., :3].astype(float)
+    assert a.mean() > 150                       # no dark, near-empty frames
+    assert (np.abs(np.diff(a, axis=1)).sum(axis=2) > 60).mean() > 0.02   # lots of drawn detail
+
+
+def test_character_moves_from_second_zero():
+    s = load("ul017_ikea_maze")
+    L.prepare(s)
+    sc = s["scenes"][0]
+    n = len(sc["lines"])
+    ss, sd = [i * 1.6 for i in range(n)], [1.5] * n
+    st0 = SceneTime(t=0.0, dur=3.2, sent=0, sp=0, sstart=ss, talk=0, T=0.0, sc=dict(sc, sdur=sd))
+    st1 = SceneTime(t=0.5, dur=3.2, sent=0, sp=0, sstart=ss, talk=0, T=0.5, sc=dict(sc, sdur=sd))
+    pos = []
+    for st in (st0, st1):
+        state = iso.new_state(sc["_world"])
+        for ev in sc["beats"]:
+            iso.apply(state, ev, iso.when(st, ev), st.t, st.dur, st=st)
+        pos.append((state["actors"]["you"]["x"], state["actors"]["you"]["y"]))
+    assert pos[0] != pos[1]
+
+
+def test_world_keeps_building_across_scenes():
+    s = load("ul017_ikea_maze")
+    L.prepare(s)
+    assert len(s["scenes"][-1]["_prior"]) > len(s["scenes"][1]["_prior"]) > 0
+    assert len(s["scenes"][1]["_prev_cam"]) == 3 and s["scenes"][1]["_prev_cam"] != s["scenes"][1]["cam"]
+
+
+def test_render_rule_in_repo_doc():
+    doc = (ROOT.parent / "AGENTS.md").read_text()
+    assert "2160x3840" in doc and "3840x2160" in doc and "useVideoConfig" in doc

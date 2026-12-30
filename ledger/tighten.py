@@ -45,7 +45,7 @@ def version(s: dict) -> int:
 
 def needs(s: dict) -> bool:
     """Queued scripts not yet rewritten to the current rules (VERSION), tried at most MAX_TRIES times each."""
-    if version(s) >= VERSION or s.get(TRIES, 0) >= MAX_TRIES:
+    if s.get("format") == 2 or version(s) >= VERSION or s.get(TRIES, 0) >= MAX_TRIES:
         return False
     return (spoken_words(s) > refill.WORDS[1]
             or any(x.startswith(MUST) for x in growth.script_problems(s, refill.FOLLOW_LINE)))

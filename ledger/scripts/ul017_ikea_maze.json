@@ -1,20 +1,22 @@
 {
  "id": "ul017_ikea_maze",
+ "format": 2,
  "module": "ledger",
  "place": null,
  "narrator": {
   "tts": "kokoro",
-  "voice": "af_heart"
+  "voice": "af_heart",
+  "speed": 1.1
  },
- "title": "Why IKEA Makes You Walk the Whole Store #ikea #business",
- "description": "IKEA's winding layout walks you past its whole catalog and through the marketplace, where a professor who studied it says a staggering share of purchases are impulse buys. Stores still drew 915 million visits last year.\n\nSources: IKEA newsroom, Oct 2026 FY25 retail sales (44.6 billion euros, 915 million store visits up from 899 million, online 28% of turnover); TIME, quoting UCL professor Alan Penn on the layout; The Hustle, Jun 2024, on Penn's UCL affiliation.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "title": "Why IKEA Is Built Like a Maze 🤔",
+ "description": "IKEA's winding path isn't bad design. A UCL professor calls it the catalog in physical form, and says a staggering amount of marketplace purchases are impulse buys.",
  "tags": [
   "ikea",
+  "ikea maze",
   "store layout",
+  "retail psychology",
   "impulse buying",
-  "retail",
   "business",
-  "money",
   "shorts"
  ],
  "sources": [
@@ -22,125 +24,999 @@
   "TIME NewsFeed, 'How IKEA Seduces Its Customers: By Trapping Them', quoting Alan Penn: the path is 'effectively their catalog in physical form'; 'You're directed through their marketplace area where a staggering amount of purchases are impulse buys'; 'Because the layout is so confusing you know you won't be able to go back and get it later'",
   "The Hustle, Jun 24 2024: cites interviews with Alan Penn (UCL)"
  ],
+ "story_type": "store tricks",
+ "review": {
+  "score": 5,
+  "by": "2 independent reviewer agents",
+  "date": "2026-12-30",
+  "notes": "IKEA 5/10 and 5/10 (Dec 30 round 4: needs a literal top-down route, bigger hero, no filler line)"
+ },
+ "world": {
+  "floor": {
+   "w": 12,
+   "d": 12,
+   "wall_h": 2.4
+  },
+  "walls": true,
+  "props": [
+   {
+    "kind": "shelf",
+    "x": 2.2,
+    "y": 0.0,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.2,
+    "y": 1.2,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.2,
+    "y": 2.4,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.2,
+    "y": 3.6,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.2,
+    "y": 4.8,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.2,
+    "y": 6.0,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.2,
+    "y": 7.2,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.2,
+    "y": 8.4,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 2.4,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 3.6,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 4.8,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 6.0,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 7.2,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 8.4,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 9.6,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 10.8,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 7.0,
+    "y": 0.0,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 7.0,
+    "y": 1.2,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 7.0,
+    "y": 2.4,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 7.0,
+    "y": 3.6,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 7.0,
+    "y": 4.8,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 7.0,
+    "y": 6.0,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 7.0,
+    "y": 7.2,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 7.0,
+    "y": 8.4,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.4,
+    "y": 2.4,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.4,
+    "y": 3.6,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.4,
+    "y": 4.8,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.4,
+    "y": 6.0,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.4,
+    "y": 7.2,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.4,
+    "y": 8.4,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.4,
+    "y": 9.6,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.4,
+    "y": 10.8,
+    "w": 0.5,
+    "d": 1.2,
+    "h": 1.05,
+    "color": "blue"
+   },
+   {
+    "id": "sofa",
+    "kind": "sofa",
+    "x": 0.15,
+    "y": 2.0,
+    "w": 0.9,
+    "d": 1.9,
+    "h": 0.9,
+    "color": "teal"
+   },
+   {
+    "id": "bed",
+    "kind": "bed",
+    "x": 0.15,
+    "y": 5.2,
+    "w": 1.1,
+    "d": 1.7,
+    "h": 0.8,
+    "color": "pink"
+   },
+   {
+    "kind": "plant",
+    "x": 0.2,
+    "y": 8.0,
+    "w": 0.7,
+    "d": 0.7,
+    "h": 1.2
+   },
+   {
+    "id": "kitchen",
+    "kind": "counter",
+    "x": 2.8,
+    "y": 5.0,
+    "w": 0.7,
+    "d": 2.2,
+    "h": 0.9,
+    "color": "white"
+   },
+   {
+    "id": "sofa2",
+    "kind": "sofa",
+    "x": 2.8,
+    "y": 8.4,
+    "w": 0.9,
+    "d": 1.8,
+    "h": 0.9,
+    "color": "orange"
+   },
+   {
+    "kind": "plant",
+    "x": 3.9,
+    "y": 3.0,
+    "w": 0.6,
+    "d": 0.6,
+    "h": 1.1
+   },
+   {
+    "id": "bin3_3.0",
+    "kind": "bin",
+    "x": 5.2,
+    "y": 3.0,
+    "w": 0.6,
+    "d": 1.0,
+    "h": 0.55,
+    "color": "yellow"
+   },
+   {
+    "id": "bin3_4.6",
+    "kind": "bin",
+    "x": 5.2,
+    "y": 4.6,
+    "w": 0.6,
+    "d": 1.0,
+    "h": 0.55,
+    "color": "yellow"
+   },
+   {
+    "id": "bin3_6.2",
+    "kind": "bin",
+    "x": 5.2,
+    "y": 6.2,
+    "w": 0.6,
+    "d": 1.0,
+    "h": 0.55,
+    "color": "yellow"
+   },
+   {
+    "id": "bin3_7.8",
+    "kind": "bin",
+    "x": 5.2,
+    "y": 7.8,
+    "w": 0.6,
+    "d": 1.0,
+    "h": 0.55,
+    "color": "yellow"
+   },
+   {
+    "kind": "bin",
+    "x": 7.6,
+    "y": 4.0,
+    "w": 0.6,
+    "d": 1.0,
+    "h": 0.55,
+    "color": "yellow"
+   },
+   {
+    "kind": "bin",
+    "x": 7.6,
+    "y": 6.0,
+    "w": 0.6,
+    "d": 1.0,
+    "h": 0.55,
+    "color": "yellow"
+   },
+   {
+    "kind": "bin",
+    "x": 7.6,
+    "y": 8.0,
+    "w": 0.6,
+    "d": 1.0,
+    "h": 0.55,
+    "color": "yellow"
+   },
+   {
+    "id": "till",
+    "kind": "counter",
+    "x": 10.0,
+    "y": 9.2,
+    "w": 0.7,
+    "d": 1.4,
+    "h": 0.85,
+    "color": "grey"
+   },
+   {
+    "kind": "door",
+    "x": 11.6,
+    "y": 10.6,
+    "w": 0.3,
+    "d": 1.2,
+    "h": 2.0,
+    "color": "green"
+   },
+   {
+    "kind": "arrow",
+    "x": 1.6,
+    "y": 1.4,
+    "w": 0.8,
+    "dir": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 1.6,
+    "y": 6.5,
+    "w": 0.8,
+    "dir": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 3.3,
+    "y": 10.6,
+    "w": 0.8,
+    "dir": [
+     1,
+     0
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 4.0,
+    "y": 7.0,
+    "w": 0.8,
+    "dir": [
+     0,
+     -1
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 4.0,
+    "y": 1.8,
+    "w": 0.8,
+    "dir": [
+     0,
+     -1
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 5.6,
+    "y": 1.4,
+    "w": 0.8,
+    "dir": [
+     1,
+     0
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 6.4,
+    "y": 5.5,
+    "w": 0.8,
+    "dir": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 8.2,
+    "y": 10.6,
+    "w": 0.8,
+    "dir": [
+     1,
+     0
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 8.8,
+    "y": 7.0,
+    "w": 0.8,
+    "dir": [
+     0,
+     -1
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 10.6,
+    "y": 1.5,
+    "w": 0.8,
+    "dir": [
+     1,
+     0
+    ]
+   },
+   {
+    "kind": "arrow",
+    "x": 10.4,
+    "y": 6.0,
+    "w": 0.8,
+    "dir": [
+     0,
+     1
+    ]
+   }
+  ],
+  "actors": {
+   "you": {
+    "x": 1.6,
+    "y": 0.6,
+    "shirt": "red",
+    "hair": "brown",
+    "skin": "skin1",
+    "cart": true
+   },
+   "boss": {
+    "x": 11.0,
+    "y": 9.8,
+    "shirt": "blue",
+    "hair": "black",
+    "skin": "skin2",
+    "role": "boss",
+    "hidden": true,
+    "dir": -1
+   },
+   "prof": {
+    "x": 0.9,
+    "y": 4.4,
+    "shirt": "white",
+    "hair": "grey",
+    "skin": "skin1",
+    "role": "boss",
+    "hidden": true,
+    "dir": 1
+   },
+   "next": {
+    "x": 1.6,
+    "y": 0.0,
+    "shirt": "red",
+    "hair": "brown",
+    "skin": "skin1",
+    "cart": true,
+    "hidden": true
+   }
+  }
+ },
  "scenes": [
   {
-   "painter": "l_hook",
-   "emoji": "🛋️",
-   "tag": "MAZE",
-   "stamp": "BUY IT NOW",
-   "hi": [
-    "maze",
-    "now"
+   "painter": "l_iso",
+   "cam": [
+    2.0,
+    2.6,
+    1.4
    ],
+   "q": "IKEA'S MAZE IS ON PURPOSE",
    "lines": [
-    "IKEA's maze is on purpose, says a UCL professor.",
-    "You buy it now, knowing you won't be able to go back and get it later."
-   ]
-  },
-  {
-   "painter": "l_brand",
-   "lines": [
-    "This is Unseen Ledger, where we follow the money."
-   ]
-  },
-  {
-   "painter": "l_stats",
-   "count": {
-    "value": "44.6B",
-    "label": "EUROS IN SALES"
-   },
-   "ring": {
-    "value": "28%",
-    "label": "SALES ONLINE",
-    "pct": 28
-   },
-   "hi": [
-    "44.6",
-    "28%"
+    "IKEA's maze is on purpose.",
+    "A UCL professor says so."
    ],
-   "lines": [
-    "Last year, IKEA made 44.6 billion euros in sales.",
-    "Only 28% of sales came online. The store still rules."
-   ]
-  },
-  {
-   "painter": "l_cards",
-   "header": "THE LAYOUT",
-   "cards": [
+   "hi": [
+    "purpose",
+    "professor"
+   ],
+   "beats": [
     {
-     "emoji": "📖",
-     "label": "PHYSICAL CATALOG"
+     "do": "walk",
+     "who": "you",
+     "at": 0,
+     "path": [
+      [
+       1.6,
+       3.6
+      ]
+     ],
+     "trail": true,
+     "speed": 1.6
     },
     {
-     "emoji": "🛒",
-     "label": "THE MARKETPLACE"
+     "do": "emote",
+     "who": "you",
+     "say": "maze",
+     "face": "confused",
+     "mark": "?"
+    },
+    {
+     "do": "enter",
+     "who": "prof",
+     "say": "UCL"
+    },
+    {
+     "do": "cam",
+     "say": "UCL",
+     "x": 1.2,
+     "y": 3.9,
+     "zoom": 1.9,
+     "dur": 0.7
+    },
+    {
+     "do": "emote",
+     "who": "prof",
+     "say": "professor",
+     "face": "happy"
     }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": {
+    "on": "you",
+    "zoom": 1.8
+   },
+   "lines": [
+    "He calls the path their catalog in physical form."
    ],
    "hi": [
     "catalog",
-    "marketplace"
+    "physical"
    ],
-   "lines": [
-    "Look at the layout.",
-    "Professor Alan Penn calls it their catalog in physical form.",
-    "Then you're directed through the marketplace area."
-   ],
-   "tail": 0.8
+   "beats": [
+    {
+     "do": "walk",
+     "who": "you",
+     "at": 0.1,
+     "path": [
+      [
+       1.6,
+       10.6
+      ],
+      [
+       3.6,
+       10.6
+      ],
+      [
+       3.6,
+       8.2
+      ]
+     ],
+     "trail": true,
+     "speed": 3.2
+    },
+    {
+     "do": "cam",
+     "say": "catalog",
+     "x": 2.4,
+     "y": 8.2,
+     "zoom": 1.25,
+     "dur": 0.8
+    },
+    {
+     "do": "glow",
+     "id": "bed",
+     "say": "catalog"
+    },
+    {
+     "do": "glow",
+     "id": "sofa2",
+     "say": "catalog"
+    },
+    {
+     "do": "glow",
+     "id": "kitchen",
+     "say": "physical"
+    },
+    {
+     "do": "note",
+     "text": "CATALOG IN PHYSICAL FORM",
+     "say": "catalog",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "physical",
+     "face": "happy"
+    }
+   ]
   },
   {
-   "painter": "l_flip",
-   "emoji": "🛍️",
-   "stamp": "THE MONEY STEP",
-   "pill": "A STAGGERING AMOUNT",
-   "card": "IMPULSE BUYS",
+   "painter": "l_iso",
+   "cam": {
+    "on": "you",
+    "zoom": 1.6
+   },
+   "lines": [
+    "Then it walks you through the marketplace."
+   ],
+   "hi": [
+    "marketplace"
+   ],
+   "beats": [
+    {
+     "do": "walk",
+     "who": "you",
+     "at": 0.05,
+     "path": [
+      [
+       3.6,
+       1.4
+      ],
+      [
+       6.1,
+       1.4
+      ],
+      [
+       6.1,
+       3.4
+      ]
+     ],
+     "trail": true,
+     "speed": 4.0
+    },
+    {
+     "do": "cam",
+     "say": "walks",
+     "x": 5.4,
+     "y": 3.0,
+     "zoom": 1.45,
+     "dur": 0.9
+    },
+    {
+     "do": "note",
+     "text": "MARKETPLACE",
+     "say": "marketplace",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "marketplace",
+     "face": "happy",
+     "mark": "!"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": {
+    "on": "you",
+    "zoom": 2.2
+   },
+   "lines": [
+    "He says a staggering amount of purchases there are impulse buys."
+   ],
    "hi": [
     "staggering",
     "impulse"
    ],
-   "lines": [
-    "That's the money step.",
-    "Penn says a staggering amount of purchases there are impulse buys."
+   "beats": [
+    {
+     "do": "pick",
+     "who": "you",
+     "say": "staggering",
+     "color": "red"
+    },
+    {
+     "do": "pick",
+     "who": "you",
+     "say": "purchases",
+     "color": "teal"
+    },
+    {
+     "do": "note",
+     "text": "IMPULSE BUYS",
+     "say": "impulse",
+     "style": "big",
+     "sy": 0.17
+    },
+    {
+     "do": "pick",
+     "who": "you",
+     "say": "buys",
+     "color": "orange"
+    }
    ]
   },
   {
-   "painter": "l_bars",
-   "left": {
-    "value": "899 M",
-    "label": "VISITS YEAR BEFORE",
-    "num": 899,
-    "emoji": "🚶"
+   "painter": "l_iso",
+   "cam": {
+    "on": "you",
+    "zoom": 1.3,
+    "off": [
+     0.2,
+     -1.6
+    ]
    },
-   "right": {
-    "value": "915 M",
-    "label": "VISITS LAST YEAR",
-    "num": 915,
-    "emoji": "🏬"
-   },
+   "lines": [
+    "It's so confusing, you know you can't go back later.",
+    "So you grab it now."
+   ],
    "hi": [
-    "899",
-    "915"
+    "confusing",
+    "now"
+   ],
+   "beats": [
+    {
+     "do": "walk",
+     "who": "you",
+     "at": 0.05,
+     "path": [
+      [
+       6.1,
+       6.0
+      ]
+     ],
+     "trail": true
+    },
+    {
+     "do": "face",
+     "who": "you",
+     "say": "back",
+     "dir": -1
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "back",
+     "face": "surprised",
+     "mark": "!"
+    },
+    {
+     "do": "xmark",
+     "say": "back",
+     "x": 6.1,
+     "y": 3.9
+    },
+    {
+     "do": "xmark",
+     "say": "later",
+     "x": 4.9,
+     "y": 1.4
+    },
+    {
+     "do": "cam",
+     "say": "grab",
+     "on": "you",
+     "zoom": 2.2,
+     "dur": 0.8
+    },
+    {
+     "do": "face",
+     "who": "you",
+     "say": "grab",
+     "dir": 1
+    },
+    {
+     "do": "pick",
+     "who": "you",
+     "say": "grab",
+     "color": "purple"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "now",
+     "face": "happy",
+     "mark": ""
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.6,
+    5.6,
+    0.78
    ],
    "lines": [
-    "Store visits the year before: 899 million.",
-    "Visits last year: 915 million, and still growing."
-   ]
-  },
-  {
-   "painter": "l_payoff",
-   "emoji": "🛋️",
-   "card": "THE MAZE",
-   "answer": "THE MAZE IS THE SALESPERSON",
-   "follow": "FOLLOW UNSEEN LEDGER",
+    "The maze is the salesperson."
+   ],
    "hi": [
-    "maze",
     "salesperson"
    ],
+   "beats": [
+    {
+     "do": "walk",
+     "who": "you",
+     "at": 0.05,
+     "path": [
+      [
+       6.1,
+       8.0
+      ]
+     ],
+     "trail": true
+    },
+    {
+     "do": "note",
+     "text": "MAZE = SALESPERSON",
+     "say": "salesperson",
+     "style": "answer",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.6,
+    5.6,
+    0.78
+   ],
    "lines": [
-    "IKEA doesn't need pushy salespeople.",
-    "The maze itself is the salesperson.",
-    "Follow Unseen Ledger for more."
+    "So next time you're lost in IKEA, remember:"
+   ],
+   "hi": [
+    "lost"
+   ],
+   "beats": [
+    {
+     "do": "cam",
+     "say": "next",
+     "x": 2.0,
+     "y": 2.6,
+     "zoom": 1.4,
+     "dur": 1.2
+    },
+    {
+     "do": "enter",
+     "who": "next",
+     "say": "next"
+    },
+    {
+     "do": "walk",
+     "who": "next",
+     "say": "lost",
+     "path": [
+      [
+       1.6,
+       1.8
+      ]
+     ],
+     "speed": 1.6
+    },
+    {
+     "do": "emote",
+     "who": "next",
+     "say": "IKEA",
+     "face": "confused",
+     "mark": "?"
+    }
    ]
   }
- ],
- "tighten_tries_v2": 1
+ ]
 }
