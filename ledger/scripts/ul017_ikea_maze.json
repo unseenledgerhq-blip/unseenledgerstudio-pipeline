@@ -651,6 +651,17 @@
     "w": 0.5,
     "d": 0.7,
     "h": 0.5
+   },
+   {
+    "id": "list",
+    "kind": "tag",
+    "text": "THEIR LIST",
+    "x": 5.2,
+    "y": 7.6,
+    "z": 2.0,
+    "size": 0.32,
+    "color": "white",
+    "hidden": true
    }
   ],
   "actors": {
@@ -924,7 +935,7 @@
      "do": "xmark",
      "say": "back",
      "x": 1.6,
-     "y": 8.3
+     "y": 7.2
     },
     {
      "do": "emote",
@@ -1024,6 +1035,11 @@
      "who": "you",
      "say": "buy",
      "n": 6
+    },
+    {
+     "do": "show",
+     "id": "list",
+     "say": "list"
     },
     {
      "do": "note",

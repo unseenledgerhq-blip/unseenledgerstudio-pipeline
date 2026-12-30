@@ -779,7 +779,8 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
     elif kind == "crowd":                              # a block of small people pops in, one by one
         if prior and ev.get("scene_only"):
             return
-        state["crowds"][ev["id"]] = {"ev": ev, "p": 99.0 if prior else el, "leave": None, "dim": None}
+        state["crowds"][ev["id"]] = {"ev": ev, "p": 99.0 if prior or ev.get("instant") else el, "leave": None,
+                                     "dim": None}
         if st is not None and not prior and 0 < el < 1.2 and int(el * 8) != int(max(0, el - 1 / 30) * 8):
             st.cues.append((st.t, "pop"))
     elif kind == "dim":                                # all but the first "lit" of that crowd turn grey
@@ -843,7 +844,7 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
         if st is not None and not prior and 0 < el < 2.2 and int(el * 6) != int(max(0, el - 1 / 30) * 6):
             st.cues.append((st.t, "coin"))
     elif kind == "xmark":                              # a red X on the floor (a way that is closed)
-        state["xmarks"].append((ev["x"], ev["y"], 1.0 if prior else clamp(el / 0.3)))
+        state["xmarks"].append((ev["x"], ev["y"], 1.0 if prior else clamp(el / 0.3), ev.get("size", 1.0)))
         if st is not None and st.at(t0):
             st.cues.append((st.t, "slap"))
     elif kind == "ticker":                             # a year (or any count) running from a to b
@@ -906,6 +907,8 @@ def question(c, st, q):
     """The hook question, big at the top, landing on its words (rule 23)."""
     t0 = g.cue(st, q, 0.0)
     p = clamp((st.t - t0) / 0.3)
+    if st.sc.get("frame0") and t0 < 1.0:          # the Short's title: full on frame 0 (Gus gate 2, title_frame0)
+        p = 1.0
     if p <= 0:
         return
     lines, size = g.wrap2(c, q.replace(" ", "  "), H * 0.05, W * 0.80, "Black", H * 0.03)
@@ -1240,7 +1243,9 @@ def crowd_people(cr, t):
              "shirt": SHIRTS[(i * 3) % len(SHIRTS)], "hair": HAIRS[i % len(HAIRS)], "skin": SKINS[(i * 2) % 3],
              "mark": "", "reach": 0.0}
         lit = ev.get("lit") if cr.get("dim") is not None else None
-        if lit is not None and i >= lit and clamp(cr["dim"] / 0.4) > (i % 7) / 7.0:                 # the ones who don't fit / don't come: greyed out
+        every = ev.get("lit_every")                   # 1 in every N stays lit, spread through the crowd
+        out_of = (i % every != 0) if (every and lit is not None) else (lit is not None and i >= lit)
+        if out_of and clamp(cr["dim"] / 0.4) > (i % 7) / 7.0:                 # the ones who don't fit / don't come: greyed out
             a.update(shirt=(0.74, 0.74, 0.78), hair=(0.62, 0.62, 0.66), skin=(0.86, 0.86, 0.88))
         if lit is not None and i < lit and cr["leave"] is not None:
             out.append(a)
@@ -1374,9 +1379,9 @@ def l_iso(c, st):
         if pr.get("kind") in ("sign", "tag") and (not pr.get("hidden") or pr.get("id") in state["shown"]):
             pr["_swell"] = state["swell"].get(pr.get("id"), 0.0)
             prop(c, cam, pr, vis=state["shown"].get(pr.get("id"), 1.0) if pr.get("hidden") else 1.0)
-    for x, y, k in state["xmarks"]:
+    for x, y, k, size in state["xmarks"]:
         px, py = cam.p(x, y, 0.05)
-        r = cam.u * 0.45 * back_out(k)
+        r = cam.u * 0.45 * size * back_out(k)
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         for lw, colr in ((r * 0.5, WHITE), (r * 0.3, RED)):
             c.set_source_rgb(*colr)

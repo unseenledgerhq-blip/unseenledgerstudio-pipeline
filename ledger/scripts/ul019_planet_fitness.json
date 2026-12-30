@@ -54,12 +54,11 @@
   "payoff": 7,
   "loop": true
  },
- "hold": "owner rejected the dialogue and scenes (Dec 30); rewrite before it can post",
  "world": {
   "place": "Planet Fitness-style budget gym: purple walls with a yellow band, rows of purple treadmills, a purple front desk",
   "floor": {
-   "w": 12,
-   "d": 13,
+   "w": 15,
+   "d": 16,
    "wall_h": 2.6,
    "wall": "pfpurple",
    "color": "lilac",
@@ -349,9 +348,9 @@
     "id": "price",
     "kind": "tag",
     "text": "$15 A MONTH",
-    "x": 7.4,
+    "x": 7.0,
     "y": 7.2,
-    "z": 2.3,
+    "z": 3.1,
     "size": 0.36,
     "color": "pfyellow",
     "hidden": true
@@ -406,12 +405,13 @@
   {
    "painter": "l_iso",
    "cam": [
-    3.8,
-    3.4,
-    1.7
+    5.6,
+    6.2,
+    1.25
    ],
    "q": "HOW IS PLANET FITNESS SO CHEAP?",
    "nocap": true,
+   "frame0": true,
    "lines": [
     "How is Planet Fitness so cheap?"
    ],
@@ -419,36 +419,46 @@
     {
      "do": "jog",
      "who": "you",
-     "at": 0.0,
-     "dur": 3.0
+     "at": 0.0
     },
     {
      "do": "jog",
      "who": "m2",
-     "at": 0.0,
-     "dur": 3.0
+     "at": 0.0
     },
     {
      "do": "jog",
      "who": "m3",
+     "at": 0.0
+    },
+    {
+     "do": "crowd",
+     "id": "rush",
      "at": 0.0,
-     "dur": 3.0
+     "x": 5.6,
+     "y": 9.2,
+     "cols": 8,
+     "rows": 3,
+     "gap": 0.5,
+     "dir": -1,
+     "scale": 0.55,
+     "scene_only": true,
+     "instant": true
     },
     {
      "do": "emote",
      "who": "you",
      "say": "cheap",
-     "face": "confused",
-     "mark": "?"
+     "face": "confused"
     }
    ]
   },
   {
    "painter": "l_iso",
    "cam": [
-    6.6,
-    6.6,
-    1.6
+    6.2,
+    6.0,
+    1.45
    ],
    "lines": [
     "A basic membership costs just $15 a month."
@@ -474,9 +484,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    7.0,
-    10.4,
-    1.15
+    5.6,
+    10.6,
+    1.35
    ],
    "lines": [
     "The average Planet Fitness has over 7,000 members."
@@ -489,13 +499,14 @@
      "do": "crowd",
      "id": "members",
      "at": 0.0,
-     "x": 2.0,
-     "y": 9.4,
-     "cols": 12,
-     "rows": 4,
-     "gap": 0.55,
+     "x": 0.6,
+     "y": 9.2,
+     "cols": 18,
+     "rows": 6,
+     "gap": 0.5,
      "dir": -1,
-     "scale": 0.55
+     "scale": 0.5,
+     "scene_only": true
     },
     {
      "do": "note",
@@ -509,9 +520,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.0,
-    5.0,
-    1.05
+    4.2,
+    3.6,
+    1.6
    ],
    "lines": [
     "But NPR found most of its gyms only fit about 300 people at once."
@@ -525,12 +536,12 @@
      "id": "inside",
      "say": "fit",
      "x": 1.4,
-     "y": 5.6,
+     "y": 5.4,
      "cols": 6,
      "rows": 2,
-     "gap": 0.6,
+     "gap": 0.7,
      "dir": 1,
-     "scale": 0.55,
+     "scale": 0.6,
      "scene_only": true
     },
     {
@@ -550,9 +561,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    7.6,
-    9.4,
-    1.35
+    5.8,
+    7.2,
+    1.2
    ],
    "lines": [
     "So if just a tenth came at the same time, that's 700 people for 300 spots."
@@ -562,10 +573,38 @@
    ],
    "beats": [
     {
+     "do": "crowd",
+     "id": "full",
+     "at": 0.0,
+     "x": 1.0,
+     "y": 5.4,
+     "cols": 8,
+     "rows": 2,
+     "gap": 0.6,
+     "dir": 1,
+     "scale": 0.55,
+     "scene_only": true,
+     "instant": true
+    },
+    {
+     "do": "crowd",
+     "id": "over",
+     "say": "came",
+     "x": 5.2,
+     "y": 9.3,
+     "cols": 9,
+     "rows": 4,
+     "gap": 0.45,
+     "dir": -1,
+     "scale": 0.5,
+     "scene_only": true
+    },
+    {
      "do": "xmark",
      "say": "spots",
-     "x": 8.5,
-     "y": 9.6
+     "x": 7.5,
+     "y": 9.3,
+     "size": 2.0
     },
     {
      "do": "note",
@@ -577,7 +616,7 @@
     {
      "do": "emote",
      "who": "staff",
-     "say": "came",
+     "say": "same",
      "face": "surprised",
      "mark": "!"
     }
@@ -586,9 +625,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    7.0,
-    10.0,
-    1.15
+    5.6,
+    10.4,
+    1.4
    ],
    "lines": [
     "Planet Fitness knows lots of members won't show up."
@@ -598,9 +637,23 @@
    ],
    "beats": [
     {
+     "do": "crowd",
+     "id": "members",
+     "at": 0.0,
+     "x": 0.6,
+     "y": 9.2,
+     "cols": 18,
+     "rows": 6,
+     "gap": 0.5,
+     "dir": -1,
+     "scale": 0.5,
+     "scene_only": true,
+     "instant": true
+    },
+    {
      "do": "leave",
      "id": "members",
-     "say": "won't"
+     "say": "knows"
     },
     {
      "do": "emote",
@@ -613,9 +666,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    6.4,
-    8.6,
-    1.15
+    6.2,
+    9.4,
+    1.4
    ],
    "lines": [
     "Members who stay home still pay, and their money covers the ones who come."
@@ -690,6 +743,28 @@
      "who": "you",
      "at": 0.0,
      "dur": 9.0
+    },
+    {
+     "do": "jog",
+     "who": "m2",
+     "at": 0.0,
+     "dur": 9.0
+    },
+    {
+     "do": "jog",
+     "who": "m3",
+     "at": 0.0,
+     "dur": 9.0
+    },
+    {
+     "do": "exit",
+     "who": "m2",
+     "say": "feels"
+    },
+    {
+     "do": "exit",
+     "who": "m3",
+     "say": "empty"
     },
     {
      "do": "emote",
