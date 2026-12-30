@@ -1,0 +1,488 @@
+From c264bf284073b50ee1f83fb364de0ded54c7eac6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 02:37:37 +0000
+Subject: [PATCH] Add the universal video rules pack and install_rules.py for
+ every new channel
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ universal_rules/AGENTS_SECTION.md  |   5 ++
+ universal_rules/UNIVERSAL_RULES.md |  80 +++++++++++++++++
+ universal_rules/flow.py            | 137 +++++++++++++++++++++++++++++
+ universal_rules/gates.py           |  80 +++++++++++++++++
+ universal_rules/install_rules.py   |  44 +++++++++
+ universal_rules/steady.py          |  81 +++++++++++++++++
+ 6 files changed, 427 insertions(+)
+ create mode 100644 universal_rules/AGENTS_SECTION.md
+ create mode 100644 universal_rules/UNIVERSAL_RULES.md
+ create mode 100644 universal_rules/flow.py
+ create mode 100644 universal_rules/gates.py
+ create mode 100644 universal_rules/install_rules.py
+ create mode 100644 universal_rules/steady.py
+
+diff --git a/universal_rules/AGENTS_SECTION.md b/universal_rules/AGENTS_SECTION.md
+new file mode 100644
+index 0000000..3a63d73
+--- /dev/null
++++ b/universal_rules/AGENTS_SECTION.md
+@@ -0,0 +1,5 @@
++## Universal rules (every channel, every Short and long video; from the channel factory)
++Read `rules/UNIVERSAL_RULES.md` before planning, scripting, storyboarding, rendering or reviewing any video. The
++gate code in `rules/` (gates.py, flow.py, steady.py) is shared with Gus Asks Why and Unseen Ledger: change it in
++the channel factory and re-run `install_rules.py`, so all channels stay in step. Nothing posts unless the script
++gate and the video gate both pass (`rules/gate_scores.json`) or the owner says so.
+diff --git a/universal_rules/UNIVERSAL_RULES.md b/universal_rules/UNIVERSAL_RULES.md
+new file mode 100644
+index 0000000..5dd88e4
+--- /dev/null
++++ b/universal_rules/UNIVERSAL_RULES.md
+@@ -0,0 +1,80 @@
++# Universal video rules (owner: Vijay; every channel, every Short and long video)
++
++These rules come from the owner's own words (Nov 29 - Dec 30, 2026). Every channel the factory makes gets
++them by default. Gus Asks Why and Unseen Ledger already follow them. Change them here, then re-run
++`universal_rules/install_rules.py` on each channel repo.
++
++## 1. How work is done
++- Hands-off: no creative or review work from the owner; he only approves now and then.
++- Multi-agent: independent reviewers debate and score every stage; a director-minded reviewer checks the story.
++- Research the top-viewed videos in the niche first, then write from what works there.
++- Two gates, in order: the topic and script must pass first, then the finished video (section 4).
++- Storyboard first, then one render: list what the last review said is missing, write a second-by-second
++  storyboard, get the reviewers to pass it on paper, then render once at low resolution (two renders at most).
++- Reach the pass mark from reviewer feedback, not by regenerating videos. Aim for 9.5.
++- Least Claude credits; free tools only (no paid AI video like Kling); keep GitHub Actions minutes low.
++- No duplicate videos: check every idea against the channel and the queue first.
++- Every rule lives in the repo (AGENTS.md + rules/) so any AI follows it; code committed and pushed.
++- Never delete a video people are watching (100+ views) when replacing or cleaning up.
++
++## 2. The story (every script, `flow.story_ok`)
++"How should it explain? ... And then here is the aha idea behind it. It should build up correctly, cohesively."
++1. Question: the question a viewer already wonders, asked in the first line, with a "?".
++2. Tension: why it seems impossible or wrong.
++3. How it works: built step by step; every line follows from the one before.
++4. The aha: the idea that flips how you see it.
++5. One checked number, in digits, that is in a sourced fact.
++6. Payoff: the last line answers the question and loops back to the opening. No dangling "remember:", no outro.
++- A "why" video must actually answer its question.
++- Dialogue must make sense to a first-time viewer: plain spoken sentences, no quote dumps, no name without
++  saying who it is (tag people on screen: CEO, co-founder, professor), no list of numbers, no jargon a
++  12-year-old wouldn't know, never trying to sound smart.
++- Informal, human, fresh; light fun that earns a smirk, never forced; goosebumps, awesome, brain-engaging and
++  share-worthy moments come naturally. A unique hook for the channel, not one in a wave.
++- Every fact accurate, each with a source link (`facts: [{claim, source}]`). One wrong fact kills the video.
++- Money is said the way people talk: "$1.50" is "a dollar fifty".
++
++## 3. The picture
++- Whatever the narration says is acted out on screen at that moment, never before it is said; the animation
++  keeps evolving with the words. Character scenes must match what is said.
++- The place and company look like the real thing at a glance (the Costco set once looked like an office
++  building): use its colours, its typical fixtures and a plain-text name sign; never copy a logo. Name the
++  place in the title and show it on screen.
++- Animals and characters look like the real thing in cartoon form; no emoji or sticker stand-ins.
++- Art style: the Gus "fish style": one clean outline, soft colour gradients, big bright eyes, rounded shapes.
++- Real animation: bodies and limbs act; never still pictures nudging slightly; 3D-style depth where it helps.
++- Steady camera (`steady.py`): motion comes from characters and objects; never shake, zoom-punch, bounce or
++  flash the whole frame. A scene may cut; inside a scene the camera only pushes or pans slowly.
++- Never show the same action or shot twice. No labels overlapping on-screen text.
++- Smooth playback: no stutter. Pacing: not too fast, not too slow, a little slowness in places.
++- Gross things only as a quick pop-up.
++- Thumbnail very enticing; title and description wording perfect. Title: one plain Why/How/What question
++  ending in "?", under 60 characters, no emoji, no hashtags.
++
++## 4. The gates (`gates.py`, scores in `rules/gate_scores.json`)
++Gate 1, the script, before any render: at least two independent reviewers score every line 0-10:
++topic_potential, hook, what, number, how, interesting, clarity, dialogue, payoff_loop, storyboard, place,
++cold_open. `cold_open` comes only from a blind reviewer who sees just the first 5 seconds (frames and the words
++said). Pass: every reviewer overall at least 8 and every line at least 7.5; a missing line fails. A score counts
++only for the exact narration it was given.
++Gate 2, the video, after one render: two reviewers score hook, acting_motion, steady_camera, clarity, pacing,
++voice_sound, payoff_loop, title_frame0, place. Same pass mark. Nothing posts until both pass or the owner says so.
++After posting, a free daily job compares the scores with real views.
++
++## 5. Sound
++- Natural AI narrator. No swoosh sound effects.
++- Shorts: no background music. Long videos: music only on the intro, outro and short section transitions,
++  never under the narrator; enticing but never jarring.
++
++## 6. Render (every channel)
++- Long videos: Remotion composition `MainVideo`, 4K 3840x2160 (16:9), 30 or 60 fps; text in the TV-safe zone,
++  at least 10% padding on all sides.
++- Shorts: Remotion composition `YouTubeShort`, 4K 2160x3840 (9:16), 30 or 60 fps; keep key elements out of the
++  bottom 20% and the right 15% (Shorts buttons).
++- Never hardcode pixel sizes: read width/height from `useVideoConfig()` and scale (fontSize:
++  Math.round(height * 0.05)).
++- Render at low resolution (even 720p) for review; upscale to 4K with a free upscaler only after the video passes
++  review and the owner signs off.
++- Build long videos so they can be split into Shorts later; no separate Shorts for the same stories.
++- Every video has a channel intro/promo where the channel's format allows it (Shorts use a corner logo instead
++  of a spoken brand line).
+diff --git a/universal_rules/flow.py b/universal_rules/flow.py
+new file mode 100644
+index 0000000..a8d2c2b
+--- /dev/null
++++ b/universal_rules/flow.py
+@@ -0,0 +1,137 @@
++"""Universal template (channel factory). The fixed story flow every Short and long video goes through, shared with Gus Asks Why (topics/flow.py there;
++owner 2026-12-30: "Is it not a universal rule? ... make sure it's perfectly aligned"). Keep the two in step.
++
++  1 topic        proven view potential, no repeats                      reviewer line topic_potential
++  2 facts        what, number and how, each with a source link          facts_ok() + reviewer lines what/number/how
++  3 script       the story shape (story_ok): question -> tension ->     story_ok() + TOPIC_RUBRIC (blind cold_open)
++                 how, step by step -> aha -> payoff that closes the loop
++  4 storyboard   every line acted on the drawn place, place readable     storyboard_ok() + lines storyboard, place
++  5 voice/sound  natural voice, no music, no abrupt ending              make_short qc
++  6 video        acting, steady camera (steady.py), no repeats, loop    VIDEO_RUBRIC review
++  7 title        a plain Why/How/What question under 60 characters      title_ok()
++  8 learn        after posting: predicted score vs real views           stats.py (daily)
++
++Owner's story rule (2026-12-30, Unseen Ledger): "How should it explain? ... And then here is the aha idea behind
++it. It should build up correctly, cohesively." No quote dumps, no names without saying who they are, no lists of
++numbers, no dangling last line ("remember:").
++"""
++from __future__ import annotations
++
++import re
++
++import gates
++
++NUM = re.compile(r"\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|half|hundred|thousand|million|"
++                 r"billion)\b", re.I)
++BEATS = ("question", "tension", "how", "aha", "number", "payoff")
++ACTS = ("pick", "strike", "stack", "crown", "coins", "xmark")      # acted once per Short (never shown twice)
++
++
++def facts_ok(spec: dict) -> list[str]:
++    probs = []
++    facts = [f for f in spec.get("facts") or [] if isinstance(f, dict) and f.get("claim")
++             and str(f.get("source", "")).startswith("http")]
++    if not facts:
++        probs.append("no checked fact with a source link (facts: [{claim, source}])")
++    if not any(NUM.search(ln) for ln in gates.lines_of(spec)):
++        probs.append("the script never says a concrete number")
++    return probs
++
++
++def story_ok(spec: dict) -> list[str]:
++    """spec["story"] maps each beat to the script line (0-based, counted across scenes) that carries it."""
++    st, lines = spec.get("story"), gates.lines_of(spec)
++    n = len(lines)
++    if not isinstance(st, dict):
++        return ["no story map (story: question, tension, how, aha, number, payoff, loop)"]
++    probs = [f"story beat {k!r} missing" for k in BEATS if k not in st]
++    if probs:
++        return probs
++
++    def idx(k):
++        v = st[k]
++        vs = v if isinstance(v, list) else [v]
++        if not vs or not all(isinstance(x, int) and 0 <= x < n for x in vs):
++            probs.append(f"story beat {k!r} must point to script lines 0..{n - 1}")
++            return [0]
++        return vs
++    q, ten, how, aha, num, pay = (idx(k) for k in BEATS)
++    if probs:
++        return probs
++    if q[0] > 1 or "?" not in lines[q[0]]:
++        probs.append("question: ask it in line 0 or 1, with a '?'")
++    if min(ten) <= q[0]:
++        probs.append("tension comes after the question")
++    if min(how) <= max(ten):
++        probs.append("how comes after the tension, built step by step")
++    if aha[0] <= min(how):
++        probs.append("aha comes after the how starts")
++    if n - 1 in how or n - 1 in aha:
++        probs.append("the last line is the payoff, not the how or aha")
++    if pay != [n - 1]:
++        probs.append("payoff must be the last line")
++    last = lines[-1].strip()
++    if last.endswith((":", ",")) or re.search(r"\bremember\W*$", last, re.I):
++        probs.append("the last line dangles: end on the answer")
++    facts = " ".join(str(f.get("claim", "")) for f in spec.get("facts") or [] if isinstance(f, dict))
++    digits = re.findall(r"\d[\d,.]*", lines[num[0]])
++    if not digits:
++        probs.append("number: that line has no number written in digits")
++    elif not any(d.rstrip(".,").replace(",", "") in facts.replace(",", "") for d in digits):
++        probs.append(f"number: {digits[0]} is not in any checked fact's claim")
++    if st.get("loop") is not True:
++        probs.append("loop must be true (the payoff leads back into the first frame)")
++    return probs
++
++
++def storyboard_ok(spec: dict) -> list[str]:
++    probs = []
++    seen = set()
++    for i, sc in enumerate(spec.get("scenes") or []):
++        acts = [b for b in sc.get("beats") or [] if (b.get("do") or b.get("kind")) not in ("cam", "note")]
++        if not acts:
++            probs.append(f"scene {i + 1} has no acted beat")
++        for b in acts:
++            key = (b.get("do"), b.get("who") or b.get("id"))
++            if b.get("do") in ACTS:
++                if key in seen:
++                    probs.append(f"scene {i + 1}: {key[0]} by {key[1]} again (never show an action twice)")
++                seen.add(key)
++    if not (spec.get("world") or {}).get("place"):
++        probs.append('world.place missing: name the real place it must look like (e.g. "warehouse club")')
++    return probs
++
++
++def title_ok(spec: dict) -> list[str]:
++    t = (spec.get("title") or "").strip()
++    if not t:
++        return ["no title"]
++    if len(t) > 60:
++        return [f"title is {len(t)} characters (max 60)"]
++    if t.lower().startswith(("do you know", "did you know")):
++        return ["title starts with 'Do you know': start with Why/How"]
++    if not (t.lower().startswith(("why ", "how ", "what ")) and t.endswith("?")):
++        return ["title must be one plain Why/How/What question ending in '?' (no emoji, no hashtags)"]
++    return []
++
++
++def structure(spec: dict) -> list[str]:
++    """Stages 2, 3, 4 and 7, the parts code can check."""
++    out = []
++    for stage, probs in (("2 facts", facts_ok(spec)), ("3 story", story_ok(spec)),
++                         ("4 storyboard", storyboard_ok(spec)), ("7 title", title_ok(spec))):
++        out += [f"stage {stage}: {p}" for p in probs]
++    return out
++
++
++def before_build(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
++    probs = structure(spec)
++    if probs:
++        return False, "; ".join(probs)
++    ok, why = gates.topic(spec, scores)
++    if not ok:
++        return False, "gate 1 (script review): " + why
++    ok, why = gates.video(spec, scores)
++    if not ok:
++        return False, "gate 2 (video review): " + why
++    return True, "all stages passed"
+diff --git a/universal_rules/gates.py b/universal_rules/gates.py
+new file mode 100644
+index 0000000..e361401
+--- /dev/null
++++ b/universal_rules/gates.py
+@@ -0,0 +1,80 @@
++"""Universal template (channel factory). The two quality gates, shared with Gus Asks Why (blobbyworldllc-lab/gus-asks-why-pipeline topics/gates.py, owner
++2026-12-28/30: "Is it not a universal rule? ... make sure it's perfectly aligned"). Keep the two in step.
++
++Gate 1, the script (before any storyboard render): at least two independent reviewers score EVERY line of
++TOPIC_RUBRIC 0-10. Pass: every reviewer overall >= PASS and every line >= ITEM_MIN. A missing line fails.
++A score counts only for the exact narration it was given (lines_hash): change a line and it is scored again.
++Gate 2, the video (after one low-res render of that exact script): the same, on VIDEO_RUBRIC, keyed by script_hash.
++What each line means: docs/RUBRIC.md. Scores live in ledger/gate_scores.json:
++  {"topic": {"<script id>": {"lines_hash": ..., "date": ..., "reviewers": {"<name>": {"overall": 9, "items": {...}}}}},
++   "video": {"<script_hash>": {"id": "<script id>", "date": ..., "reviewers": {...}}}}
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++SCORES = ROOT / "gate_scores.json"           # keep one per channel repo, next to this file
++PASS = 8.0                   # Gus pass mark (owner 2026-12-28: "above 7.5 or 8")
++MIN_REVIEWERS = 2
++ITEM_MIN = 7.5
++VIDEO_KEYS = ("title", "scenes", "world", "narrator")
++# Gus lines, plus "place" (owner 2026-12-30: "It looks like an office building", the place must read in 1 second)
++TOPIC_RUBRIC = ("topic_potential", "hook", "what", "number", "how", "interesting", "clarity", "dialogue",
++                "payoff_loop", "storyboard", "place", "cold_open")
++VIDEO_RUBRIC = ("hook", "acting_motion", "steady_camera", "clarity", "pacing", "voice_sound", "payoff_loop",
++                "title_frame0", "place")
++
++
++def load(path: Path | None = None) -> dict:
++    p = path or SCORES
++    return json.loads(p.read_text()) if p.exists() else {"topic": {}, "video": {}}
++
++
++def lines_of(spec: dict) -> list[str]:
++    """Narration lines: a flat "lines" list (Gus style) or "lines" inside each scene (Unseen Ledger style)."""
++    if spec.get("lines"):
++        return list(spec["lines"])
++    return [ln for sc in spec.get("scenes") or [] for ln in sc.get("lines") or []]
++
++
++def lines_hash(spec: dict) -> str:
++    return hashlib.sha256(json.dumps(lines_of(spec), ensure_ascii=False).encode()).hexdigest()[:16]
++
++
++def script_hash(spec: dict) -> str:
++    blob = json.dumps({k: spec.get(k) for k in VIDEO_KEYS}, sort_keys=True, ensure_ascii=False)
++    return hashlib.sha256(blob.encode()).hexdigest()[:16]
++
++
++def _passes(entry: dict | None, rubric: tuple) -> tuple[bool, str]:
++    if not entry:
++        return False, "not reviewed yet"
++    marks = entry.get("reviewers", {})
++    if len(marks) < MIN_REVIEWERS:
++        return False, f"only {len(marks)} reviewer(s), needs {MIN_REVIEWERS}"
++    for name, m in marks.items():
++        items = m.get("items", {}) if isinstance(m, dict) else {}
++        missing = [k for k in rubric if k not in items]
++        if missing:
++            return False, f"{name} did not score {', '.join(missing)} (every rubric line must be scored)"
++        weak = [f"{k} {items[k]}" for k in rubric if items[k] < ITEM_MIN]
++        if weak:
++            return False, f"{name}: under {ITEM_MIN} on {', '.join(weak)}"
++    low = min(float(m["overall"]) for m in marks.values())
++    if low < PASS:
++        return False, f"lowest reviewer score {low} is under {PASS}"
++    return True, f"lowest reviewer score {low}"
++
++
++def topic(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
++    entry = (scores or load()).get("topic", {}).get(spec.get("id", ""))
++    if entry and entry.get("lines_hash") != lines_hash(spec):
++        return False, "the script changed since it was scored: score it again"
++    return _passes(entry, TOPIC_RUBRIC)
++
++
++def video(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
++    return _passes((scores or load()).get("video", {}).get(script_hash(spec)), VIDEO_RUBRIC)
+diff --git a/universal_rules/install_rules.py b/universal_rules/install_rules.py
+new file mode 100644
+index 0000000..e9d9e5e
+--- /dev/null
++++ b/universal_rules/install_rules.py
+@@ -0,0 +1,44 @@
++"""Copy the universal video rules and gates into a channel repo (called by onboard_channel.py for every new
++channel, and safe to run again on an existing one).
++
++  python universal_rules/install_rules.py <channel_repo_path>
++
++It copies UNIVERSAL_RULES.md, gates.py, flow.py and steady.py into <repo>/rules/, creates an empty
++rules/gate_scores.json, and adds the universal rules section to <repo>/AGENTS.md once (it never removes text)."""
++from __future__ import annotations
++
++import shutil
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++FILES = ("UNIVERSAL_RULES.md", "gates.py", "flow.py", "steady.py")
++MARK = "<!-- universal-rules v1 -->"
++
++
++def install(repo: str | Path) -> list[str]:
++    repo = Path(repo)
++    dst = repo / "rules"
++    dst.mkdir(parents=True, exist_ok=True)
++    done = []
++    for name in FILES:
++        shutil.copy2(HERE / name, dst / name)
++        done.append(f"rules/{name}")
++    scores = dst / "gate_scores.json"
++    if not scores.exists():
++        scores.write_text('{"topic": {}, "video": {}}\n')
++        done.append("rules/gate_scores.json")
++    agents = repo / "AGENTS.md"
++    text = agents.read_text() if agents.exists() else "# Rules for any AI or person working in this repo\n"
++    if MARK not in text:
++        text = text.rstrip("\n") + "\n\n" + MARK + "\n" + (HERE / "AGENTS_SECTION.md").read_text()
++        agents.write_text(text)
++        done.append("AGENTS.md (universal section added)")
++    return done
++
++
++if __name__ == "__main__":
++    if len(sys.argv) != 2:
++        sys.exit("usage: python universal_rules/install_rules.py <channel_repo_path>")
++    for line in install(sys.argv[1]):
++        print("installed", line)
+diff --git a/universal_rules/steady.py b/universal_rules/steady.py
+new file mode 100644
+index 0000000..b4d2bcc
+--- /dev/null
++++ b/universal_rules/steady.py
+@@ -0,0 +1,81 @@
++"""Steady camera, shared with Gus Asks Why (codeart/steady.py there; owner 2026-12-28: "I asked for animation,
++not to shake the video"). Keep the two in step.
++
++Motion comes from the characters and objects acting. The whole frame never shakes, never zoom-punches, never
++bounces and never flashes white. The camera may only push in or pan slowly and smoothly.
++
++How it is enforced here: topics/iso.py cam_track() gives the place camera of every frame (a cut between scenes
++is allowed; inside a scene the camera may only push or pan slowly), and make_short fails the render before any
++frame is drawn when check() finds:
++  - a jump: the frame's zoom or position changes faster than a slow push or pan ever does,
++  - a shake, bounce or punch: the frame's zoom or position speeds up or turns round more sharply than a slow,
++    eased camera move ever does,
++  - a flash: the whole picture brightens and darkens again within a few frames.
++"""
++from __future__ import annotations
++
++CAM: list = []                       # this frame's whole-frame transforms: (label, zoom, x0, y0)
++
++MAX_DK = 0.006                       # per frame, relative zoom: a slow push changes zoom ~0.001 a frame
++MAX_DXY = 25.0                       # px per frame: a smooth pan or follow
++MAX_AK = 0.0004                      # per frame squared, relative zoom: how sharply the zoom may speed up or slow down
++MAX_AXY = 3.0                        # px per frame squared: how sharply the picture's motion may change
++FLASH = 14.0                         # mean brightness (0-255) up and back down by this much = a flash
++FLASH_FRAMES = 6
++
++
++def reset() -> None:
++    CAM.clear()
++
++
++def note(c, label: str) -> None:
++    from draw import SCALE
++    xx, _, _, _, x0, y0 = (v / SCALE for v in c.get_matrix())
++    CAM.append((label, round(xx, 5), round(x0, 2), round(y0, 2)))
++
++
++def check(track: list, step: int = 1) -> list[str]:
++    """track: [(frame, scene, [(label, zoom, x0, y0), ...]), ...] in frame order. step = frames between entries."""
++    series: dict = {}
++    for f, scene, cams, *_ in track:
++        seen: dict = {}
++        for label, k, x0, y0 in cams:
++            n = seen.get(label, 0)
++            seen[label] = n + 1
++            series.setdefault((scene, label, n), []).append((f, k, x0, y0))
++    probs = []
++    for (scene, label, _), pts in sorted(series.items()):
++        prev_v = None
++        for (f0, k0, x0, y0), (f1, k1, x1, y1) in zip(pts, pts[1:]):
++            if f1 - f0 != step:
++                prev_v = None
++                continue
++            v = ((k1 - k0) / k0 / step, (x1 - x0) / step, (y1 - y0) / step)    # per frame
++            if abs(v[0]) > MAX_DK or max(abs(v[1]), abs(v[2])) > MAX_DXY:
++                probs.append(f"frame {f1} (scene {scene}, {label}): the whole picture jumps "
++                             f"(zoom {v[0]:+.4f}, move {v[1]:+.1f},{v[2]:+.1f} px a frame)")
++                break
++            if prev_v is not None:
++                ak = abs(v[0] - prev_v[0]) / step
++                axy = max(abs(v[1] - prev_v[1]), abs(v[2] - prev_v[2])) / step
++                if ak > MAX_AK or axy > MAX_AXY:
++                    probs.append(f"frame {f1} (scene {scene}, {label}): the whole picture shakes, bounces or "
++                                 f"zoom-punches (zoom jerk {ak:.5f}, move jerk {axy:.1f} px)")
++                    break
++            prev_v = v
++    return probs
++
++
++def flashes(luma: list, fps: int = 30) -> list[str]:
++    """luma: mean brightness of every frame. A white flash brightens the whole picture and drops back fast."""
++    probs = []
++    w = FLASH_FRAMES
++    i = w
++    while i < len(luma) - w:
++        y = luma[i]
++        if y - luma[i - w] > FLASH and y - luma[i + w] > FLASH:
++            probs.append(f"frame {i} ({i / fps:.2f}s): the whole picture flashes")
++            i += 2 * w
++        else:
++            i += 1
++    return probs
+-- 
+2.43.0
+
