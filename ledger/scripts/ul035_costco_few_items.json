@@ -1,0 +1,827 @@
+{
+ "id": "ul035_costco_few_items",
+ "format": 2,
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart",
+  "speed": 0.88
+ },
+ "title": "Why Does Costco Sell So Few Products?",
+ "description": "Costco carries about 4,000 items, a supermarket about 30,000. Fewer choices mean giant orders and lower prices.",
+ "tags": [
+  "costco",
+  "grocery",
+  "shopping",
+  "business",
+  "money",
+  "retail",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.costco.com/company-information.html"
+ ],
+ "facts": [
+  {
+   "claim": "Costco: 'Costco warehouses carry about 4,000 SKUs (stock keeping units) compared to the 30,000 found at most supermarkets'; its large membership base and tremendous buying power help result in the best possible prices",
+   "source": "https://www.costco.com/company-information.html"
+  }
+ ],
+ "story_type": "less on purpose",
+ "story": {
+  "question": 1,
+  "tension": [
+   2
+  ],
+  "how": [
+   3,
+   4,
+   5
+  ],
+  "aha": 6,
+  "number": 0,
+  "payoff": 7,
+  "loop": true
+ },
+ "hold": "new script: held until the owner's go-ahead",
+ "world": {
+  "place": "inside a Costco warehouse (steel pallet racks to the roof, flatbed carts, a COSTCO sign) next to a normal supermarket with rows of short, crowded shelves",
+  "floor": {
+   "w": 16,
+   "d": 10,
+   "wall_h": 3.6,
+   "color": "concrete",
+   "wall": "steel",
+   "trusses": true,
+   "bands": [
+    [
+     "red",
+     3.0,
+     3.2
+    ],
+    [
+     "blue",
+     2.75,
+     2.95
+    ]
+   ]
+  },
+  "walls": true,
+  "props": [
+   {
+    "kind": "pallet_rack",
+    "x": 0.4,
+    "y": 0.3,
+    "w": 1.6,
+    "d": 1.0,
+    "h": 3.0
+   },
+   {
+    "kind": "pallet_rack",
+    "x": 2.2,
+    "y": 0.3,
+    "w": 1.6,
+    "d": 1.0,
+    "h": 3.0
+   },
+   {
+    "kind": "pallet_rack",
+    "x": 4.0,
+    "y": 0.3,
+    "w": 1.6,
+    "d": 1.0,
+    "h": 3.0
+   },
+   {
+    "kind": "pallet_rack",
+    "x": 5.8,
+    "y": 0.3,
+    "w": 1.6,
+    "d": 1.0,
+    "h": 3.0
+   },
+   {
+    "id": "rack",
+    "kind": "pallet_rack",
+    "x": 0.3,
+    "y": 2.0,
+    "w": 1.0,
+    "d": 1.6,
+    "h": 3.0
+   },
+   {
+    "kind": "flatcart",
+    "x": 3.0,
+    "y": 3.4,
+    "w": 0.7,
+    "d": 1.3
+   },
+   {
+    "kind": "flatcart",
+    "x": 5.6,
+    "y": 5.6,
+    "w": 0.7,
+    "d": 1.3
+   },
+   {
+    "id": "csign",
+    "kind": "board",
+    "text": "COSTCO",
+    "x": 2.4,
+    "y": 0.2,
+    "z": 3.3,
+    "size": 0.45,
+    "color": "red"
+   },
+   {
+    "id": "dock",
+    "kind": "door",
+    "x": 1.6,
+    "y": 0.05,
+    "w": 1.4,
+    "d": 0.2,
+    "h": 2.4,
+    "color": "grey"
+   },
+   {
+    "id": "till",
+    "kind": "counter",
+    "x": 5.6,
+    "y": 7.4,
+    "w": 1.8,
+    "d": 0.7,
+    "h": 1.0,
+    "color": "grey"
+   },
+   {
+    "kind": "box",
+    "x": 8.6,
+    "y": 0.2,
+    "w": 0.2,
+    "d": 9.0,
+    "h": 1.0,
+    "color": "grey"
+   },
+   {
+    "id": "ssign",
+    "kind": "board",
+    "text": "SUPERMARKET",
+    "x": 11.4,
+    "y": 0.2,
+    "z": 2.4,
+    "size": 0.32,
+    "color": "green"
+   },
+   {
+    "id": "c4",
+    "kind": "tag",
+    "text": "ABOUT 4,000",
+    "x": 4.4,
+    "y": 3.0,
+    "z": 3.0,
+    "size": 0.62,
+    "color": "white",
+    "hidden": true
+   },
+   {
+    "id": "s30",
+    "kind": "tag",
+    "text": "ABOUT 30,000",
+    "x": 11.2,
+    "y": 6.8,
+    "z": 1.7,
+    "size": 0.62,
+    "color": "white",
+    "hidden": true
+   },
+   {
+    "kind": "shelf",
+    "x": 9.6,
+    "y": 1.0,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "red"
+   },
+   {
+    "kind": "shelf",
+    "x": 11.6,
+    "y": 1.0,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "yellow"
+   },
+   {
+    "kind": "shelf",
+    "x": 13.6,
+    "y": 1.0,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.6,
+    "y": 2.4,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "green"
+   },
+   {
+    "kind": "shelf",
+    "x": 11.6,
+    "y": 2.4,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 13.6,
+    "y": 2.4,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "purple"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.6,
+    "y": 3.8,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "pink"
+   },
+   {
+    "kind": "shelf",
+    "x": 11.6,
+    "y": 3.8,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "teal"
+   },
+   {
+    "kind": "shelf",
+    "x": 13.6,
+    "y": 3.8,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "red"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.6,
+    "y": 5.2,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "yellow"
+   },
+   {
+    "kind": "shelf",
+    "x": 11.6,
+    "y": 5.2,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "blue"
+   },
+   {
+    "kind": "shelf",
+    "x": 13.6,
+    "y": 5.2,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "green"
+   },
+   {
+    "kind": "shelf",
+    "x": 9.6,
+    "y": 6.6,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 11.6,
+    "y": 6.6,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "purple"
+   },
+   {
+    "kind": "shelf",
+    "x": 13.6,
+    "y": 6.6,
+    "w": 1.6,
+    "d": 0.5,
+    "h": 1.2,
+    "color": "pink"
+   }
+  ],
+  "actors": {
+   "you": {
+    "x": 4.4,
+    "y": 6.0,
+    "shirt": "teal",
+    "hair": "brown",
+    "skin": "skin2",
+    "dir": -1,
+    "cart": true
+   },
+   "maker2": {
+    "x": 30.0,
+    "y": 3.0,
+    "shirt": "purple",
+    "hair": "black",
+    "skin": "skin1",
+    "dir": -1
+   },
+   "maker3": {
+    "x": 30.0,
+    "y": 4.0,
+    "shirt": "orange",
+    "hair": "blonde",
+    "skin": "skin2",
+    "dir": -1
+   },
+   "maker": {
+    "x": 30.0,
+    "y": 1.2,
+    "shirt": "navy",
+    "hair": "brown",
+    "skin": "skin3",
+    "dir": -1,
+    "label": "BRAND A"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "painter": "l_iso",
+   "cam": [
+    7.2,
+    3.9,
+    1.05
+   ],
+   "q": "WHY COSTCO SELLS SO FEW PRODUCTS",
+   "nocap": true,
+   "frame0": true,
+   "lines": [
+    "Your supermarket carries about 30,000 items. Costco carries about 4,000."
+   ],
+   "hi": [
+    "30,000",
+    "4,000"
+   ],
+   "beats": [
+    {
+     "do": "walk",
+     "who": "you",
+     "at": 0.0,
+     "path": [
+      [
+       6.0,
+       5.4
+      ],
+      [
+       6.6,
+       3.4
+      ]
+     ],
+     "speed": 1.4
+    },
+    {
+     "do": "show",
+     "id": "s30",
+     "at": 0.0
+    },
+    {
+     "do": "show",
+     "id": "c4",
+     "say": "costco"
+    },
+    {
+     "do": "glow",
+     "id": "ssign",
+     "say": "supermarket"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    3.6,
+    4.4,
+    1.5
+   ],
+   "lines": [
+    "So why does Costco sell so few products?"
+   ],
+   "hi": [
+    "few"
+   ],
+   "beats": [
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 4.8,
+     "y": 5.6,
+     "dir": -1
+    },
+    {
+     "do": "walk",
+     "who": "you",
+     "at": 0.05,
+     "path": [
+      [
+       3.8,
+       5.2
+      ]
+     ],
+     "speed": 1.2
+    },
+    {
+     "do": "glow",
+     "id": "csign",
+     "say": "costco"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "few",
+     "face": "confused",
+     "mark": "?"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    11.8,
+    4.4,
+    1.5
+   ],
+   "lines": [
+    "Less choice sounds like a worse store."
+   ],
+   "hi": [
+    "worse"
+   ],
+   "beats": [
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 10.6,
+     "y": 8.2,
+     "dir": 1,
+     "cart": false
+    },
+    {
+     "do": "walk",
+     "who": "you",
+     "at": 0.05,
+     "path": [
+      [
+       12.2,
+       8.2
+      ]
+     ],
+     "speed": 1.2
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "worse",
+     "face": "sad"
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "A WORSE STORE?",
+     "say": "worse",
+     "style": "bad",
+     "sy": 0.17,
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    2.8,
+    3.0,
+    1.6
+   ],
+   "lines": [
+    "But with one ketchup on the shelf, brands fight for that one spot."
+   ],
+   "hi": [
+    "one",
+    "fight"
+   ],
+   "beats": [
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 30.0,
+     "y": 8.0
+    },
+    {
+     "do": "place",
+     "who": "maker",
+     "at": 0.0,
+     "x": 4.8,
+     "y": 4.2,
+     "dir": -1
+    },
+    {
+     "do": "place",
+     "who": "maker2",
+     "at": 0.0,
+     "x": 5.4,
+     "y": 3.4,
+     "dir": -1
+    },
+    {
+     "do": "place",
+     "who": "maker3",
+     "at": 0.0,
+     "x": 3.4,
+     "y": 5.6,
+     "dir": -1
+    },
+    {
+     "do": "glow",
+     "id": "rack",
+     "say": "ketchup"
+    },
+    {
+     "do": "walk",
+     "who": "maker",
+     "say": "brands",
+     "path": [
+      [
+       2.2,
+       3.0
+      ]
+     ],
+     "speed": 1.6
+    },
+    {
+     "do": "walk",
+     "who": "maker2",
+     "say": "brands",
+     "path": [
+      [
+       2.6,
+       2.4
+      ]
+     ],
+     "speed": 1.6
+    },
+    {
+     "do": "walk",
+     "who": "maker3",
+     "say": "fight",
+     "path": [
+      [
+       2.0,
+       3.8
+      ]
+     ],
+     "speed": 1.6
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "ONE SPOT",
+     "say": "spot",
+     "style": "big",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    4.2,
+    5.4,
+    1.15
+   ],
+   "lines": [
+    "The winner sells it by the truckload, to millions of members."
+   ],
+   "hi": [
+    "truckload"
+   ],
+   "beats": [
+    {
+     "do": "place",
+     "who": "maker2",
+     "at": 0.0,
+     "x": 30.0,
+     "y": 3.0
+    },
+    {
+     "do": "place",
+     "who": "maker3",
+     "at": 0.0,
+     "x": 30.0,
+     "y": 4.0
+    },
+    {
+     "do": "emote",
+     "who": "maker",
+     "say": "winner",
+     "face": "happy",
+     "mark": "!"
+    },
+    {
+     "do": "crowd",
+     "id": "members",
+     "at": 0.0,
+     "x": 3.4,
+     "y": 5.2,
+     "cols": 8,
+     "rows": 4,
+     "gap": 0.55,
+     "dir": -1,
+     "scale": 0.5,
+     "scene_only": true
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "BY THE TRUCKLOAD",
+     "say": "truckload",
+     "style": "note",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    2.8,
+    3.4,
+    1.9
+   ],
+   "lines": [
+    "So makers cut their price to win the spot."
+   ],
+   "hi": [
+    "cut"
+   ],
+   "beats": [
+    {
+     "do": "emote",
+     "who": "maker",
+     "say": "cut",
+     "face": "sad",
+     "shrug": true
+    },
+    {
+     "do": "coins",
+     "say": "price",
+     "path": [
+      [
+       2.4,
+       3.0
+      ],
+      [
+       3.4,
+       4.2
+      ]
+     ],
+     "n": 3
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "THEY CUT THEIR PRICE",
+     "say": "cut",
+     "style": "bad",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.2,
+    4.6,
+    1.3
+   ],
+   "lines": [
+    "Fewer products means every order is giant, and giant orders get the lowest price."
+   ],
+   "hi": [
+    "lowest"
+   ],
+   "beats": [
+    {
+     "do": "place",
+     "who": "maker",
+     "at": 0.0,
+     "x": 30.0,
+     "y": 3.0
+    },
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 4.4,
+     "y": 6.2,
+     "dir": -1,
+     "cart": true
+    },
+    {
+     "do": "fill",
+     "who": "you",
+     "say": "giant",
+     "n": 6
+    },
+    {
+     "do": "stack",
+     "id": "order",
+     "say": "orders",
+     "x": 6.2,
+     "y": 3.0,
+     "coins": 16,
+     "dur": 1.0,
+     "label": ""
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "GIANT ORDERS, LOWEST PRICE",
+     "say": "lowest",
+     "style": "big",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    7.2,
+    3.9,
+    1.05
+   ],
+   "lines": [
+    "That's why 4,000 items can beat 30,000."
+   ],
+   "hi": [
+    "beat"
+   ],
+   "beats": [
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 5.4,
+     "y": 6.8,
+     "dir": 1
+    },
+    {
+     "do": "show",
+     "id": "c4",
+     "say": "4,000"
+    },
+    {
+     "do": "show",
+     "id": "s30",
+     "say": "30,000"
+    },
+    {
+     "do": "glow",
+     "id": "csign",
+     "say": "beat"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "beat",
+     "face": "happy",
+     "mark": "!"
+    }
+   ]
+  }
+ ]
+}
