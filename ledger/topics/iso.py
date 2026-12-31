@@ -29,9 +29,15 @@ Events (each lands when its "say" word is spoken; "at": seconds into the scene i
   glow   {id}                                              a prop's outline lights up gold (stays)
   xmark  {x, y}                                            a red X on the floor (a way that is closed)
   ticker {from, to, dur, sx, sy}                           a number (a year) counting from one value to another
+  drop   {id}                                              a price tag's words are struck and its "drop_text" pops
+                                                           in below on green (the price falls)
   cam    {x, y, zoom, dur} or {on: actor, zoom, off}       smooth eased camera move (never shake); "on" follows
          an actor so close-ups (zoom 1.8-2.4) keep them big in frame. A scene's "cam" may also be {on, zoom}.
 Earlier scenes' beats are replayed to their end state, so the world keeps building and nothing resets.
+Close-up props (2026-12-31): "bottle" (one product: body, label band, neck, cap), "bottles" {n, colors} (rival
+brands side by side), "pile" {nx, ny, nz} (one product stacked by the pallet), "tag" {drop_text} (a price that falls).
+Sign-safe framing: world "sign_safe": true makes every sign, board and tag a checked layout item, so a sign that is
+cut by the frame edge or covered by the title, a note or a caption fails the render (layout check) before review.
 
 Owner's render rules: every size scales from the frame (W, H) and the camera zoom, never fixed pixels; key
 things stay out of the bottom 20% and right 15%; camera moves are eased dollies and pans, no shake, no zoom
@@ -286,6 +292,12 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
         c.stroke()
         for i, ln in enumerate(lines):
             text(c, ln, px, py - ht / 2 + size * (1.45 + 1.5 * i), size, fill=WHITE, stroke=None, sw=0, weight="Black")
+        dx0, dy0 = c.user_to_device(px - wd / 2, py - ht / 2)
+        dx1, dy1 = c.user_to_device(px + wd / 2, py + ht / 2)
+        seen = max(0.0, min(dx1, W) - max(dx0, 0)) * max(0.0, min(dy1, H) - max(dy0, 0)) / max(1.0, (dx1 - dx0) * (dy1 - dy0))
+        if pr.get("_sign_safe") and seen > 0.15:       # sign-safe framing: a sign in view is whole and uncovered
+            LY.add(c, f"sign {pr['text'].replace('|', ' ')}", "text", px - wd / 2, py - ht / 2, px + wd / 2, py + ht / 2,
+                   group=f"sign {pr.get('id') or pr['text']}")
     elif k == "shelf":
         iso_box(c, cam, x, y, w, d, h, base, glow=glow)
         products(c, cam, pr, "L")
@@ -368,6 +380,32 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
         c.set_dash([])
         text(c, pr["text"], 0, size * 0.36, size, fill=INK if pr.get("color") != "red" else WHITE, stroke=None,
              sw=0, weight="Black")
+        dk = pr.get("_drop", 0.0)
+        if dk > 0 and pr.get("drop_text"):           # the price falls: old words struck, new words below, green arrow
+            c.set_source_rgb(*RED)
+            c.set_line_width(size * 0.16)
+            c.move_to(-pw * 0.45, size * 0.05)
+            c.line_to(-pw * 0.45 + pw * 0.9 * clamp(dk / 0.4), size * 0.05)
+            c.stroke()
+            k3 = back_out(clamp((dk - 0.35) / 0.4))
+            if k3 > 0:
+                e2 = text_size(c, pr["drop_text"], size, "Black")
+                pw2 = e2.x_advance + size * 1.0
+                c.save()
+                c.translate(0, ph * 1.15)
+                c.scale(k3, k3)
+                rrect(c, -pw2 / 2, -ph / 2, pw2, ph, ph * 0.25)
+                soft(c, col("green"), -ph / 2, ph / 2)
+                c.fill_preserve()
+                c.set_source_rgb(*INK)
+                c.set_line_width(cam.u * 0.04)
+                c.stroke()
+                text(c, pr["drop_text"], 0, size * 0.36, size, fill=WHITE, stroke=None, sw=0, weight="Black")
+                c.restore()
+        if pr.get("_sign_safe"):                    # sign-safe framing (world "sign_safe"): tag text is checked
+            hh = ph * (2.3 if dk > 0.35 and pr.get("drop_text") else 1.0)
+            LY.add(c, f"tag {pr['text']}", "text", -pw / 2, -ph / 2, pw / 2, -ph / 2 + hh, vis=clamp(vis),
+                   group=f"tag {pr.get('id') or pr['text']}")
         c.restore()
     elif k == "hotdog":                                  # a big hot dog on a tray (food court)
         px, py = cam.p(x, y, pr.get("z", 0.95))
@@ -444,6 +482,27 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
         iso_box(c, cam, x, y, w, 0.06, 0.35, col("grey"), glow=glow)
         iso_box(c, cam, x, y + d, w, 0.06, 0.35, col("grey"), glow=glow)
         iso_box(c, cam, x, y, 0.06, d + 0.06, 0.35, col("grey"), glow=glow)
+    elif k == "bottle":                                # one product, close up: body, white label band, neck, cap
+        iso_box(c, cam, x, y, w, d, h * 0.72, base, glow=glow)
+        iso_box(c, cam, x - 0.01, y - 0.01, w + 0.02, d + 0.02, h * 0.22, WHITE, z=h * 0.25, lw=cam.u * 0.02)
+        iso_box(c, cam, x + w * 0.3, y + d * 0.3, w * 0.4, d * 0.4, h * 0.16, base, z=h * 0.72)
+        iso_box(c, cam, x + w * 0.25, y + d * 0.25, w * 0.5, d * 0.5, h * 0.1, col(pr.get("cap"), "white"), z=h * 0.88)
+    elif k == "bottles":                               # a row of rival brands of one product, each its own colour
+        n = int(pr.get("n", 6))
+        cols = pr.get("colors") or ["red", "yellow", "green", "orange", "purple", "blue", "pink", "teal"]
+        bw = w / n
+        for i in range(n):
+            prop(c, cam, {"kind": "bottle", "x": x + i * bw + bw * 0.1, "y": y, "w": bw * 0.8, "d": d, "h": h,
+                          "color": cols[i % len(cols)], "cap": "white"}, glow=glow)
+    elif k == "pile":                                  # one product stacked by the pallet: many cases, all the same
+        iso_box(c, cam, x, y, w, d, 0.12, col("wood"), glow=glow)
+        nx, ny, nz = int(pr.get("nx", 3)), int(pr.get("ny", 2)), int(pr.get("nz", 4))
+        cw, cd, ch = w / nx, d / ny, (h - 0.12) / nz
+        for zz in range(nz):
+            for yy in range(ny):
+                for xx in range(nx):
+                    iso_box(c, cam, x + xx * cw, y + yy * cd, cw * 0.96, cd * 0.96, ch * 0.96, base,
+                            z=0.12 + zz * ch, lw=cam.u * 0.02, glow=glow)
     elif k == "pump":                                  # a gas pump: island, body, dark screen, hose
         iso_box(c, cam, x - 0.15, y - 0.15, w + 0.3, d + 0.3, 0.12, col("grey"))
         iso_box(c, cam, x, y, w, d, h, base, z=0.12, glow=glow)
@@ -801,7 +860,7 @@ def new_state(world):
                        mark="", mark_k=0.0)
     return {"actors": acts, "notes": [], "trails": [], "coins": [], "glow": {}, "crowds": {}, "pops": [], "xmarks": [], "ticker": None,
             "shown": {}, "swell": {}, "stacks": {}, "crowns": {}, "catalog": None, "plan": None, "picks": [],
-            "links": []}
+            "links": [], "drops": {}}
 
 
 def apply(state, ev, t0, t, scene_end, st=None, prior=False):
@@ -901,6 +960,10 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
                                "strike": 0.0, "t0": t0, "prior": prior})
         if st is not None and st.at(t0):
             st.cues.append((st.t, "thunk" if ev.get("style") == "big" else "pop"))
+    elif kind == "drop":                               # a price tag falls to its drop_text (old price struck)
+        state["drops"][ev["id"]] = 1.0 if prior else clamp(el / 0.9)
+        if st is not None and st.at(t0):
+            st.cues.append((st.t, "slap"))
     elif kind == "strike":
         for n in state["notes"]:
             if n["text"] == ev["on"]:
@@ -1416,6 +1479,8 @@ def l_iso(c, st):
     for pts, k, colr in state["trails"]:
         draw_trail(c, cam, pts, k, colr)
     for pr in world.get("props", []):
+        if world.get("sign_safe") and pr.get("kind") in ("board", "tag", "sign"):
+            pr["_sign_safe"] = True
         if pr.get("kind") == "arrow":
             prop(c, cam, pr)
     items = []
@@ -1449,6 +1514,7 @@ def l_iso(c, st):
     for pr in world.get("props", []):                  # signs and tags hang in front of everything
         if pr.get("kind") in ("sign", "tag") and (not pr.get("hidden") or pr.get("id") in state["shown"]):
             pr["_swell"] = state["swell"].get(pr.get("id"), 0.0)
+            pr["_drop"] = state["drops"].get(pr.get("id"), 0.0)
             prop(c, cam, pr, vis=state["shown"].get(pr.get("id"), 1.0) if pr.get("hidden") else 1.0)
     for x, y, k, size in state["xmarks"]:
         px, py = cam.p(x, y, 0.05)

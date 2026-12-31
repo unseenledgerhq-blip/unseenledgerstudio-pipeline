@@ -1,6 +1,8 @@
 """Format v2 (2026-12-30): question first, about 30 s, the place drawn in 3D-style isometric with acting people,
 no spoken brand line, old 45-50 s scripts parked."""
 import copy
+
+import pytest
 import json
 import sys
 from pathlib import Path
@@ -172,3 +174,45 @@ def test_voice_check_flags_rushed_narration():
     rushed = np.concatenate([burst(4.0), gap(0.1), burst(4.0)])
     bad = voice.check(rushed, sr, words=30, sentences=3)
     assert any("too fast" in p for p in bad["problems"]) and any("pauses" in p for p in bad["problems"])
+
+
+def _sign_world(cam, safe=True, extra=None):
+    return {"floor": {"w": 10, "d": 10}, "walls": True, "sign_safe": safe,
+            "props": [{"id": "sg", "kind": "board", "text": "SHOP", "x": 5.0, "y": 0.4, "z": 2.4, "size": 0.4}] + (extra or []),
+            "actors": {"you": {"x": 5.0, "y": 5.0}}}
+
+
+def _draw_iso(world, cam, q=None, beats=None):
+    sc = {"painter": "l_iso", "cam": cam, "lines": ["Hi there."], "beats": beats or []}
+    if q:
+        sc["q"] = q
+    spec = {"id": "t", "format": 2, "module": "ledger", "world": world, "scenes": [sc]}
+    L.prepare(spec)
+    sc = dict(spec["scenes"][0], start=0.0, dur=2.0, sstart=[0.0], sdur=[1.5])
+    st = SceneTime(t=1.0, dur=2.0, sent=0, sp=0.5, sstart=sc["sstart"], talk=0.5, T=1.0, sc=sc)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, L.W, L.H)
+    c = cairo.Context(surf)
+    L.PAINTERS["l_iso"](c, st)                   # the painter runs the layout check itself (raises LayoutError)
+
+
+def test_sign_safe_fails_a_sign_cut_by_the_frame_and_passes_a_whole_one():
+    import layout as LY
+    _draw_iso(_sign_world([5.0, 3.0, 1.2]), [5.0, 3.0, 1.2])          # whole sign, nothing on it: passes
+    with pytest.raises(LY.LayoutError):
+        _draw_iso(_sign_world([8.0, 1.0, 2.6]), [8.0, 1.0, 2.6])      # the sign is cut by the frame edge
+
+
+def test_sign_safe_is_off_unless_the_world_asks():
+    _draw_iso(_sign_world([8.0, 1.0, 2.6], safe=False), [8.0, 1.0, 2.6])
+
+
+def test_close_up_props_and_price_drop_draw():
+    props = [{"id": "b", "kind": "bottle", "x": 4.0, "y": 3.0, "w": 0.3, "d": 0.3, "h": 0.9, "color": "red"},
+             {"kind": "bottles", "x": 5.0, "y": 3.0, "w": 2.0, "d": 0.3, "h": 0.8, "n": 6},
+             {"kind": "pile", "x": 2.0, "y": 4.0, "w": 1.2, "d": 1.0, "h": 1.6, "color": "red"},
+             {"id": "pt", "kind": "tag", "text": "PRICE", "drop_text": "LOWER", "x": 5.0, "y": 4.0, "z": 1.6, "size": 0.4}]
+    w = _sign_world([5.0, 4.0, 1.2], extra=props)
+    state = iso.new_state(w)
+    iso.apply(state, {"do": "drop", "id": "pt"}, 0.0, 1.0, 2.0)
+    assert state["drops"]["pt"] == 1.0
+    _draw_iso(w, [5.0, 4.0, 1.2], beats=[{"do": "drop", "id": "pt", "at": 0.0}])
