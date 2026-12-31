@@ -1,0 +1,23 @@
+{
+ "id": "costco_chicken_01",
+ "video_id": "wbccynT6w3M",
+ "channel": [
+  "Unseen Ledger Studio"
+ ],
+ "title": "Why Costco Refuses to Raise Its $4.99 Chicken Price #Shorts",
+ "privacy": "public",
+ "made_for_kids": null,
+ "upload_status": "uploaded",
+ "experiment": {
+  "short": 17,
+  "test_factor": null,
+  "want": {
+   "slot": "12:00",
+   "hook": "statement",
+   "title": "why",
+   "voice": "af_heart"
+  },
+  "publish_et": "12:00",
+  "voice": "af_heart"
+ }
+}
