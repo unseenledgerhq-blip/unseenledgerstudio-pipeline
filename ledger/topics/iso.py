@@ -395,6 +395,47 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
         c.restore()
     elif k == "door":
         iso_box(c, cam, x, y, w, d, h, base, glow=glow)
+    elif k == "window":                                # a shop's glass front: you see the store through it
+        c.push_group()
+        iso_box(c, cam, x, y, w, d, h, (0.70, 0.86, 0.97), lw=cam.u * 0.03)
+        c.pop_group_to_source()
+        c.paint_with_alpha(0.5)
+        iso_box(c, cam, x, y, w, d, 0.12, col("white"))
+        iso_box(c, cam, x, y, w, d, 0.1, col("white"), z=h - 0.1)
+    elif k == "fridge":                                # a drinks fridge: bottles behind glass doors
+        iso_box(c, cam, x, y, w, d, h, col("white"), glow=glow)
+        products(c, cam, dict(pr, h=h * 0.9), "L", rows=4)
+        products(c, cam, dict(pr, h=h * 0.9), "R", rows=4)
+    elif k == "coffee":                                # a coffee machine with cups on top
+        iso_box(c, cam, x, y, w, d, h, (0.25, 0.2, 0.18), glow=glow)
+        iso_box(c, cam, x, y + d * 0.3, w * 0.9, d * 0.4, h * 0.18, col("red"), z=h * 0.6)
+        for i in range(3):
+            iso_box(c, cam, x + 0.1 + i * w * 0.3, y + d * 0.35, w * 0.18, d * 0.3, 0.22, col("white"), z=h)
+    elif k == "canopy":                                # a gas station roof on posts, high over the pumps
+        for (px_, py_) in ((x + 0.2, y + 0.2), (x + w - 0.4, y + 0.2), (x + 0.2, y + d - 0.4), (x + w - 0.4, y + d - 0.4)):
+            iso_box(c, cam, px_, py_, 0.2, 0.2, pr.get("z", 3.0), col("white"))
+        c.push_group()                                 # see-through roof, so the store behind still reads
+        iso_box(c, cam, x, y, w, d, 0.35, col("white"), z=pr.get("z", 3.0))
+        iso_box(c, cam, x, y + d - 0.02, w, 0.04, 0.18, base, z=pr.get("z", 3.0) + 0.08)
+        iso_box(c, cam, x + w - 0.02, y, 0.04, d, 0.18, base, z=pr.get("z", 3.0) + 0.08)
+        c.pop_group_to_source()
+        c.paint_with_alpha(pr.get("alpha", 0.45))
+    elif k == "seat":                                  # a plane or gate seat: cushion and a tall back
+        iso_box(c, cam, x, y, w, d, h * 0.45, base, glow=glow)
+        iso_box(c, cam, x, y, w * 0.25, d, h, shade(base, 0.92), glow=glow)
+    elif k == "pump":                                  # a gas pump: island, body, dark screen, hose
+        iso_box(c, cam, x - 0.15, y - 0.15, w + 0.3, d + 0.3, 0.12, col("grey"))
+        iso_box(c, cam, x, y, w, d, h, base, z=0.12, glow=glow)
+        iso_box(c, cam, x - 0.01, y + d * 0.2, 0.02, d * 0.6, h * 0.25, (0.15, 0.17, 0.2), z=0.12 + h * 0.6)
+        iso_box(c, cam, x + w * 0.3, y + d + 0.01, w * 0.4, 0.06, h * 0.45, INK, z=0.12 + h * 0.2)
+    elif k == "car":                                   # a simple car: body, cabin, windows, wheels
+        for (px_, py_) in ((x + w * 0.15, y), (x + w * 0.75, y), (x + w * 0.15, y + d), (x + w * 0.75, y + d)):
+            qx, qy = cam.p(px_, py_, 0.18)
+            c.arc(qx, qy, cam.u * 0.16, 0, 2 * math.pi)
+            c.set_source_rgb(*INK)
+            c.fill()
+        iso_box(c, cam, x, y, w, d, 0.45, base, z=0.15, glow=glow)
+        iso_box(c, cam, x + w * 0.25, y + d * 0.08, w * 0.45, d * 0.84, 0.38, (0.72, 0.86, 0.95), z=0.6)
     elif k == "arrow":                                   # a floor decal arrow (IKEA-style path arrows)
         dx, dy = pr.get("dir", [1, 0])
         L = math.hypot(dx, dy) or 1
@@ -1359,7 +1400,7 @@ def l_iso(c, st):
         if pr.get("kind") in ("sign", "tag"):
             continue
         if pr.get("kind") != "arrow" and (not pr.get("hidden") or pr.get("id") in state["shown"]):
-            items.append((pr["x"] + pr.get("w", 1) + pr["y"] + pr.get("d", 1) - 0.4, "prop", pr))
+            items.append((pr.get("depth", pr["x"] + pr.get("w", 1) + pr["y"] + pr.get("d", 1) - 0.4), "prop", pr))
     for name, a in state["actors"].items():
         items.append((a["x"] + a["y"] + 0.5, "actor", a))
     for cr in state["crowds"].values():
