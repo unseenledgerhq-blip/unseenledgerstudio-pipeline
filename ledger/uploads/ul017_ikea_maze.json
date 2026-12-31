@@ -1,0 +1,24 @@
+{
+ "id": "ul017_ikea_maze",
+ "video_id": "t8lGm255asI",
+ "channel": [
+  "Unseen Ledger Studio"
+ ],
+ "title": "Why Is IKEA Built Like a Maze?",
+ "privacy": "private",
+ "made_for_kids": null,
+ "upload_status": "uploaded",
+ "publish_at": "2026-12-31T17:00:00Z",
+ "experiment": {
+  "short": 16,
+  "test_factor": null,
+  "want": {
+   "slot": "12:00",
+   "hook": "statement",
+   "title": "why",
+   "voice": "af_heart"
+  },
+  "publish_et": "12:00",
+  "voice": "af_heart"
+ }
+}
