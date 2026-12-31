@@ -1,14 +1,23 @@
 {
- "checked": "2026-12-31 13:56Z",
+ "checked": "2026-12-31 13:58Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
  "retention": "ok: 13 videos",
  "subscribers": 4,
  "missing_from_channel": {
-  "MBwWE9cMImo": "ul001_costco_hot_dog"
+  "t8lGm255asI": "ul017_ikea_maze"
  },
  "gone_videos": {},
  "videos": {
+  "MBwWE9cMImo": {
+   "title": "Why Is Costco's Hot Dog Still $1.50?",
+   "published": "2026-12-31",
+   "privacy": "public",
+   "script": "ul001_costco_hot_dog",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   "wLGRvbGHhpk": {
    "title": "How Is Planet Fitness So Cheap?",
    "published": "2026-12-30",
@@ -115,19 +124,7 @@
    "avg_view_pct": 68.8,
    "avg_view_s": 36.0,
    "analytics_views": 70,
-   "subs_gained": 0,
-   "curve10": [
-    1.13,
-    0.83,
-    0.73,
-    0.6,
-    0.6,
-    0.6,
-    0.57,
-    0.53,
-    0.53,
-    0.47
-   ]
+   "subs_gained": 0
   },
   "J9yjTkl1nyY": {
    "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",

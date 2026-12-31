@@ -53,4 +53,4 @@ Scored Shorts: 13. Retention: ok: 13 videos
 | af_heart | 13 | 1.096 | best |
 | af_bella | 0 | - | untested |
 
-## Next Short (number 16): best arms -> slot=12:00, hook=statement, title=why, voice=af_heart
+## Next Short (number 17): best arms -> slot=12:00, hook=statement, title=why, voice=af_heart

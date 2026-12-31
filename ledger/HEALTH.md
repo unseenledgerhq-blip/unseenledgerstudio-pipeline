@@ -1,6 +1,6 @@
-# Unseen Ledger health (2026-12-31T13:56Z, written by ledger/health.py)
+# Unseen Ledger health (2026-12-31T13:58Z, written by ledger/health.py)
 
-Heartbeat: **ok** (last public 2026-12-30T10:00Z, next None)
+Heartbeat: **ok** (last public 2026-12-31T10:00Z, next 2026-12-31T17:00Z)
 Health score: **80/100** posting 30, key 15, queue 15, views 0, data 10, scripts 10
 
 ## Fixes
