@@ -1,0 +1,114 @@
+name: Backfill Top 5 Winners (IG + FB via Buffer, 1/day)
+on:
+  schedule:
+    - cron: "0 19 * * *"   # 2:00 PM ET daily (staggered from new Shorts)
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: Optional YouTube video ID to backfill (blank = next unposted winner)
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -q requests yt-dlp
+      - name: Pick next winner & download from YouTube
+        id: pick
+        env:
+          INPUT_VID: ${{ inputs.video_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          WINNERS = [
+              ("u3Sp67M_itI", "McDonald's Is Secretly a Landlord #mcdonalds #business"),
+              ("jflu9WnD5Ok", "Closed Sundays, Still Beats McDonald's? #chickfila #business"),
+              ("gjYahdtOyOs", "Why Printer Ink Costs More Than Champagne #hp #business"),
+              ("FHhxu3WzMyg", "Why You Can't Just Buy a Birkin Bag #hermes #business"),
+              ("toTdXrZFBm8", "Why Rolex Makes Fewer Watches on Purpose #rolex #business"),
+          ]
+          state_path = Path("ledger/backfill_state.json")
+          state = json.loads(state_path.read_text()) if state_path.exists() else {"posted": []}
+          posted = set(state.get("posted", []))
+
+          want = os.environ.get("INPUT_VID", "").strip()
+          chosen = None
+          if want:
+              title = dict(WINNERS).get(want, want)
+              chosen = (want, title)
+          else:
+              for vid, title in WINNERS:
+                  if vid not in posted:
+                      chosen = (vid, title)
+                      break
+
+          out_env = Path(os.environ["GITHUB_OUTPUT"])
+          if not chosen:
+              print("All Top 5 winners have already been cross-posted!")
+              with out_env.open("a") as f:
+                  f.write("vid=\n")
+              raise SystemExit(0)
+
+          vid, title = chosen
+          print(f"Backfilling winner: {vid} — {title}")
+          out_dir = Path("renders/backfill")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          mp4 = out_dir / f"{vid}.mp4"
+          subprocess.check_call([
+              "yt-dlp",
+              "-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+              "--merge-output-format", "mp4",
+              "-o", str(mp4),
+              f"https://www.youtube.com/shorts/{vid}",
+          ])
+          rec = out_dir / f"{vid}.json"
+          rec.write_text(json.dumps({
+              "id": f"backfill_{vid}",
+              "video_id": vid,
+              "title": title,
+              "privacy": "public",
+          }, indent=2))
+          with out_env.open("a") as f:
+              f.write(f"vid={vid}\n")
+          PY
+      - name: Cross-post via Buffer (IG + FB)
+        if: steps.pick.outputs.vid != ''
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+          CROSSPOST_ENABLED: "1"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VID="${{ steps.pick.outputs.vid }}"
+          python -m shorts.crosspost "renders/backfill/${VID}.mp4" "renders/backfill/${VID}.json"
+      - name: Record backfill state
+        if: steps.pick.outputs.vid != ''
+        run: |
+          VID="${{ steps.pick.outputs.vid }}"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path("ledger/backfill_state.json")
+          d = json.loads(p.read_text()) if p.exists() else {"posted": []}
+          vid = os.environ["VID"]
+          if vid not in d["posted"]:
+              d["posted"].append(vid)
+          p.write_text(json.dumps(d, indent=2))
+          PY
+          git config user.name "unseenledger-pipeline"
+          git config user.email "actions@github.com"
+          git add ledger/backfill_state.json
+          git diff --cached --quiet || git commit -m "Backfill: recorded ${VID} [skip ci]"
+          git push || true
+        env:
+          VID: ${{ steps.pick.outputs.vid }}
