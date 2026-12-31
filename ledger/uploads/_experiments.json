@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-30 03:08Z",
- "scored_shorts": 12,
+ "updated": "2026-12-31 13:56Z",
+ "scored_shorts": 13,
  "alarm": {
   "state": "ALARM: views down",
-  "median_last7": 20,
-  "median_prior7": 45.5,
-  "change_pct": -56.0
+  "median_last7": 17,
+  "median_prior7": 39,
+  "change_pct": -56.4
  },
  "factors": {
   "slot": {
    "12:00": {
-    "n": 2,
-    "median": 0.421,
+    "n": 3,
+    "median": 0.417,
     "status": "live"
    },
    "08:00": {
@@ -26,7 +26,7 @@
    },
    "05:00": {
     "n": 10,
-    "median": 1.347,
+    "median": 1.148,
     "status": "best"
    }
   },
@@ -38,19 +38,19 @@
    },
    "medium": {
     "n": 1,
-    "median": 7.549,
+    "median": 6.339,
     "status": "testing"
    },
    "long": {
-    "n": 11,
-    "median": 1.174,
+    "n": 12,
+    "median": 0.982,
     "status": "best"
    }
   },
   "hook": {
    "number first": {
-    "n": 6,
-    "median": 0.617,
+    "n": 7,
+    "median": 0.58,
     "status": "retired"
    },
    "question": {
@@ -60,15 +60,15 @@
    },
    "statement": {
     "n": 6,
-    "median": 1.347,
+    "median": 1.148,
     "status": "best"
    }
   },
   "title": {
    "why": {
     "n": 5,
-    "median": 1.388,
-    "status": "retired"
+    "median": 1.165,
+    "status": "best"
    },
    "how": {
     "n": 0,
@@ -77,25 +77,25 @@
    },
    "secretly": {
     "n": 1,
-    "median": 7.549,
+    "median": 6.339,
     "status": "testing"
    },
    "number": {
     "n": 4,
-    "median": 0.618,
+    "median": 0.566,
     "status": "retired"
    },
    "other": {
-    "n": 2,
-    "median": 2.838,
-    "status": "best"
+    "n": 3,
+    "median": 0.58,
+    "status": "live"
    }
   },
   "type": {
    "clever business model": {
-    "n": 1,
-    "median": 0.908,
-    "status": "testing"
+    "n": 2,
+    "median": 0.589,
+    "status": "live"
    },
    "giant spending": {
     "n": 0,
@@ -104,17 +104,17 @@
    },
    "hidden money maker": {
     "n": 3,
-    "median": 1.306,
+    "median": 1.096,
     "status": "live"
    },
    "holds your money": {
     "n": 2,
-    "median": 0.314,
+    "median": 0.323,
     "status": "live"
    },
    "less on purpose": {
     "n": 4,
-    "median": 1.519,
+    "median": 1.488,
     "status": "live"
    },
    "margin shock": {
@@ -124,7 +124,7 @@
    },
    "pricing psychology": {
     "n": 2,
-    "median": 2.298,
+    "median": 2.002,
     "status": "best"
    },
    "sheer scale": {
@@ -140,8 +140,8 @@
   },
   "voice": {
    "af_heart": {
-    "n": 12,
-    "median": 1.24,
+    "n": 13,
+    "median": 1.096,
     "status": "best"
    },
    "af_bella": {
@@ -157,7 +157,7 @@
   "want": {
    "slot": "12:00",
    "hook": "statement",
-   "title": "other",
+   "title": "why",
    "voice": "af_heart"
   },
   "publish_et": "12:00",

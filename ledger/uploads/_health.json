@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-30T03:08Z",
+ "updated": "2026-12-31T13:56Z",
  "heartbeat": {
-  "updated": "2026-12-30T03:08Z",
+  "updated": "2026-12-31T13:56Z",
   "state": "ok",
-  "last_public": "2026-12-29T17:00Z",
-  "hours_since_last_public": 10.1,
+  "last_public": "2026-12-30T10:00Z",
+  "hours_since_last_public": 27.9,
   "next_scheduled": null,
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch unseen_ledger.yml"
  },
@@ -19,35 +19,35 @@
    "scripts": 10
   },
   "fixes": [
-   "views: -56.0% (20 vs 46 median views). Auto: ranking drops losing story types, experiments test one factor in 5."
+   "views: -56.4% (17 vs 39 median views). Auto: ranking drops losing story types, experiments test one factor in 5."
   ],
   "key": {
    "state": "ok",
    "reason": "key works",
    "retention": true
   },
-  "views_change_pct": -56.0
+  "views_change_pct": -56.4
  },
  "revenue": {
   "subscribers": 4,
-  "views_90d": 569,
-  "views_per_day_14d": 41,
+  "views_90d": 1726,
+  "views_per_day_14d": 123,
   "subs_per_day_14d": null,
   "goals": [
    {
     "goal": "Fan Funding",
     "subscribers": "4/500",
-    "views_90d": "569/3,000,000",
-    "views_pct": 0.02,
-    "days_at_pace": 73800,
+    "views_90d": "1,726/3,000,000",
+    "views_pct": 0.06,
+    "days_at_pace": 24320,
     "subs_days_at_pace": null
    },
    {
     "goal": "Shorts ad revenue",
     "subscribers": "4/1000",
-    "views_90d": "569/10,000,000",
-    "views_pct": 0.01,
-    "days_at_pace": 246032,
+    "views_90d": "1,726/10,000,000",
+    "views_pct": 0.02,
+    "days_at_pace": 81098,
     "subs_days_at_pace": null
    }
   ],
