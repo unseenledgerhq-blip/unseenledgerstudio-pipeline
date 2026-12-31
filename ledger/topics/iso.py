@@ -423,6 +423,27 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
     elif k == "seat":                                  # a plane or gate seat: cushion and a tall back
         iso_box(c, cam, x, y, w, d, h * 0.45, base, glow=glow)
         iso_box(c, cam, x, y, w * 0.25, d, h, shade(base, 0.92), glow=glow)
+    elif k == "scart":                                 # a parked shopping cart; "coin": a gold coin lock on the handle
+        iso_box(c, cam, x, y, w, d, 0.5, (0.80, 0.82, 0.86), z=0.12, lw=cam.u * 0.03, glow=glow)
+        iso_box(c, cam, x - 0.04, y, 0.05, d, 0.05, col("red"), z=0.78, lw=cam.u * 0.02)        # handle bar
+        for (px, py) in ((x, y + d), (x + w, y + d), (x + w, y)):
+            qx, qy = cam.p(px, py, 0.05)
+            c.arc(qx, qy, cam.u * 0.06, 0, 2 * math.pi)
+            c.set_source_rgb(*INK)
+            c.fill()
+        if pr.get("coin"):
+            qx, qy = cam.p(x - 0.02, y + d * 0.5, 0.9)
+            r = cam.u * 0.09 * pr.get("coin_scale", 1.0)
+            c.arc(qx, qy, r, 0, 2 * math.pi)
+            c.set_source_rgb(*GOLD)
+            c.fill_preserve()
+            c.set_source_rgb(*INK)
+            c.set_line_width(cam.u * 0.02)
+            c.stroke()
+    elif k == "corral":                                # a cart corral: two low rails and a roof sign post
+        iso_box(c, cam, x, y, w, 0.06, 0.35, col("grey"), glow=glow)
+        iso_box(c, cam, x, y + d, w, 0.06, 0.35, col("grey"), glow=glow)
+        iso_box(c, cam, x, y, 0.06, d + 0.06, 0.35, col("grey"), glow=glow)
     elif k == "pump":                                  # a gas pump: island, body, dark screen, hose
         iso_box(c, cam, x - 0.15, y - 0.15, w + 0.3, d + 0.3, 0.12, col("grey"))
         iso_box(c, cam, x, y, w, d, h, base, z=0.12, glow=glow)
@@ -860,6 +881,8 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
     elif kind == "place" and a is not None:            # after a cut: they are already somewhere else
         a["x"], a["y"] = ev["x"], ev["y"]
         a["dir"] = ev.get("dir", a["dir"])
+        if "cart" in ev:                               # they pick up (or leave) a cart at the cut
+            a["cart"] = ev["cart"]
     elif kind == "fill" and a is not None:             # the cart fills up with things they never planned to buy
         cols = ("yellow", "teal", "pink", "orange", "green", "blue", "red", "purple")
         for i in range(ev.get("n", 6)):
