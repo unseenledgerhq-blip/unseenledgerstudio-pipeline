@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-31T13:58Z",
+ "updated": "2026-12-31T19:12Z",
  "state": "ok",
- "last_public": "2026-12-31T10:00Z",
- "hours_since_last_public": 4.0,
- "next_scheduled": "2026-12-31T17:00Z",
+ "last_public": "2026-12-31T17:00Z",
+ "hours_since_last_public": 2.2,
+ "next_scheduled": null,
  "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch unseen_ledger.yml"
 }

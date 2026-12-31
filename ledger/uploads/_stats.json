@@ -1,21 +1,37 @@
 {
- "checked": "2026-12-31 13:58Z",
+ "checked": "2026-12-31 19:12Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
  "retention": "ok: 13 videos",
- "subscribers": 4,
- "missing_from_channel": {
-  "t8lGm255asI": "ul017_ikea_maze"
- },
+ "subscribers": 5,
+ "missing_from_channel": {},
  "gone_videos": {},
  "videos": {
+  "wbccynT6w3M": {
+   "title": "Why Costco Refuses to Raise Its $4.99 Chicken Price #Shorts",
+   "published": "2026-12-31",
+   "privacy": "public",
+   "script": "costco_chicken_01",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "t8lGm255asI": {
+   "title": "Why Is IKEA Built Like a Maze?",
+   "published": "2026-12-31",
+   "privacy": "public",
+   "script": "ul017_ikea_maze",
+   "views": 489,
+   "likes": 6,
+   "comments": 0
+  },
   "MBwWE9cMImo": {
    "title": "Why Is Costco's Hot Dog Still $1.50?",
    "published": "2026-12-31",
    "privacy": "public",
    "script": "ul001_costco_hot_dog",
-   "views": 0,
-   "likes": 0,
+   "views": 401,
+   "likes": 8,
    "comments": 0
   },
   "wLGRvbGHhpk": {
@@ -23,7 +39,7 @@
    "published": "2026-12-30",
    "privacy": "public",
    "script": "ul019_planet_fitness",
-   "views": 1149,
+   "views": 1148,
    "likes": 3,
    "comments": 0
   },
@@ -99,19 +115,7 @@
    "avg_view_pct": 55.6,
    "avg_view_s": 27.0,
    "analytics_views": 33,
-   "subs_gained": 0,
-   "curve10": [
-    0.86,
-    0.71,
-    0.57,
-    0.57,
-    0.64,
-    0.5,
-    0.36,
-    0.36,
-    0.36,
-    0.21
-   ]
+   "subs_gained": 0
   },
   "jflu9WnD5Ok": {
    "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
