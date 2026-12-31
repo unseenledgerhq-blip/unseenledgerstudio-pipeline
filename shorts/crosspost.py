@@ -299,6 +299,10 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                     media = buffer_assets(hdr, thumb, video_url)
                 msg = text[:265] if svc == "twitter" else text
                 inp: dict = {"channelId": ch["id"], "text": msg, "mode": "addToQueue", "schedulingType": "automatic"}
+                if svc == "instagram":
+                    inp["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+                elif svc == "facebook":
+                    inp["metadata"] = {"facebook": {"type": "reel"}}
                 if media:
                     inp["assets"] = media
                 try:
