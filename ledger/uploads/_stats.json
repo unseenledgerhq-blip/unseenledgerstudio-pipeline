@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31 19:28Z",
+ "checked": "2026-12-31 19:30Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
  "retention": "ok: 13 videos",
@@ -21,7 +21,7 @@
    "published": "2026-12-31",
    "privacy": "public",
    "script": "ul017_ikea_maze",
-   "views": 575,
+   "views": 584,
    "likes": 8,
    "comments": 0
   },
