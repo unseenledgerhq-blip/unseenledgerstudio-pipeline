@@ -6,7 +6,7 @@
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart",
-  "speed": 1.1
+  "speed": 0.93
  },
  "title": "Why Is Costco's Hot Dog Still $1.50?",
  "description": "Costco's hot dog combo has cost $1.50 since the 1980s, even though it loses money. Here's why.",
@@ -23,6 +23,7 @@
   "https://www.npr.org/2024/06/03/nx-s1-4990206/costco-hot-dog-price",
   "https://boingboing.net/2020/09/25/costco-co-founder-to-new-ceo-if-you-raise-the-effing-hot-dog-i-will-kill-you.html",
   "https://s201.q4cdn.com/287523651/files/doc_news/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results-2026.pdf",
+  "https://s201.q4cdn.com/287523651/files/doc_news/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results-2026.pdf",
   "https://s201.q4cdn.com/287523651/files/doc_news/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results-2026.pdf"
  ],
  "facts": [
@@ -33,6 +34,10 @@
   {
    "claim": "Then-CEO Craig Jelinek recalled telling co-founder Jim Sinegal 'we are losing our rear ends'; Sinegal: 'If you raise the effing hot dog, I will kill you. Figure it out.'",
    "source": "https://boingboing.net/2020/09/25/costco-co-founder-to-new-ceo-if-you-raise-the-effing-hot-dog-i-will-kill-you.html"
+  },
+  {
+   "claim": "Costco says members come back: renewal rate 92.3% US and Canada, 89.8% worldwide in fiscal 2026; the $1.50 combo is its best-known member deal",
+   "source": "https://s201.q4cdn.com/287523651/files/doc_news/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results-2026.pdf"
   },
   {
    "claim": "Costco fiscal 2026: profit on goods = operating income $11,685M minus fees $5,907M = $5,778M, under 2 cents per dollar of $297,247M sales (very little on what it sells)",
@@ -54,20 +59,19 @@
   "how": [
    4,
    5,
-   6,
-   7
+   6
   ],
-  "aha": 8,
-  "number": 7,
-  "payoff": 9,
+  "aha": 7,
+  "number": 5,
+  "payoff": 8,
   "loop": true
  },
  "hold": "owner rejected the dialogue and scenes (Dec 30); rewrite before it can post",
  "world": {
   "place": "warehouse club (giant warehouse, steel pallet racks to the roof, flatbed carts, food court with the $1.50 hot dog board)",
   "floor": {
-   "w": 12,
-   "d": 12,
+   "w": 18,
+   "d": 18,
    "wall_h": 3.6,
    "color": "concrete",
    "wall": "steel",
@@ -204,9 +208,9 @@
     "id": "board",
     "kind": "board",
     "text": "HOT DOG + SODA|$1.50",
-    "x": 8.2,
+    "x": 7.6,
     "y": 3.2,
-    "z": 3.0,
+    "z": 2.75,
     "size": 0.3,
     "color": "red"
    },
@@ -214,10 +218,10 @@
     "id": "ghost",
     "kind": "tag",
     "text": "$4.40",
-    "x": 6.3,
-    "y": 4.2,
-    "z": 3.0,
-    "size": 0.5,
+    "x": 5.25,
+    "y": 2.85,
+    "z": 2.35,
+    "size": 0.55,
     "color": "white",
     "dashed": true,
     "hidden": true
@@ -226,6 +230,20 @@
     "kind": "table",
     "x": 10.4,
     "y": 7.2,
+    "w": 0.9,
+    "d": 0.9
+   },
+   {
+    "kind": "table",
+    "x": 9.0,
+    "y": 5.4,
+    "w": 0.9,
+    "d": 0.9
+   },
+   {
+    "kind": "table",
+    "x": 9.4,
+    "y": 3.4,
     "w": 0.9,
     "d": 0.9
    },
@@ -241,6 +259,7 @@
    {
     "id": "wsign",
     "kind": "board",
+    "hidden": true,
     "text": "WAREHOUSE",
     "x": 11.6,
     "y": 3.5,
@@ -251,6 +270,7 @@
    {
     "id": "name",
     "kind": "board",
+    "hidden": true,
     "text": "COSTCO",
     "x": 5.4,
     "y": 1.3,
@@ -266,10 +286,18 @@
     "d": 1.3
    },
    {
+    "kind": "flatcart",
+    "x": 8.6,
+    "y": 10.4,
+    "w": 0.7,
+    "d": 1.3
+   },
+   {
     "id": "till",
     "kind": "counter",
-    "x": 8.6,
-    "y": 8.6,
+    "hidden": true,
+    "x": 10.4,
+    "y": 10.2,
     "w": 1.6,
     "d": 0.7,
     "h": 1.0,
@@ -278,9 +306,10 @@
    {
     "id": "tsign",
     "kind": "board",
+    "hidden": true,
     "text": "CHECKOUT",
-    "x": 9.2,
-    "y": 8.0,
+    "x": 11.0,
+    "y": 9.6,
     "z": 2.6,
     "size": 0.26,
     "color": "red"
@@ -298,6 +327,7 @@
    {
     "id": "msign",
     "kind": "board",
+    "hidden": true,
     "text": "MEMBERSHIP",
     "x": 2.4,
     "y": 6.0,
@@ -316,8 +346,8 @@
     "dir": -1
    },
    "staff": {
-    "x": 8.0,
-    "y": 3.4,
+    "x": 8.6,
+    "y": 3.6,
     "shirt": "red",
     "hair": "black",
     "skin": "skin1",
@@ -346,13 +376,14 @@
     "dir": -1
    },
    "s2": {
-    "x": 10.6,
-    "y": 2.0,
+    "x": 11.0,
+    "y": 3.8,
     "shirt": "green",
     "hair": "blond",
     "skin": "skin1",
     "cart": true,
-    "dir": -1
+    "dir": -1,
+    "hidden": true
    },
    "clerk": {
     "x": 2.6,
@@ -368,9 +399,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    7.6,
-    4.8,
-    1.7
+    6.8,
+    3.0,
+    2.1
    ],
    "q": "COSTCO HOT DOG: STILL $1.50?",
    "nocap": true,
@@ -379,6 +410,20 @@
     "Why is Costco's hot dog still $1.50?"
    ],
    "beats": [
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 7.5,
+     "y": 5.7
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "at": 0.15,
+     "face": "confused",
+     "mark": "?"
+    },
     {
      "do": "walk",
      "who": "you",
@@ -389,7 +434,12 @@
        5.6
       ]
      ],
-     "speed": 2.2
+     "speed": 1.2
+    },
+    {
+     "do": "glow",
+     "id": "board",
+     "say": "Costco's"
     },
     {
      "do": "pick",
@@ -403,16 +453,23 @@
      "who": "you",
      "say": "still",
      "face": "confused",
-     "mark": "?"
+     "mark": "?",
+     "shrug": true
+    },
+    {
+     "do": "emote",
+     "who": "staff",
+     "say": "$1.50",
+     "face": "happy"
     }
    ]
   },
   {
    "painter": "l_iso",
    "cam": [
-    7.4,
-    4.6,
-    1.6
+    7.0,
+    3.4,
+    2.3
    ],
    "lines": [
     "With inflation, it'd be $4.40."
@@ -439,17 +496,27 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.6,
-    5.4,
-    1.75
+    4.55,
+    5.0,
+    2.05
    ],
    "lines": [
-    "Its CEO told the co-founder: we're losing money."
+    "Costco's CEO told its co-founder: we're losing money on it."
    ],
    "hi": [
     "losing"
    ],
    "beats": [
+    {
+     "do": "exit",
+     "who": "you",
+     "at": 0.0
+    },
+    {
+     "do": "exit",
+     "who": "clerk",
+     "at": 0.0
+    },
     {
      "do": "enter",
      "who": "founder",
@@ -482,7 +549,8 @@
      "do": "emote",
      "who": "ceo",
      "say": "losing",
-     "face": "sad"
+     "face": "sad",
+     "shrug": true
     },
     {
      "do": "coins",
@@ -505,6 +573,7 @@
     },
     {
      "do": "note",
+     "caps": true,
      "text": "WE'RE LOSING MONEY",
      "say": "losing",
      "style": "bad",
@@ -515,9 +584,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.4,
-    5.6,
-    2.0
+    4.55,
+    5.0,
+    2.05
    ],
    "lines": [
     "The co-founder said: raise the price, and I'll kill you."
@@ -527,16 +596,30 @@
    ],
    "beats": [
     {
+     "do": "walk",
+     "who": "founder",
+     "say": "co-founder",
+     "path": [
+      [
+       5.6,
+       5.3
+      ]
+     ],
+     "speed": 1.2
+    },
+    {
      "do": "emote",
      "who": "founder",
      "say": "raise",
-     "face": "confused",
-     "mark": "!"
+     "face": "surprised",
+     "mark": "!",
+     "shrug": true
     },
     {
      "do": "note",
+     "caps": true,
      "text": "I'LL KILL YOU",
-     "say": "kill",
+     "say": "I'll",
      "style": "big",
      "who": "founder"
     },
@@ -552,16 +635,16 @@
   {
    "painter": "l_iso",
    "cam": [
-    8.6,
-    8.2,
-    1.6
+    2.6,
+    6.6,
+    1.7
    ],
    "lines": [
-    "How? Costco makes almost nothing on what it sells."
+    "Its real money is the membership fee to get in."
    ],
    "hi": [
-    "almost",
-    "nothing"
+    "membership",
+    "fee"
    ],
    "beats": [
     {
@@ -575,59 +658,15 @@
      "at": 0.0
     },
     {
-     "do": "place",
-     "who": "s2",
-     "at": 0.0,
-     "x": 8.4,
-     "y": 9.4
+     "do": "enter",
+     "who": "you",
+     "at": 0.0
     },
     {
-     "do": "pick",
-     "who": "s2",
-     "say": "sells",
-     "color": "green",
-     "pop": ""
+     "do": "enter",
+     "who": "clerk",
+     "at": 0.0
     },
-    {
-     "do": "coins",
-     "id": "till_coin",
-     "say": "nothing",
-     "path": [
-      [
-       8.6,
-       9.0
-      ],
-      [
-       8.8,
-       8.7
-      ]
-     ],
-     "n": 1
-    },
-    {
-     "do": "emote",
-     "who": "s2",
-     "say": "almost",
-     "face": "confused",
-     "mark": "?"
-    }
-   ]
-  },
-  {
-   "painter": "l_iso",
-   "cam": [
-    2.8,
-    6.8,
-    1.7
-   ],
-   "lines": [
-    "Half its profit is the membership fee you pay to get in."
-   ],
-   "hi": [
-    "membership",
-    "fee"
-   ],
-   "beats": [
     {
      "do": "place",
      "who": "you",
@@ -646,6 +685,11 @@
       ]
      ],
      "speed": 1.6
+    },
+    {
+     "do": "show",
+     "id": "msign",
+     "at": 0.0
     },
     {
      "do": "glow",
@@ -669,66 +713,12 @@
   {
    "painter": "l_iso",
    "cam": [
-    2.6,
-    6.6,
-    1.5
+    3.0,
+    6.0,
+    1.8
    ],
    "lines": [
-    "And 9 in 10 renew every year."
-   ],
-   "hi": [
-    "9",
-    "10"
-   ],
-   "beats": [
-    {
-     "do": "enter",
-     "who": "s2",
-     "at": 0.0
-    },
-    {
-     "do": "place",
-     "who": "s2",
-     "at": 0.0,
-     "x": 4.6,
-     "y": 7.6
-    },
-    {
-     "do": "walk",
-     "who": "s2",
-     "at": 0.0,
-     "path": [
-      [
-       3.4,
-       7.4
-      ]
-     ],
-     "speed": 1.4
-    },
-    {
-     "do": "glow",
-     "id": "msign",
-     "say": "renew"
-    },
-    {
-     "do": "note",
-     "text": "9 IN 10 RENEW",
-     "say": "renew",
-     "style": "answer",
-     "who": "clerk"
-    }
-   ]
-  },
-  {
-   "painter": "l_iso",
-   "cam": [
-    4.2,
-    6.4,
-    1.45
-   ],
-   "hide_caps": true,
-   "lines": [
-    "That's $5.9 billion a year."
+    "Those fees bring in $5.9 billion a year."
    ],
    "beats": [
     {
@@ -739,7 +729,16 @@
      "y": 6.2,
      "coins": 18,
      "dur": 1.0,
-     "label": "$5.9 BILLION"
+     "label": ""
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "$5.9 BILLION",
+     "say": "$5.9",
+     "style": "big",
+     "sy": 0.2,
+     "scale": 1.9
     },
     {
      "do": "emote",
@@ -753,8 +752,76 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.4,
+    8.6,
     5.6,
+    1.6
+   ],
+   "lines": [
+    "And deals like this hot dog keep members coming back."
+   ],
+   "hi": [
+    "coming",
+    "back"
+   ],
+   "beats": [
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 7.9,
+     "y": 5.6,
+     "dir": 1
+    },
+    {
+     "do": "glow",
+     "id": "board",
+     "say": "deals"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "deals",
+     "face": "happy"
+    },
+    {
+     "do": "enter",
+     "who": "s2",
+     "say": "members"
+    },
+    {
+     "do": "walk",
+     "who": "s2",
+     "say": "members",
+     "path": [
+      [
+       9.8,
+       4.6
+      ]
+     ],
+     "speed": 1.4
+    },
+    {
+     "do": "emote",
+     "who": "s2",
+     "say": "back",
+     "face": "happy",
+     "mark": "!"
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "MEMBERS COME BACK",
+     "say": "coming",
+     "style": "big",
+     "sy": 0.17
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.7,
+    5.2,
     1.25
    ],
    "lines": [
@@ -764,6 +831,11 @@
     "membership"
    ],
    "beats": [
+    {
+     "do": "show",
+     "id": "msign",
+     "at": 0.0
+    },
     {
      "do": "walk",
      "who": "you",
@@ -781,8 +853,13 @@
      "speed": 2.8
     },
     {
+     "do": "glow",
+     "id": "hotdog",
+     "say": "hot"
+    },
+    {
      "do": "link",
-     "say": "membership",
+     "say": "hot",
      "a": [
       7.7,
       4.4,
@@ -793,31 +870,47 @@
       6.9,
       1.3
      ],
-     "dur": 1.0,
-     "label": "MEMBERSHIP"
-    },
-    {
-     "do": "glow",
-     "id": "hotdog",
-     "say": "hot"
+     "dur": 1.4,
+     "label": "MEMBERSHIP",
+     "width": 2.4
     }
    ]
   },
   {
    "painter": "l_iso",
    "cam": [
-    7.6,
-    4.8,
-    1.7
+    7.8,
+    4.4,
+    2.0
    ],
    "lines": [
     "That's why it's still $1.50."
    ],
    "beats": [
     {
+     "do": "exit",
+     "who": "s2",
+     "at": 0.0
+    },
+    {
      "do": "glow",
      "id": "board",
      "say": "still"
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "STILL $1.50",
+     "say": "still",
+     "style": "big",
+     "sy": 0.47,
+     "scale": 1.6
+    },
+    {
+     "do": "pick",
+     "who": "staff",
+     "say": "why",
+     "color": "orange"
     },
     {
      "do": "emote",

@@ -663,10 +663,13 @@ def cart(c, cam, a):
     # the cart sits 0.55 units ahead along the facing direction on screen (dir +1: screen right = +x -y)
     off = 0.75 * a["dir"]
     x, y = ax + off * 0.7, ay - off * 0.7
-    w = d = 0.62
-    base = (0.80, 0.82, 0.86)
+    bag = a.get("cart") == "bag"                       # an IKEA-style blue shopping bag instead of a cart
+    w = d = 0.74 if bag else 0.62
+    base = col("blue") if bag else (0.80, 0.82, 0.86)
     c.save()
     iso_box(c, cam, x - w / 2, y - d / 2, w, d, 0.5, base, z=0.12, lw=cam.u * 0.03)
+    if bag:
+        iso_box(c, cam, x - w / 2, y - 0.04, w, 0.08, 0.32, col("yellow"), z=0.62, lw=cam.u * 0.02)
     for (px, py) in ((x - w / 2, y + d / 2), (x + w / 2, y + d / 2), (x + w / 2, y - d / 2)):
         qx, qy = cam.p(px, py, 0.05)
         c.arc(qx, qy, cam.u * 0.06, 0, 2 * math.pi)
@@ -676,8 +679,9 @@ def cart(c, cam, a):
         k = clamp(it[1])
         zz = 0.62 + 0.12 * (i // 3) + (1 - ease_out(k)) * 1.2
         ii = i % 3
-        iso_box(c, cam, x - w / 2 + 0.05 + ii * 0.18, y - d / 2 + 0.14, 0.16, 0.28, 0.15, col(it[0]), z=zz,
-                lw=cam.u * 0.02)
+        s_ = 1.3 if bag else 1.0
+        iso_box(c, cam, x - w / 2 + 0.05 + ii * 0.18 * s_, y - d / 2 + 0.14, 0.16 * s_, 0.28 * s_, 0.15 * s_,
+                col(it[0]), z=zz, lw=cam.u * 0.02)
     c.restore()
 
 
@@ -907,7 +911,7 @@ def question(c, st, q):
     """The hook question, big at the top, landing on its words (rule 23)."""
     t0 = g.cue(st, q, 0.0)
     p = clamp((st.t - t0) / 0.3)
-    if st.sc.get("frame0") and t0 < 1.0:          # the Short's title: full on frame 0 (Gus gate 2, title_frame0)
+    if st.sc.get("frame0"):                       # the Short's title: full on frame 0 (Gus gate 2, title_frame0)
         p = 1.0
     if p <= 0:
         return
@@ -943,15 +947,16 @@ def draw_link(c, cam, ev, k):
     for p_ in pts[1:]:
         c.line_to(*p_)
     c.set_line_cap(cairo.LINE_CAP_ROUND)
+    wk = ev.get("width", 1.0)                          # >1: a heavier arrow for the aha shot
     c.set_source_rgb(*INK)
-    c.set_line_width(cam.u * 0.16)
+    c.set_line_width(cam.u * 0.16 * wk)
     c.stroke_preserve()
     c.set_source_rgb(*col(ev.get("color"), "yellow"))
-    c.set_line_width(cam.u * 0.09)
+    c.set_line_width(cam.u * 0.09 * wk)
     c.stroke()
     (ex, ey), (fx, fy) = pts[-2], pts[-1]
     ang = math.atan2(fy - ey, fx - ex)
-    L = cam.u * 0.35
+    L = cam.u * 0.35 * wk
     c.move_to(fx + math.cos(ang) * L * 0.4, fy + math.sin(ang) * L * 0.4)
     c.line_to(fx + math.cos(ang + 2.5) * L, fy + math.sin(ang + 2.5) * L)
     c.line_to(fx + math.cos(ang - 2.5) * L, fy + math.sin(ang - 2.5) * L)
@@ -962,7 +967,7 @@ def draw_link(c, cam, ev, k):
     c.set_line_width(cam.u * 0.04)
     c.stroke()
     if ev.get("label") and k >= 1:
-        g.pop_pill(c, mx, my + abs(x1 - x0) * 0.1, ev["label"], 1.0, f"link {ev['label']}", size=cam.u * 0.3,
+        g.pop_pill(c, mx, my + abs(x1 - x0) * 0.1, ev["label"], 1.0, f"link {ev['label']}", size=max(cam.u * 0.3, H * 0.026),
                    max_w=W * 0.5, bg=col("yellow"), fg=INK)
 
 
@@ -971,7 +976,7 @@ def draw_note(c, st, n):
     style = ev.get("style", "note")
     bg = {"note": WHITE, "big": GOLD, "bad": (0.98, 0.93, 0.90), "answer": (0.10, 0.48, 0.30)}[style]
     fg = WHITE if style == "answer" else INK
-    size = H * (0.05 if style in ("big", "answer") else 0.04)
+    size = H * (0.05 if style in ("big", "answer") else 0.04) * ev.get("scale", 1.0)
     x, y = W * ev.get("sx", 0.5), H * ev.get("sy", 0.2)
     r = g.pop_pill(c, x, y, n["text"], n["p"], f"note {n['text']}", size=size, max_w=W * 0.78, bg=bg, fg=fg,
                    weight="Black")
@@ -1119,10 +1124,12 @@ def draw_plan(c, world, ev, el, state, t):
     """The same set from straight above: shelves, bins, the route drawing itself and a big shopper-head marker."""
     d = ev.get("dur", 2.0)
     fade = clamp(el / 0.25) * (1 if ev.get("hold") else clamp((d - el) / 0.25))
+    if ev.get("cut"):                                    # a hard cut in and out, no ghosted double image
+        fade = 1.0 if (ev.get("hold") or el < d) else 0.0
     if fade <= 0:
         return False
     fl = world.get("floor", {})
-    fw, fd = fl.get("w", 12), fl.get("d", 12)
+    fw, fd = ev.get("fit") or (fl.get("w", 12), fl.get("d", 12))   # "fit": the part of the floor to show
     inset = ev.get("inset")
     c.save()
     c.push_group()
@@ -1421,7 +1428,7 @@ def l_iso(c, st):
             if not (W * 0.2 < px < W * 0.72 and H * 0.12 < ty < H * 0.7):
                 continue                               # only a tag that sits fully in the safe frame
             g.pop_pill(c, px, ty, a["label"], 1.0,
-                       f"tag {a['label']}", size=cam.u * 0.26, max_w=W * 0.4, bg=INK, fg=WHITE)
+                       f"tag {a['label']}", size=max(cam.u * 0.26, H * 0.022), max_w=W * 0.4, bg=INK, fg=WHITE)
     for n in state["notes"]:
         who = state["actors"].get(n["ev"].get("who", ""))
         if who is not None:                            # a speech bubble: placed over the speaker, with a tail
@@ -1440,8 +1447,9 @@ def l_iso(c, st):
     # one text layer: captions step aside while a pill is up (make_short reads this flag per frame)
     swelling = any(0 < v < 1 for v in state["swell"].values()) or any(
         ev.get("do") == "show" and 0 <= st.t - t0 < 1.3 for t0, ev in timed)
-    sc["_hide_cap"] = bool(sc.get("hide_caps")) or swelling or any(n["p"] > 0 and not n.get("prior")
-                                                                    for n in state["notes"])
+    # a note with "caps": true sits clear of the caption band, so the spoken words stay on screen with it
+    sc["_hide_cap"] = bool(sc.get("hide_caps")) or swelling or any(
+        n["p"] > 0 and not n.get("prior") and not n["ev"].get("caps") for n in state["notes"])
 
 
 def visual_texts(sc):
