@@ -1,0 +1,99 @@
+name: Upload Release Short (YouTube + Crosspost)
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: Release asset filename on crosspost-media
+        required: true
+        default: unseen_ledger_costco_chicken.mp4
+      id:
+        description: Short id
+        required: true
+        default: costco_chicken_01
+      channel:
+        description: Channel name (matches YT_TOKEN_* secret)
+        required: true
+        default: Unseen Ledger Studio
+      title:
+        description: YouTube title
+        required: true
+        default: "Why Costco Refuses to Raise Its $4.99 Chicken Price #Shorts"
+      description:
+        description: YouTube description
+        required: true
+        default: "Costco hasn't raised the price of its $4.99 rotisserie chicken in years—and it's not generosity. Here's the hidden warehouse economics and membership flywheel behind the smartest loss-leader in retail. #Costco #Business #Finance #Economics #Money #Shorts #UnseenLedger"
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install upload dependencies
+        run: pip install -q google-api-python-client google-auth requests
+      - name: Download release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "renders/${{ inputs.id }}" renders/req
+          gh release download crosspost-media -p "${{ inputs.asset }}" -O "renders/${{ inputs.id }}/${{ inputs.id }}.mp4" --clobber
+          ls -lh "renders/${{ inputs.id }}/${{ inputs.id }}.mp4"
+      - name: Write metadata & request JSON
+        run: |
+          python3 - <<'PY'
+          import json, os
+          vid = os.environ["VID"]
+          title = os.environ["TITLE"]
+          desc = os.environ["DESC"]
+          chan = os.environ["CHAN"]
+          with open(f"renders/{vid}/metadata.json", "w") as f:
+              json.dump({
+                  "title": title,
+                  "description": desc,
+                  "tags": ["Costco", "Business", "Finance", "Economics", "Money", "Shorts", "UnseenLedger"],
+                  "made_for_kids": False,
+              }, f, indent=2)
+          with open(f"renders/req/{vid}.json", "w") as f:
+              json.dump({"id": vid, "channel": chan, "hashtag": "#UnseenLedger"}, f, indent=2)
+          PY
+        env:
+          VID: ${{ inputs.id }}
+          TITLE: ${{ inputs.title }}
+          DESC: ${{ inputs.description }}
+          CHAN: ${{ inputs.channel }}
+      - name: Upload to YouTube (Public)
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+          CROSSPOST_ENABLED: "1"
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          pol = Path("ledger/channel.json")
+          p = json.loads(pol.read_text()) if pol.exists() else {}
+          p["channel"] = "${{ inputs.channel }}"
+          p["privacy"] = "public"
+          p.pop("publish_et", None)  # publish immediately
+          pol.write_text(json.dumps(p, indent=2))
+          PY
+          python -m shorts.upload_short "renders/req/${{ inputs.id }}.json" renders ledger
+      - name: Cross-post via Buffer (IG / FB / TikTok / X)
+        if: always()
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+          CROSSPOST_ENABLED: "1"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REC="ledger/uploads/${{ inputs.id }}.json"
+          if [ -f "$REC" ]; then
+            cat "$REC"
+            python -m shorts.crosspost "renders/${{ inputs.id }}/${{ inputs.id }}.mp4" "$REC" || echo "::warning::Crosspost partial or skipped"
+          else
+            echo "::warning::No upload record found at $REC"
+          fi
