@@ -55,6 +55,8 @@ jobs:
         if: steps.pick.outputs.id != ''
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
+          CROSSPOST_ENABLED: "1"
+          GH_TOKEN: ${{ github.token }}
         run: |
           if ! python3 -c "import json,os,sys; sys.exit(0 if 'YT_TOKEN_UNSEEN_LEDGER' in json.loads(os.environ['ALL_SECRETS']) else 1)"; then
             echo "::warning::No YT_TOKEN_UNSEEN_LEDGER secret yet, so the video is only saved as an artifact."
