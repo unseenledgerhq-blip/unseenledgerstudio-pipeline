@@ -43,85 +43,85 @@
    }
   },
   "ul001_costco_hot_dog": {
-   "lines_hash": "dfa34cb3a9350b6b",
-   "date": "2026-12-30",
+   "lines_hash": "0ed81fe94555227d",
+   "date": "2026-12-31",
    "rubric": "v3-ledger",
-   "note": "round 6; fails: how 7, cold_open 6.5 (blind). Fix next: split line 5 and act 'almost nothing on what it sells' at a till; add the renewal step; CEO faces the co-founder",
+   "note": "round 13 (storyboard first); cold_open 7.8 from the blind reviewer",
    "reviewers": {
     "panel-a": {
-     "overall": 7.8,
+     "overall": 8.1,
      "items": {
-      "topic_potential": 9,
-      "hook": 9,
-      "what": 8.5,
-      "number": 8.5,
-      "how": 7,
-      "interesting": 8.5,
-      "clarity": 7.5,
-      "dialogue": 8,
-      "payoff_loop": 8,
-      "storyboard": 7.5,
-      "place": 7.5,
-      "cold_open": 6.5
+      "topic_potential": 8.4,
+      "hook": 8.0,
+      "what": 8.2,
+      "number": 8.3,
+      "how": 7.8,
+      "interesting": 8.3,
+      "clarity": 7.9,
+      "dialogue": 8.0,
+      "payoff_loop": 8.4,
+      "storyboard": 7.7,
+      "place": 8.3,
+      "cold_open": 7.8
      }
     },
     "panel-b": {
-     "overall": 7.5,
+     "overall": 8.0,
      "items": {
-      "topic_potential": 9,
-      "hook": 8,
-      "what": 8,
-      "number": 8,
-      "how": 7,
-      "interesting": 7.5,
-      "clarity": 7,
-      "dialogue": 7.5,
-      "payoff_loop": 7.5,
-      "storyboard": 7,
-      "place": 8,
-      "cold_open": 6.5
+      "topic_potential": 8.8,
+      "hook": 8.4,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 7.9,
+      "interesting": 8.4,
+      "clarity": 7.9,
+      "dialogue": 7.8,
+      "payoff_loop": 8.4,
+      "storyboard": 7.6,
+      "place": 8.3,
+      "cold_open": 7.8
      }
     }
    }
   },
   "ul017_ikea_maze": {
-   "lines_hash": "cec05e419876c364",
-   "date": "2026-12-30",
+   "lines_hash": "23c9fdb7b875b72a",
+   "date": "2026-12-31",
    "rubric": "v3-ledger",
-   "note": "round 6; fails: storyboard 7 (panel-b). Fix next: X over the way back, not a chair; bag and cart visibly filling next to a short list",
+   "note": "round 13 (storyboard first); cold_open 7.5 from the blind reviewer after the opening fix",
    "reviewers": {
     "panel-a": {
-     "overall": 8.2,
+     "overall": 8.0,
      "items": {
-      "topic_potential": 8.5,
-      "hook": 8.5,
-      "what": 8,
-      "number": 7.5,
-      "how": 8.5,
-      "interesting": 8,
+      "topic_potential": 8.0,
+      "hook": 8.0,
+      "what": 8.2,
+      "number": 7.6,
+      "how": 8.0,
+      "interesting": 7.6,
       "clarity": 8.5,
-      "dialogue": 8.5,
-      "payoff_loop": 8.5,
-      "storyboard": 8,
-      "place": 8,
-      "cold_open": 8
+      "dialogue": 8.2,
+      "payoff_loop": 8.3,
+      "storyboard": 7.6,
+      "place": 8.1,
+      "cold_open": 7.5
      }
     },
     "panel-b": {
-     "overall": 7.5,
+     "overall": 8.0,
      "items": {
       "topic_potential": 8.5,
-      "hook": 8,
-      "what": 8,
-      "number": 7.5,
-      "how": 7.5,
-      "interesting": 8,
-      "clarity": 8,
-      "dialogue": 8,
-      "payoff_loop": 8,
-      "storyboard": 7,
-      "place": 7.5,
-      "cold_open": 8
+      "hook": 8.2,
+      "what": 8.0,
+      "number": 7.9,
+      "how": 8.1,
+      "interesting": 8.0,
+      "clarity": 8.4,
+      "dialogue": 8.2,
+      "payoff_loop": 8.3,
+      "storyboard": 7.6,
+      "place": 7.8,
+      "cold_open": 7.5
      }
     }
    }
@@ -194,6 +194,78 @@
       "voice_sound": 7.6,
       "payoff_loop": 8.1,
       "title_frame0": 8.4,
+      "place": 8.0
+     }
+    }
+   }
+  },
+  "f271635d90ae5122": {
+   "id": "ul017_ikea_maze",
+   "date": "2026-12-31",
+   "rubric": "v3-ledger-video",
+   "note": "round 3, scored from the real MP4 (2 fps sheet + frame 0) and the measured voice",
+   "reviewers": {
+    "video-a": {
+     "overall": 8.0,
+     "items": {
+      "hook": 8.2,
+      "acting_motion": 7.8,
+      "steady_camera": 8.0,
+      "clarity": 7.9,
+      "pacing": 8.1,
+      "voice_sound": 8.2,
+      "payoff_loop": 7.6,
+      "title_frame0": 8.8,
+      "place": 8.3
+     }
+    },
+    "video-b": {
+     "overall": 8.0,
+     "items": {
+      "hook": 8.1,
+      "acting_motion": 7.5,
+      "steady_camera": 7.8,
+      "clarity": 8.1,
+      "pacing": 8.0,
+      "voice_sound": 8.0,
+      "payoff_loop": 8.2,
+      "title_frame0": 8.8,
+      "place": 8.5
+     }
+    }
+   }
+  },
+  "8895faa5d5c9d022": {
+   "id": "ul001_costco_hot_dog",
+   "date": "2026-12-31",
+   "rubric": "v3-ledger-video",
+   "note": "round 6, scored from the real MP4 (2 fps sheet + frame 0) and the measured voice",
+   "reviewers": {
+    "video-a": {
+     "overall": 8.0,
+     "items": {
+      "hook": 8.2,
+      "acting_motion": 7.6,
+      "steady_camera": 7.6,
+      "clarity": 7.7,
+      "pacing": 8.2,
+      "voice_sound": 8.3,
+      "payoff_loop": 8.3,
+      "title_frame0": 8.4,
+      "place": 7.9
+     }
+    },
+    "video-b": {
+     "overall": 8.0,
+     "items": {
+      "hook": 8.2,
+      "acting_motion": 8.0,
+      "steady_camera": 8.2,
+      "clarity": 7.6,
+      "pacing": 8.1,
+      "voice_sound": 8.0,
+      "payoff_loop": 8.4,
+      "title_frame0": 8.6,
       "place": 8.0
      }
     }

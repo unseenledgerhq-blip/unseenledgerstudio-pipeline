@@ -42,7 +42,7 @@ def test_review_gates_hold_a_weak_short():
     changed["scenes"][1]["lines"] = ["Something else entirely."]
     assert not gates.topic(changed, good)[0]                 # a score is only for the exact lines it was given
     assert not gates.video(s, good)[0]                       # no video review yet
-    assert any(x.startswith("review gate") for x in format2.check(s))
+    assert any(x.startswith("review gate") for x in format2.check(changed))   # unscored lines are held
     s["hold"] = "owner rejected"
     assert any(x.startswith("held:") for x in format2.check(s))
 
