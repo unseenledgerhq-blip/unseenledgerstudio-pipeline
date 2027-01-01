@@ -23,7 +23,7 @@ import requests
 
 GRAPH = "https://graph.facebook.com/v21.0"
 STATE_FILE = Path(__file__).resolve().parent / "instagram_posted.json"
-MAX_REELS_PER_DAY = 1  # rule 22: one a day everywhere, no burst dilution
+MAX_REELS_PER_DAY = 4  # up to 4/day spaced 1 hour apart (no burst dumping)
 
 
 def load_state() -> dict:

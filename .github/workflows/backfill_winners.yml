@@ -1,7 +1,7 @@
 name: Backfill Top 5 Winners (IG + FB via Buffer, 1/day)
 on:
   schedule:
-    - cron: "0 19 * * *"   # 2:00 PM ET daily (staggered from new Shorts)
+    - cron: "0 17,18,19,20 * * *"   # 12 PM, 1 PM, 2 PM, 3 PM ET (4/day, 1-hour gap)
   workflow_dispatch:
     inputs:
       video_id:
