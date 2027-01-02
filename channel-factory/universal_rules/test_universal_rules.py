@@ -28,7 +28,7 @@ def test_every_step_calls_its_guard(step):
 
 
 def test_the_guard_files_are_present():
-    for name in ("concepts.py", "dupes.py", "pipeline_guard.py", "free_models.py", "UNIVERSAL_RULES.md"):
+    for name in ("concepts.py", "dupes.py", "pipeline_guard.py", "free_models.py", "learn.py", "UNIVERSAL_RULES.md"):
         assert (RULES / name).exists(), name
 
 

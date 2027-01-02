@@ -1,7 +1,30 @@
 {
  "_about": "Which file does each step and which guard call it must make. tests/test_universal_rules.py fails the build if a call is missing. A channel may name its own files; the calls stay. Set CHANNEL_DATA_DIR to the folder with scripts/ and uploads/ if it is not rules/.",
- "review": {"file": "review_loop.py", "must_call": ["pipeline_guard.before_review", "pipeline_guard.never_red"]},
- "pick":   {"file": "next_script.py", "must_call": ["pipeline_guard.before_review"]},
- "upload": {"file": "upload.py", "must_call": ["pipeline_guard.may_post"]},
- "gate":   {"file": "gate.py", "must_call": ["pipeline_guard.pass_bar"]}
+ "review": {
+  "file": "review_loop.py",
+  "must_call": [
+   "pipeline_guard.before_review",
+   "pipeline_guard.never_red",
+   "learn.prompt_block"
+  ]
+ },
+ "pick": {
+  "file": "next_script.py",
+  "must_call": [
+   "pipeline_guard.before_review",
+   "learn.queue_order"
+  ]
+ },
+ "upload": {
+  "file": "upload.py",
+  "must_call": [
+   "pipeline_guard.may_post"
+  ]
+ },
+ "gate": {
+  "file": "gate.py",
+  "must_call": [
+   "pipeline_guard.pass_bar"
+  ]
+ }
 }

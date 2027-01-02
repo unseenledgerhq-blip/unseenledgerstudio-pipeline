@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FILES = ("UNIVERSAL_RULES.md", "gates.py", "flow.py", "steady.py", "frames.py", "voice.py", "calibrate.py", "scorer_check.py", "dupes.py", "concepts.py",
-         "pipeline_guard.py", "free_models.py")
+         "pipeline_guard.py", "free_models.py", "learn.py", "ANALYTICS.md")
 MARK = "<!-- universal-rules v3 -->"
 
 
@@ -30,6 +30,10 @@ def install(repo: str | Path) -> list[str]:
     if not (dst / "wiring.json").exists():          # the channel may point steps at its own files
         shutil.copy2(HERE / "wiring.json", dst / "wiring.json")
         done.append("rules/wiring.json")
+    tpl = repo / "workflow_templates"                 # the owner account copies these into .github/workflows
+    tpl.mkdir(exist_ok=True)
+    shutil.copy2(HERE / "learn.yml", tpl / "learn.yml")
+    done.append("workflow_templates/learn.yml (analytics loop; owner commits it)")
     (repo / "tests").mkdir(exist_ok=True)
     shutil.copy2(HERE / "test_universal_rules.py", repo / "tests" / "test_universal_rules.py")
     done.append("tests/test_universal_rules.py (fails the build if a rule is missing from the code)")
