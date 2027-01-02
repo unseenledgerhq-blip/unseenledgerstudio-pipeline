@@ -39,7 +39,7 @@ ITEMS = ("topic_potential", "hook", "what", "number", "how", "interesting", "cla
          "payoff_loop", "storyboard", "place")
 PLATEAU = 3
 STATUS = LOG / "_status.json"
-FALLBACK_A = ("gemini-2.5-pro", "gemini-2.0-flash")   # reviewer A when GitHub Models is down
+FALLBACK_A = GEMINI_FIXED_A = ("gemini-3.8-pro", "gemini-2.5-pro")   # used only if the model list can't be read
 _A_USED = ["openai/gpt-4.1"]
 
 
@@ -101,6 +101,58 @@ def _post(url: str, body: dict, headers: dict, tries: int = 4) -> dict:
     raise RuntimeError("unreachable")
 
 
+def _get(url: str, headers: dict) -> dict:
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode())
+
+
+GEMINI_FIXED = ("gemini-3.8-flash", "gemini-3.8-pro", "gemini-2.5-flash", "gemini-2.5-pro")
+_MODELS: dict = {}
+
+
+def _version(name: str) -> tuple:
+    m = re.search(r"gemini-(\d+(?:\.\d+)?)", name)
+    return (float(m.group(1)) if m else 0.0, "preview" not in name and "exp" not in name)
+
+
+def pick_gemini(listing: dict) -> tuple[str, list[str]]:
+    """From the API's model list: reviewer B = newest stable flash; reviewer A's fallbacks = pros, newest first
+    (stable before preview), then another flash. Lite, speech, image, audio and embedding models are left out."""
+    names = [m["name"].split("/")[-1] for m in listing.get("models", [])
+             if "generateContent" in (m.get("supportedGenerationMethods") or [])]
+    names = [n for n in names if n.startswith("gemini-")
+             and not re.search(r"lite|tts|image|audio|live|embed|vision|learnlm|nano", n)]
+    rank = lambda n: (_version(n)[1], _version(n)[0])          # noqa: E731 - stable first, then newest
+    flash = sorted((n for n in names if "flash" in n), key=rank, reverse=True)
+    pro = sorted((n for n in names if "pro" in n), key=rank, reverse=True)
+    if not flash and not pro:
+        raise ValueError("no usable Gemini model listed")
+    b = flash[0] if flash else pro[-1]
+    a = [n for n in pro + flash[1:] if n != b]
+    return b, a
+
+
+def gemini_models() -> tuple[str, list[str]]:
+    """Reviewer B's model and reviewer A's fallbacks, read once per run from the API (names change over time)."""
+    if not _MODELS:
+        try:
+            key = (gemini_keys() or [""])[0]
+            _MODELS["pick"] = pick_gemini(_get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+                                               {"x-goog-api-key": key}))
+        except Exception:                                 # noqa: BLE001 - fixed names, and 404 replacements below
+            _MODELS["pick"] = (GEMINI_FIXED[0], list(GEMINI_FIXED[1:]))
+    b, a = _MODELS["pick"]
+    b = os.environ.get("FREE_MODEL_B") or b
+    return b, [m for m in a if m != b]
+
+
+def replacement_model(msg: str) -> str:
+    """A retired model's 404 names the one to use instead ("...use models/gemini-3.8-flash ...")."""
+    m = re.search(r"use (?:models/)?(gemini-[a-z0-9.\-]+)", str(msg))
+    return m.group(1).rstrip(".") if m else ""
+
+
 def parse_json(text: str) -> dict:
     """The first JSON object in a model's reply (they sometimes wrap it in ``` fences or prose)."""
     m = re.search(r"\{.*\}", text or "", re.S)
@@ -145,14 +197,15 @@ def ask_a(prompt: str, image: bytes | None = None) -> dict:
         return out
     except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
         last: Exception = e
-    for fb in FALLBACK_A:
+    errors = [f"GitHub Models: {last}"]
+    for fb in gemini_models()[1][:3]:
         try:
             out = gemini(prompt, image, fb)
             _A_USED[0] = fb
             return out
         except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
-            last = e
-    raise RuntimeError(f"reviewer A unavailable: {last}")
+            errors.append(f"{fb}: {str(e)[:160]}")
+    raise RuntimeError("reviewer A unavailable: " + " | ".join(errors))
 
 
 def gemini_keys() -> list[str]:
@@ -166,10 +219,10 @@ def gemini_keys() -> list[str]:
 
 
 def ask_b(prompt: str, image: bytes | None = None) -> dict:
-    return gemini(prompt, image, os.environ.get("FREE_MODEL_B", "gemini-2.5-flash"))
+    return gemini(prompt, image, gemini_models()[0])
 
 
-def gemini(prompt: str, image: bytes | None, model: str) -> dict:
+def gemini(prompt: str, image: bytes | None, model: str, _retry_depth: int = 0) -> dict:
     parts: list = [{"text": prompt}]
     if image:
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(image).decode()}})
@@ -186,6 +239,9 @@ def gemini(prompt: str, image: bytes | None, model: str) -> dict:
             return parse_json(r["candidates"][0]["content"]["parts"][0]["text"])
         except RuntimeError as e:
             last = e
+            new = replacement_model(e) if "HTTP 404" in str(e) else ""
+            if new and new != model and not _retry_depth:   # a retired model: use the one the API names
+                return gemini(prompt, image, new, _retry_depth=1)
             if "HTTP 429" not in str(e) and "HTTP 403" not in str(e):
                 raise
     raise RuntimeError(f"every Gemini key is at its limit: {last}")
@@ -307,8 +363,7 @@ def calibrate() -> dict:
         res[stem] = {"a": r["a"].get("overall"), "b": r["b"].get("overall"), "low": r["low"]}
         print(stem, res[stem], flush=True)
     cal = {"date": time.strftime("%Y-%m-%d"), "winners": res, "bar": min(v["low"] for v in res.values()),
-           "models": {"a": reviewer_a_used(),
-                      "b": os.environ.get("FREE_MODEL_B", "gemini-2.5-flash")}}
+           "models": {"a": reviewer_a_used(), "b": gemini_models()[0]}}
     CAL.write_text(json.dumps(cal, indent=1) + "\n")
     return cal
 
