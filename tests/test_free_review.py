@@ -234,3 +234,43 @@ def test_reviewer_b_moves_to_a_second_github_model_when_every_gemini_key_is_over
     assert F.ask_b("p") == {"overall": 7.9}
     assert used == [F.FALLBACK_B_GITHUB] and F.FALLBACK_B_GITHUB != F.os.environ.get("FREE_MODEL_A", "openai/gpt-4.1")
     F._MODELS.clear()
+
+
+# ---- run 53242294667: a read timeout in round 1 ended the whole loop ----
+
+def test_a_timeout_or_dropped_connection_is_retried_then_reported_as_a_runtime_error(monkeypatch):
+    calls = []
+
+    def slow(req, timeout=0):
+        calls.append(1)
+        raise TimeoutError("The read operation timed out")
+    monkeypatch.setattr(F.urllib.request, "urlopen", slow)
+    monkeypatch.setattr(F.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError) as e:
+        F._post("https://example.invalid/x", {}, {}, tries=3)
+    assert len(calls) == 3 and "timed out" in str(e.value)
+
+
+def test_the_loop_keeps_its_rounds_when_a_later_round_cannot_be_scored(monkeypatch, tmp_path):
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec.update({"id": "ul098_t", "title": "Why X?"})
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    monkeypatch.setattr(F, "LOG", tmp_path / "logs")
+    import concepts
+    monkeypatch.setattr(concepts, "check_script", lambda path, online=True: None)
+    monkeypatch.setattr(F, "storyboard", lambda path: b"")
+    scores = iter([{"a": {"overall": 7.0, "top_fixes": ["x"]}, "b": {"overall": 7.1}, "low": 7.0}])
+
+    def review(spec, image):
+        try:
+            return next(scores)
+        except StopIteration:
+            raise RuntimeError("generativelanguage.googleapis.com timed out")
+    monkeypatch.setattr(F, "review", review)
+    monkeypatch.setattr(F, "ask_a", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("timed out")))
+    monkeypatch.setattr(F.time, "sleep", lambda s: None)
+    log = F.loop("ul098_t", 20, 8.5)
+    assert log["rounds"][0]["a"] == 7.0 and "could not score" in log["rounds"][-1]["result"]
+    assert (tmp_path / "logs" / "ul098_t.json").exists() and log["best_low"] == 7.0
