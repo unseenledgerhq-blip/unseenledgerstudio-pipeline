@@ -38,7 +38,8 @@ Events (each lands when its "say" word is spoken; "at": seconds into the scene i
 Earlier scenes' beats are replayed to their end state, so the world keeps building and nothing resets.
 Close-up props (2026-12-31): "bottle" (one product: body, label band, neck, cap), "bottles" {n, colors} (rival
 brands side by side), "pile" {nx, ny, nz} (one product stacked by the pallet), "tag" {drop_text} (a price that falls),
-"tops" {n, colors, z, layers} (folded shirts stacked on a table or shelf, each with a white collar V).
+"tops" {n, colors, z, layers} (folded shirts stacked on a table or shelf, each with a white collar V),
+"clothesrack" {n, colors} (shirts hanging on a rail between two posts; the rail runs along y).
 Recognizable at phone size (2027-01-01): "car" is a sedan (hood, cabin with windows, trunk, wheels with hubs,
 head and tail lights; "face": -1 points it the other way); "bottle" takes "shape": "squeeze" (a ketchup-style
 bottle: wide body, tapered shoulder, flip cap) and "label" (a short word printed on its label band); "tag" shows
@@ -517,6 +518,20 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
             c.move_to(lx - e.width / 2 - e.x_bearing, ly + e.height / 2)
             c.set_source_rgb(*base)
             c.show_text(pr["label"])
+    elif k == "clothesrack":                           # a rail on two posts with shirts hanging side by side
+        n = int(pr.get("n", 6))
+        cols = pr.get("colors") or ["pink", "teal", "yellow", "purple", "orange", "green", "red", "blue"]
+        rz = h
+        for py_ in (y, y + d - 0.06):
+            iso_box(c, cam, x + w * 0.5 - 0.04, py_, 0.08, 0.06, rz, col("grey"), lw=cam.u * 0.02)
+        iso_box(c, cam, x + w * 0.5 - 0.03, y, 0.06, d, 0.05, col("grey"), z=rz - 0.05, lw=cam.u * 0.02)
+        sd = d / n
+        for i in range(n):
+            sy_ = y + i * sd + sd * 0.1
+            iso_box(c, cam, x + w * 0.5 - 0.28, sy_, 0.56, sd * 0.8, rz * 0.5, col(cols[i % len(cols)]),
+                    z=rz * 0.38, lw=cam.u * 0.02, glow=glow)              # the shirt body
+            iso_box(c, cam, x + w * 0.5 - 0.36, sy_ - sd * 0.02, 0.72, sd * 0.84, rz * 0.1, col(cols[i % len(cols)]),
+                    z=rz * 0.78, lw=cam.u * 0.02)                          # shoulders
     elif k == "tops":                                  # folded shirts on a table top: stacks with a collar notch
         n, z0 = int(pr.get("n", 2)), pr.get("z", 0.0)
         cols = pr.get("colors") or [pr.get("color") or "blue"]

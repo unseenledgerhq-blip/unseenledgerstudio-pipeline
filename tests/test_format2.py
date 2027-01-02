@@ -244,3 +244,8 @@ def test_folded_tops_draw_on_a_table():
     props = [{"kind": "counter", "x": 4.0, "y": 3.0, "w": 1.5, "d": 1.0, "h": 0.8, "color": "white"},
              {"kind": "tops", "x": 4.0, "y": 3.0, "w": 1.5, "d": 1.0, "z": 0.8, "n": 2, "colors": ["blue", "red"]}]
     _draw_iso(_sign_world([5.0, 4.0, 1.2], extra=props), [5.0, 4.0, 1.2])
+
+
+def test_clothes_rack_draws():
+    props = [{"kind": "clothesrack", "x": 3.0, "y": 2.0, "w": 0.8, "d": 2.4, "h": 1.6, "n": 6}]
+    _draw_iso(_sign_world([5.0, 4.0, 1.2], extra=props), [5.0, 4.0, 1.2])
