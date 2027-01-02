@@ -73,7 +73,9 @@ number of scenes and lines per scene. 45 to 85 words in all, plain words a 10-ye
 Current script (JSON): {script}
 Reply ONLY with JSON: {{"scenes": [{{"lines": ["..."], "hi": ["one or two words from the line"]}}, ...],
 "q": "title question in capitals, words said in the first line", "notes": {{"old note text": "new note text"}}}}
-Every note text must use words said in its own scene."""
+Every note text must use words said in its own scene. Each scene lists must_say: words and figures the animation is
+timed to; keep every one in that scene's lines, spelled exactly the same. The last line must answer the question and
+close the loop."""
 
 
 # ---------- model calls (free tiers) ----------
@@ -391,6 +393,40 @@ def apply_rewrite(spec: dict, new: dict) -> dict:
     return out
 
 
+def lean_script(spec: dict) -> dict:
+    """What the free rewrite sees: lines, highlights, notes and the words each scene's animation is timed to."""
+    def must(sc):
+        out = []
+        for b in sc.get("beats", []):
+            w = b.get("say")
+            if isinstance(w, str) and w and w not in out:
+                out.append(w)
+        return out
+    return {"scenes": [{"lines": sc["lines"], "hi": sc.get("hi", []), "must_say": must(sc),
+                        "notes": [b["text"] for b in sc.get("beats", []) if b.get("do") == "note"]}
+                       for sc in spec["scenes"]],
+            "q": next((sc["q"] for sc in spec["scenes"] if sc.get("q")), ""), "facts": spec.get("facts")}
+
+
+def rewrite(cur: dict, fixes: str) -> tuple[dict, list[str]]:
+    """One free rewrite; if the repo's checks refuse it, one more try told exactly why. (script, problems)."""
+    prompt = REWRITE.format(fixes=fixes, script=json.dumps(lean_script(cur), ensure_ascii=False))
+    cand, probs = cur, ["no rewrite"]
+    for attempt in range(2):
+        try:
+            cand = apply_rewrite(cur, ask_a(prompt))
+            probs = script_problems(cand)
+            if words(cand) > 85:
+                probs.append(f"{words(cand)} words (the most is 85)")
+        except (ValueError, RuntimeError, KeyError, IndexError, TypeError) as e:
+            probs = [str(e)[:200]]
+        if not probs:
+            return cand, []
+        prompt += ("\n\nYour last rewrite was refused: " + "; ".join(probs)[:500] +
+                   "\nFix only that and reply with the whole JSON again.")
+    return cand, probs
+
+
 # ---------- gate 1 and gate 2 on the free reviewers ----------
 
 COLD = """You are a blind first-time viewer of a YouTube Short. You see only its first 5 seconds: six frames (one per
@@ -567,13 +603,13 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
     for n in range(1, rounds + 1):
         path.write_text(json.dumps(cur, indent=1, ensure_ascii=False))
         r = None
-        for attempt in range(2):                          # one outage never ends the loop and loses its rounds
+        for attempt in range(3):                          # one outage never ends the loop and loses its rounds
             try:
                 r = review(cur, storyboard(path))
                 break
             except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
                 why = short_error(e)
-                time.sleep(60)
+                time.sleep((60, 180, 0)[attempt])
         if r is None:
             log["rounds"].append({"round": n, "result": f"stopped: could not score this round ({why})"})
             break
@@ -603,15 +639,8 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
             cut = max(3, round((secs - max_s() + 0.6) * words(cur) / max(secs, 1)))
             fixes = (f"- FIRST: the voice runs {secs:.1f} s and the cap is {max_s():.0f} s. Cut about {cut} words "
                      f"(filler first) and keep every fact.\n") + fixes
-        lean = {"scenes": [{"lines": sc["lines"], "hi": sc.get("hi", []),
-                            "notes": [b["text"] for b in sc.get("beats", []) if b.get("do") == "note"]}
-                           for sc in cur["scenes"]],
-                "q": next((sc["q"] for sc in cur["scenes"] if sc.get("q")), ""), "facts": cur.get("facts")}
         try:
-            cand = apply_rewrite(cur, ask_a(REWRITE.format(fixes=fixes, script=json.dumps(lean, ensure_ascii=False))))
-            probs = script_problems(cand)
-            if words(cand) > 85:
-                probs.append(f"{words(cand)} words")
+            cand, probs = rewrite(cur, fixes)
             if not probs:
                 path.write_text(json.dumps(cand, indent=1, ensure_ascii=False))
                 ok, why = layout_ok(path)

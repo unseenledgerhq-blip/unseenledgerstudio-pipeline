@@ -17,7 +17,7 @@ import flow
 import gates
 
 WORDS = (45, 85)              # spoken words: about 25-31 s at the natural pace (voice.py), owner Dec 30
-MAX_S = 32.0                  # rendered length cap (gate.py)
+MAX_S = 35.0                  # rendered length cap (gate.py); owner 2027-01-02 "why do hard on 32": 32 -> 35
 TITLE_MAX = 50
 BANNED_LINES = ("this is unseen ledger", "follow unseen ledger", "did you know", "here's", "today we")
 V2_PAINTERS = {"l_iso"}
