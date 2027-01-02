@@ -80,6 +80,43 @@
    },
    "pass": 6.1,
    "item_min": 5.2
+  },
+  "c9c50b23ea8d4382": {
+   "id": "ul036_price_ends_in_9",
+   "date": "2027-01-02",
+   "note": "free reviewers {'a': 'gemini-3.8-flash', 'b': 'gemini-3.8-flash'}",
+   "reviewers": {
+    "free-a": {
+     "overall": 6.1,
+     "items": {
+      "hook": 5.7,
+      "acting_motion": 4.5,
+      "steady_camera": 7.2,
+      "clarity": 6.4,
+      "pacing": 6.2,
+      "voice_sound": 6.9,
+      "payoff_loop": 5.8,
+      "title_frame0": 5.4,
+      "place": 6.8
+     }
+    },
+    "free-b": {
+     "overall": 6.0,
+     "items": {
+      "hook": 5.4,
+      "acting_motion": 4.6,
+      "steady_camera": 7.1,
+      "clarity": 6.3,
+      "pacing": 6.1,
+      "voice_sound": 6.9,
+      "payoff_loop": 5.8,
+      "title_frame0": 5.5,
+      "place": 6.8
+     }
+    }
+   },
+   "pass": 6.1,
+   "item_min": 5.2
   }
  }
 }

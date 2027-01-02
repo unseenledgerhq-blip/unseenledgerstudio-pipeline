@@ -5,19 +5,19 @@
  "gates": {
   "topic": true,
   "video": false,
-  "video_why": "free-b: under 5.2 on acting_motion 4.5",
+  "video_why": "free-a: under 5.2 on acting_motion 4.5",
   "video_scores": [
    6.1,
-   5.8
+   6.0
   ],
   "video_bar": 6.1,
   "video_fixes": [
-   "Add a dynamic zoom or bolder visual element in frame 0 to boost scroll-stopping power.",
-   "Include a clearly visible cash register/till to complete the store environment.",
-   "Enhance character gestures and shopping animations to make customer behavior more expressive.",
-   "Add dynamic character movements and gestures instead of static poses.",
-   "Include a visible till/checkout counter to fully ground the store setting.",
-   "Enhance visual contrast and punchiness on frame 0 to stop scrolling."
+   "Add expressive character animations and walking motions to physically enact buying and choosing.",
+   "Make frame 0 visually punchier with higher-contrast text and a dramatic visual focal point.",
+   "Enhance the final frame to create a seamless visual and narrative loop back to the opening question.",
+   "Animate character gestures and customer purchasing actions to replace static poses.",
+   "Add subtle camera framing shifts or focal zooms on the winning price tag.",
+   "Make the opening visual hook more striking with higher contrast and expressive graphics."
   ]
  },
  "best_low": null
