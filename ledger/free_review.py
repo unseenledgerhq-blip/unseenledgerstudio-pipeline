@@ -301,10 +301,29 @@ def _run(args: list[str], timeout: int = 1200) -> subprocess.CompletedProcess:
     return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
 
 
-def layout_ok(path: Path) -> tuple[bool, str]:
-    r = _run([sys.executable, "make_short.py", str(path), "--out", str(OUT / "lc" / path.stem), "--layout-check"])
+def layout_check(path: Path) -> tuple[bool, str, float]:
+    """The layout check (voice, sync, frames) and the spoken length it measured, in seconds."""
+    d = OUT / "lc" / path.stem
+    r = _run([sys.executable, "make_short.py", str(path), "--out", str(d), "--layout-check"])
     tail = (r.stdout + r.stderr).strip().splitlines()[-1:] or [""]
-    return ("layout check passed" in tail[0]), tail[0][:300]
+    try:
+        tl = json.loads((d / "timeline.json").read_text())
+        secs = round(float(tl[-1]["start"]) + float(tl[-1]["dur"]), 2)
+    except (OSError, ValueError, KeyError, IndexError):
+        secs = 0.0
+    return ("layout check passed" in tail[0]), tail[0][:300], secs
+
+
+def max_s() -> float:
+    import format2
+    return float(format2.MAX_S)
+
+
+def layout_ok(path: Path) -> tuple[bool, str]:
+    ok, why, secs = layout_check(path)
+    if ok and secs > max_s():
+        return False, f"runs {secs:.1f} s; the cap is {max_s():.0f} s"
+    return ok, why
 
 
 def storyboard(path: Path) -> bytes:
@@ -454,6 +473,9 @@ def run_gates(stem: str, r: dict, bar: float) -> dict:
         return {"topic": False, "video": False, "why": "render failed: " + (rr.stdout + rr.stderr)[-300:]}
     tl = json.loads((d / "timeline.json").read_text())
     qc = json.loads((d / "qc.json").read_text()) if (d / "qc.json").exists() else {}
+    secs = float(qc.get("duration_s") or 0)
+    if secs > max_s():                                   # the posting run's render gate would refuse it
+        return {"topic": False, "video": False, "why": f"render runs {secs:.1f} s; the cap is {max_s():.0f} s"}
     cold = ask_b(COLD + "\n\nWords said in the first 5 seconds: " + first_words(tl), _sheet(path, cold_times(), "cold", "6x1"))
     record_topic(spec, r, cold, models={"a": reviewer_a_used(), "b": gemini_models()[0]})
     t_ok, t_why = gates.topic(spec)
@@ -561,7 +583,10 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
         if r["low"] > best_low:
             best, best_low = copy.deepcopy(cur), r["low"]
         print(f"round {n}: {entry['a']} / {entry['b']}", flush=True)
-        if r["low"] >= bar:
+        _, _, secs = layout_check(path)
+        entry["seconds"] = secs
+        too_long = secs > max_s()
+        if r["low"] >= bar and not too_long:
             entry["result"] = "reached the bar: gates next, then the Claude check"
             log["rounds"].append(entry)
             try:
@@ -574,6 +599,10 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
             log["rounds"].append(entry)
             break
         fixes = "\n".join(f"- {f}" for f in (r["a"].get("top_fixes") or [])[:5] + (r["b"].get("top_fixes") or [])[:5])
+        if too_long:                                      # the render gate caps the Short; cut before anything else
+            cut = max(3, round((secs - max_s() + 0.6) * words(cur) / max(secs, 1)))
+            fixes = (f"- FIRST: the voice runs {secs:.1f} s and the cap is {max_s():.0f} s. Cut about {cut} words "
+                     f"(filler first) and keep every fact.\n") + fixes
         lean = {"scenes": [{"lines": sc["lines"], "hi": sc.get("hi", []),
                             "notes": [b["text"] for b in sc.get("beats", []) if b.get("do") == "note"]}
                            for sc in cur["scenes"]],

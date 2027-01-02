@@ -247,7 +247,7 @@ def test_a_timeout_or_dropped_connection_is_retried_then_reported_as_a_runtime_e
     monkeypatch.setattr(F.urllib.request, "urlopen", slow)
     monkeypatch.setattr(F.time, "sleep", lambda s: None)
     with pytest.raises(RuntimeError) as e:
-        F._post("https://example.invalid/x", {}, {}, tries=3)
+        F._real_post("https://example.invalid/x", {}, {}, tries=3)
     assert len(calls) == 3 and "timed out" in str(e.value)
 
 
@@ -364,3 +364,55 @@ def test_free_scores_count_with_the_main_scores_and_the_newer_date_wins(monkeypa
     got = gates.load()["topic"]
     assert got["a"]["x"] == 2 and "b" in got
     assert gates.load(tmp_path / "gate_scores.json")["topic"]["a"]["x"] == 1
+
+
+# ---- a script over the 32 s cap never reaches the bar (local render: ul036 ran 33.4 s) ----
+
+def test_layout_check_reports_the_spoken_length(monkeypatch, tmp_path):
+    out = F.OUT / "lc" / "ul098_t"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "timeline.json").write_text('[{"start": 0, "dur": 20.0}, {"start": 20.0, "dur": 13.4}]')
+    monkeypatch.setattr(F, "_run", lambda args, timeout=0: F.subprocess.CompletedProcess(args, 0, "layout check passed\n", ""))
+    ok, why, secs = F._real_layout_check(tmp_path / "ul098_t.json")
+    assert ok and abs(secs - 33.4) < 0.01
+
+
+def test_an_over_length_script_gets_a_cut_fix_and_cannot_reach_the_bar(monkeypatch, tmp_path):
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec.update({"id": "ul098_t", "title": "Why X?"})
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    monkeypatch.setattr(F, "LOG", tmp_path / "logs")
+    import concepts
+    monkeypatch.setattr(concepts, "check_script", lambda path, online=True: None)
+    monkeypatch.setattr(F, "storyboard", lambda path: b"")
+    monkeypatch.setattr(F, "review", lambda s, i: {"a": {"overall": 9.0, "top_fixes": []}, "b": {"overall": 9.0},
+                                                   "low": 9.0})
+    monkeypatch.setattr(F, "layout_check", lambda path: (True, "layout check passed", 33.4))
+    asked = []
+    monkeypatch.setattr(F, "ask_a", lambda prompt, image=None: asked.append(prompt) or {"scenes": []})
+    monkeypatch.setattr(F, "run_gates", lambda *a: pytest.fail("an over-length script must not reach the gates"))
+    log = F.loop("ul098_t", 3, 8.5)
+    assert "32" in asked[0] and "33.4" in asked[0]
+    assert all("reached the bar" not in r.get("result", "") for r in log["rounds"])
+
+
+def test_gates_refuse_a_render_over_the_cap_before_any_review(monkeypatch, tmp_path):
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    monkeypatch.setattr(F, "OUT", tmp_path / "out")
+
+    def fake_run(args, timeout=0):
+        d = F.Path(args[args.index("--out") + 1])
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "timeline.json").write_text('[{"start": 0, "dur": 33.4, "lines": ["x"]}]')
+        (d / "qc.json").write_text('{"duration_s": 33.4}')
+        return F.subprocess.CompletedProcess(args, 0, "", "")
+    monkeypatch.setattr(F, "_run", fake_run)
+    monkeypatch.setattr(F, "ask_b", lambda *a, **k: pytest.fail("no review for a render over the cap"))
+    out = F.run_gates("ul098_t", {"low": 9.0}, 8.5)
+    assert out["video"] is False and "33.4" in out["why"]
