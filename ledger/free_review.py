@@ -38,6 +38,13 @@ WINNERS = ("ul001_costco_hot_dog", "ul017_ikea_maze", "ul019_planet_fitness")
 ITEMS = ("topic_potential", "hook", "what", "number", "how", "interesting", "clarity", "dialogue",
          "payoff_loop", "storyboard", "place")
 PLATEAU = 3
+STATUS = LOG / "_status.json"
+FALLBACK_A = ("gemini-2.5-pro", "gemini-2.0-flash")   # reviewer A when GitHub Models is down
+_A_USED = ["openai/gpt-4.1"]
+
+
+class Duplicate(Exception):
+    """The script tells a concept the channel already told (ledger/concepts.py)."""
 sys.path.insert(0, str(ROOT))
 
 PANEL_A = """You are an independent reviewer for a faceless YouTube Shorts channel about business secrets (flat isometric
@@ -102,17 +109,43 @@ def parse_json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
+def models_token() -> str:
+    """GH_MODELS_TOKEN (a PAT with models access, in ALL_SECRETS or env) first; else the run's GITHUB_TOKEN."""
+    try:
+        allsec = json.loads(os.environ.get("ALL_SECRETS") or "{}")
+    except ValueError:
+        allsec = {}
+    return allsec.get("GH_MODELS_TOKEN") or os.environ.get("GH_MODELS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
+
+
+def reviewer_a_used() -> str:
+    return _A_USED[0]
+
+
 def ask_a(prompt: str, image: bytes | None = None) -> dict:
+    """GitHub Models first; if it is down or sends no JSON, a Gemini model other than reviewer B's."""
     content: list = [{"type": "text", "text": prompt}]
     if image:
         content.append({"type": "image_url",
                         "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(image).decode()}})
-    r = _post("https://models.github.ai/inference/chat/completions",
-              {"model": os.environ.get("FREE_MODEL_A", "openai/gpt-4.1"),
-               "messages": [{"role": "user", "content": content}], "temperature": 0.2},
-              {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json",
-               "X-GitHub-Api-Version": "2022-11-28"})
-    return parse_json(r["choices"][0]["message"]["content"])
+    model = os.environ.get("FREE_MODEL_A", "openai/gpt-4.1")
+    try:
+        r = _post("https://models.github.ai/inference/chat/completions",
+                  {"model": model, "messages": [{"role": "user", "content": content}], "temperature": 0.2},
+                  {"Authorization": f"Bearer {models_token()}", "Accept": "application/json"}, tries=2)
+        out = parse_json(r["choices"][0]["message"]["content"])
+        _A_USED[0] = model
+        return out
+    except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
+        last: Exception = e
+    for fb in FALLBACK_A:
+        try:
+            out = gemini(prompt, image, fb)
+            _A_USED[0] = fb
+            return out
+        except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
+            last = e
+    raise RuntimeError(f"reviewer A unavailable: {last}")
 
 
 def gemini_keys() -> list[str]:
@@ -126,10 +159,13 @@ def gemini_keys() -> list[str]:
 
 
 def ask_b(prompt: str, image: bytes | None = None) -> dict:
+    return gemini(prompt, image, os.environ.get("FREE_MODEL_B", "gemini-2.5-flash"))
+
+
+def gemini(prompt: str, image: bytes | None, model: str) -> dict:
     parts: list = [{"text": prompt}]
     if image:
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(image).decode()}})
-    model = os.environ.get("FREE_MODEL_B", "gemini-2.5-flash")
     keys = gemini_keys()
     if not keys:
         raise RuntimeError("no Gemini key: set GEMINI_API_KEY or GEMINI_API_KEYS")
@@ -227,9 +263,20 @@ def apply_rewrite(spec: dict, new: dict) -> dict:
 
 # ---------- scoring ----------
 
+def told_list(stem: str = "") -> str:
+    import concepts
+    return concepts.taken_list_for_prompt(exclude_stem=stem)
+
+
+def script_path(stem: str) -> Path:
+    return ROOT / "scripts" / f"{stem}.json"
+
+
 def review(spec: dict, image: bytes) -> dict:
     place = (spec.get("world") or {}).get("place") or "the place in the script"
-    text = brief(spec)
+    told = told_list(spec.get("id", ""))
+    text = brief(spec) + ("\n\nConcepts already told on this channel (if this script repeats one of these ideas, "
+                          "score topic_potential 0 and say so in top_fixes):\n" + told if told else "")
     a = ask_a(PANEL_A.format(place=place) + "\n\n" + text, image)
     b = ask_b(PANEL_B.format(place=place) + "\n\n" + text, image)
     return {"a": a, "b": b, "low": min(float(a.get("overall", 0)), float(b.get("overall", 0)))}
@@ -253,7 +300,7 @@ def calibrate() -> dict:
         res[stem] = {"a": r["a"].get("overall"), "b": r["b"].get("overall"), "low": r["low"]}
         print(stem, res[stem], flush=True)
     cal = {"date": time.strftime("%Y-%m-%d"), "winners": res, "bar": min(v["low"] for v in res.values()),
-           "models": {"a": os.environ.get("FREE_MODEL_A", "openai/gpt-4.1"),
+           "models": {"a": reviewer_a_used(),
                       "b": os.environ.get("FREE_MODEL_B", "gemini-2.5-flash")}}
     CAL.write_text(json.dumps(cal, indent=1) + "\n")
     return cal
@@ -267,7 +314,11 @@ def plateaued(history: list[float], n: int = PLATEAU) -> bool:
 
 
 def loop(stem: str, rounds: int, bar: float) -> dict:
-    path = ROOT / "scripts" / f"{stem}.json"
+    path = script_path(stem)
+    import concepts
+    hit = concepts.check_script(path)                  # code, before any round: a repeat never gets one
+    if hit:
+        raise Duplicate(f"{stem} repeats {hit['where']} {hit['id']} (\"{hit['title']}\"): {hit['why']}")
     best = cur = json.loads(path.read_text())
     if not cur.get("hold"):
         raise SystemExit(f"{stem} has no hold: the free loop only rewrites held scripts, never one that can post")
@@ -321,20 +372,40 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
     return log
 
 
+def record(state: str, why: str = "", **extra) -> None:
+    STATUS.parent.mkdir(exist_ok=True)
+    STATUS.write_text(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "state": state,
+                                  "why": why, **extra}, indent=1) + "\n")
+
+
+def run(a) -> dict:
+    if a.mode == "calibrate":
+        return calibrate()
+    if not a.script:
+        raise ValueError("loop needs a script id")
+    if a.bar == "winners" and not CAL.exists():          # calibrate first, in the same run
+        calibrate()
+    log = loop(a.script, min(a.rounds, 20), bar_value(a.bar))
+    return {k: log[k] for k in ("id", "bar", "best_low")}
+
+
 def main() -> None:
+    """A run never ends red (owner 2027-01-02): a quota, outage, duplicate or bad input is saved as a skip in
+    free_reviews/_status.json with its reason, and the job stays green."""
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=("calibrate", "loop"))
     ap.add_argument("script", nargs="?", default="")
     ap.add_argument("--rounds", type=int, default=20)
     ap.add_argument("--bar", default="winners")
     a = ap.parse_args()
-    if a.mode == "calibrate":
-        print(json.dumps(calibrate(), indent=1))
-        return
-    if not a.script:
-        raise SystemExit("loop needs a script id")
-    log = loop(a.script, min(a.rounds, 20), bar_value(a.bar))
-    print(json.dumps({k: log[k] for k in ("id", "bar", "best_low")}))
+    try:
+        out = run(a)
+        record("done", mode=a.mode, script=a.script, result=out)
+        print(json.dumps(out, indent=1))
+    except (Duplicate, SystemExit, Exception) as e:     # noqa: BLE001 - reported, never a red run
+        why = f"{type(e).__name__}: {e}"[:500]
+        record("skipped", why, mode=a.mode, script=a.script)
+        print(f"::warning::free review skipped: {why}")
 
 
 if __name__ == "__main__":

@@ -41,6 +41,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GH_MODELS_TOKEN: ${{ secrets.GH_MODELS_TOKEN }}
           MODE: ${{ inputs.mode }}
           SCRIPT: ${{ inputs.script }}
           ROUNDS: ${{ inputs.rounds }}

@@ -47,9 +47,13 @@ def repeats(s: Path) -> bool:
     title = json.loads(s.read_text()).get("title", "")
     hit = dupes.duplicate_of(title, dupes.taken(exclude_stem=s.stem, exclude_ids=dupes.cleaned_ids() | set(old),
                                                 queued=False), stem=s.stem)
+    if not hit:                                          # same idea in new words (ledger/concepts.py, 2027-01-02)
+        import concepts
+        hit = concepts.posted_duplicate(json.loads(s.read_text()), exclude_stem=s.stem)
     if hit:
         with contextlib.redirect_stdout(sys.stderr):
-            skip.mark(s.stem, f'duplicate: already {hit["where"]} as {hit["id"]} ("{hit["title"]}")')
+            skip.mark(s.stem, f'duplicate: already {hit["where"]} as {hit["id"]} ("{hit["title"]}")'
+                              + (f': {hit["why"]}' if hit.get("why") else ""))
         return True
     return False
 
