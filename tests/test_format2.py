@@ -85,9 +85,14 @@ def test_gate_catches_the_old_habits():
     bad["scenes"][0]["lines"] = ["IKEA has been building stores since the 1950s in many countries around the world."]
     probs = " | ".join(format2.check(bad))
     assert "hashtags" in probs and "brand" in probs and "question" in probs
-    long = copy.deepcopy(s)
+    long = copy.deepcopy(s)                                   # owner 2027-01-02: no length limit
     long["scenes"][2]["lines"] = long["scenes"][2]["lines"] * 6
-    assert any("spoken words" in x for x in format2.check(long))
+    assert not any("spoken words" in x for x in format2.check(long))
+    short = copy.deepcopy(s)                                  # a floor remains: a Short must say enough
+    for sc in short["scenes"]:
+        sc["lines"] = sc["lines"][:1]
+        sc["lines"] = [" ".join(sc["lines"][0].split()[:3])]
+    assert any("spoken words" in x for x in format2.check(short))
 
 
 def test_rule23_every_note_is_said():

@@ -68,7 +68,8 @@ Reply ONLY with JSON: {{"scores": {{...}}, "overall": x, "top_fixes": ["max 5 sh
 
 REWRITE = """You improve the spoken script of a 30-second YouTube Short. Keep every fact true to the facts list; add
 no new number that the facts do not state. Keep the story order: question, tension, how, aha, payoff, and the same
-number of scenes and lines per scene. 45 to 85 words in all, plain words a 10-year-old follows. Reviewers asked for:
+number of scenes and lines per scene. At least 45 words; no length limit: every line must hold attention, so cut any
+line that drags and never pad. Plain words a 10-year-old follows. Reviewers asked for:
 {fixes}
 Current script (JSON): {script}
 Reply ONLY with JSON: {{"scenes": [{{"lines": ["..."], "hi": ["one or two words from the line"]}}, ...],
@@ -324,7 +325,7 @@ def max_s() -> float:
 def layout_ok(path: Path) -> tuple[bool, str]:
     ok, why, secs = layout_check(path)
     if ok and secs > max_s():
-        return False, f"runs {secs:.1f} s; the cap is {max_s():.0f} s"
+        return False, f"runs {secs:.1f} s; YouTube's Shorts limit is {max_s():.0f} s"
     return ok, why
 
 
@@ -416,8 +417,6 @@ def rewrite(cur: dict, fixes: str) -> tuple[dict, list[str]]:
         try:
             cand = apply_rewrite(cur, ask_a(prompt))
             probs = script_problems(cand)
-            if words(cand) > 85:
-                probs.append(f"{words(cand)} words (the most is 85)")
         except (ValueError, RuntimeError, KeyError, IndexError, TypeError) as e:
             probs = [str(e)[:200]]
         if not probs:
@@ -521,7 +520,7 @@ def render(stem: str) -> tuple[Path, list, dict] | str:
     qc = json.loads((d / "qc.json").read_text()) if (d / "qc.json").exists() else {}
     secs = float(qc.get("duration_s") or 0)
     if secs > max_s():                                   # the posting run's render gate would refuse it
-        return f"render runs {secs:.1f} s; the cap is {max_s():.0f} s"
+        return f"render runs {secs:.1f} s; YouTube's Shorts limit is {max_s():.0f} s"
     return d, tl, qc
 
 
@@ -729,7 +728,7 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
         fixes = "\n".join(f"- {f}" for f in (r["a"].get("top_fixes") or [])[:5] + (r["b"].get("top_fixes") or [])[:5])
         if too_long:                                      # the render gate caps the Short; cut before anything else
             cut = max(3, round((secs - max_s() + 0.6) * words(cur) / max(secs, 1)))
-            fixes = (f"- FIRST: the voice runs {secs:.1f} s and the cap is {max_s():.0f} s. Cut about {cut} words "
+            fixes = (f"- FIRST: the voice runs {secs:.1f} s and YouTube's Shorts limit is {max_s():.0f} s. Cut about {cut} words "
                      f"(filler first) and keep every fact.\n") + fixes
         try:
             cand, probs = rewrite(cur, fixes)

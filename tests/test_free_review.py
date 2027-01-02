@@ -389,12 +389,12 @@ def test_an_over_length_script_gets_a_cut_fix_and_cannot_reach_the_bar(monkeypat
     monkeypatch.setattr(F, "storyboard", lambda path: b"")
     monkeypatch.setattr(F, "review", lambda s, i: {"a": {"overall": 9.0, "top_fixes": []}, "b": {"overall": 9.0},
                                                    "low": 9.0})
-    monkeypatch.setattr(F, "layout_check", lambda path: (True, "layout check passed", 36.4))
+    monkeypatch.setattr(F, "layout_check", lambda path: (True, "layout check passed", 190.4))
     asked = []
     monkeypatch.setattr(F, "ask_a", lambda prompt, image=None: asked.append(prompt) or {"scenes": []})
     monkeypatch.setattr(F, "run_gates", lambda *a: pytest.fail("an over-length script must not reach the gates"))
     log = F.loop("ul098_t", 3, 8.5)
-    assert "35" in asked[0] and "36.4" in asked[0]
+    assert "180" in asked[0] and "190.4" in asked[0]
     assert all("reached the bar" not in r.get("result", "") for r in log["rounds"])
 
 
@@ -409,22 +409,16 @@ def test_gates_refuse_a_render_over_the_cap_before_any_review(monkeypatch, tmp_p
     def fake_run(args, timeout=0):
         d = F.Path(args[args.index("--out") + 1])
         d.mkdir(parents=True, exist_ok=True)
-        (d / "timeline.json").write_text('[{"start": 0, "dur": 36.4, "lines": ["x"]}]')
-        (d / "qc.json").write_text('{"duration_s": 36.4}')
+        (d / "timeline.json").write_text('[{"start": 0, "dur": 190.4, "lines": ["x"]}]')
+        (d / "qc.json").write_text('{"duration_s": 190.4}')
         return F.subprocess.CompletedProcess(args, 0, "", "")
     monkeypatch.setattr(F, "_run", fake_run)
     monkeypatch.setattr(F, "ask_b", lambda *a, **k: pytest.fail("no review for a render over the cap"))
     out = F.run_gates("ul098_t", {"low": 9.0}, 8.5)
-    assert out["video"] is False and "36.4" in out["why"]
+    assert out["video"] is False and "190.4" in out["why"]
 
 
-# ---- owner 2027-01-02: "That's fine why do hard on 32" -> the cap is 35 s ----
-
-def test_the_length_cap_is_35_seconds_so_a_33_second_short_can_pass():
-    import format2
-    assert format2.MAX_S == 35.0
-    assert F.max_s() == 35.0
-
+# ---- owner 2027-01-02: no length cap (tests/test_no_length_cap.py); rewrite keeps timed words ----
 
 def test_the_rewrite_is_told_which_words_the_animation_is_timed_to():
     spec = _spec()

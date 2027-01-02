@@ -16,8 +16,11 @@ import re
 import flow
 import gates
 
-WORDS = (45, 85)              # spoken words: about 25-31 s at the natural pace (voice.py), owner Dec 30
-MAX_S = 35.0                  # rendered length cap (gate.py); owner 2027-01-02 "why do hard on 32": 32 -> 35
+# Owner 2027-01-02: "There is no time limit. The only thing is you have to win ... keep the audience hooked."
+# No word or length cap: the reviewers' hook, pacing and retention lines (and ledger/learn.py drop-offs) judge length.
+WORDS = (45, None)            # a floor so a Short says enough; no ceiling
+SHORTS_LIMIT_S = 180.0        # YouTube's own limit for a Short (3 minutes); longer is not a Short at all
+MAX_S = SHORTS_LIMIT_S
 TITLE_MAX = 50
 BANNED_LINES = ("this is unseen ledger", "follow unseen ledger", "did you know", "here's", "today we")
 V2_PAINTERS = {"l_iso"}
@@ -41,8 +44,8 @@ def check(s: dict) -> list[str]:
     if not s.get("world"):
         p.append('needs a "world" (the place the story happens in)')
     n = spoken_words(s)
-    if not WORDS[0] <= n <= WORDS[1]:
-        p.append(f"{n} spoken words; format 2 is {WORDS[0]}-{WORDS[1]} (about 20-30 s)")
+    if n < WORDS[0] or (WORDS[1] is not None and n > WORDS[1]):
+        p.append(f"{n} spoken words; format 2 needs at least {WORDS[0]}")
     first = (scenes[0].get("lines") or [""])[0].strip()
     if len(first.split()) > 12:
         p.append("first line over 12 words: the hook must land inside 2-3 seconds")
