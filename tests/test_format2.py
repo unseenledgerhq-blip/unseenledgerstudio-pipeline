@@ -216,3 +216,25 @@ def test_close_up_props_and_price_drop_draw():
     iso.apply(state, {"do": "drop", "id": "pt"}, 0.0, 1.0, 2.0)
     assert state["drops"]["pt"] == 1.0
     _draw_iso(w, [5.0, 4.0, 1.2], beats=[{"do": "drop", "id": "pt", "at": 0.0}])
+
+
+def test_drive_moves_a_car_along_its_path_and_it_stays():
+    assert iso.along_pt([[0, 0], [3, 0], [3, 4]], 5.0) == (3.0, 2.0)
+    assert iso.along_pt([[0, 0], [3, 0]], 99.0) == (3, 0)
+    w = _sign_world([5.0, 4.0, 1.2], extra=[{"id": "car", "kind": "car", "x": 1.0, "y": 6.0, "w": 1.8, "d": 0.9,
+                                             "color": "blue"}])
+    state = iso.new_state(w)
+    iso.apply(state, {"do": "drive", "id": "car", "path": [[4.0, 6.0]], "speed": 2.0}, 0.0, 1.0, 2.0)
+    assert state["drives"]["car"] == ([[4.0, 6.0]], 2.0)
+    iso.apply(state, {"do": "drive", "id": "car", "path": [[4.0, 6.0]]}, 0.0, 1.0, 2.0, prior=True)
+    assert state["drives"]["car"][1] > 90
+    _draw_iso(w, [5.0, 4.0, 1.2], beats=[{"do": "drive", "id": "car", "path": [[4.0, 6.0]], "at": 0.0}])
+
+
+def test_sedan_squeeze_bottles_with_labels_and_dollar_tag_draw():
+    props = [{"kind": "car", "x": 2.0, "y": 6.0, "w": 1.8, "d": 0.9, "color": "red", "face": -1},
+             {"kind": "bottles", "x": 4.0, "y": 3.0, "w": 2.0, "d": 0.4, "h": 1.0, "n": 3, "shape": "squeeze",
+              "labels": ["A", "B", "C"]},
+             {"id": "pt", "kind": "tag", "text": "$3.49", "drop_text": "$2.29", "x": 5.0, "y": 4.0, "z": 1.6, "size": 0.4}]
+    _draw_iso(_sign_world([5.0, 4.0, 1.2], extra=props), [5.0, 4.0, 1.2],
+              beats=[{"do": "drop", "id": "pt", "at": 0.0}])
