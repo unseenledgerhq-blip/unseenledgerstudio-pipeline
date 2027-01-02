@@ -764,3 +764,49 @@ def test_each_topic_is_saved_and_pushed_the_moment_it_finishes(monkeypatch, tmp_
 def test_saving_progress_never_raises(monkeypatch):
     monkeypatch.setattr(F, "_run", lambda *a, **k: (_ for _ in ()).throw(OSError("git missing")))
     F.save_progress("ul001_a")
+
+
+# ---- Jan 2: five topics at once used up reviewer A's free limit; gate 2 then did not run at all.
+
+def test_a_busy_reviewer_is_waited_out_for_about_twenty_minutes_before_the_video_waits(monkeypatch):
+    slept = []
+    monkeypatch.setattr(F.time, "sleep", lambda s: slept.append(s))
+    tries = iter([RuntimeError("429")] * 4 + [{"overall": 6.5}])
+
+    def fn(prompt, image):
+        t = next(tries)
+        if isinstance(t, Exception):
+            raise t
+        return t
+    assert F.patient(fn, "x") == {"overall": 6.5}
+    assert sum(slept) >= 1200
+
+
+def test_a_run_starts_each_reviewer_on_the_models_that_set_the_winners_bar(monkeypatch, tmp_path):
+    F._STICK.clear()
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5, "video": {"models": {"a": "m-a", "b": "m-b"}}}')
+    F.seed_models()
+    assert F._STICK == {"a": "m-a", "b": "m-b"}
+
+
+def test_no_more_than_a_few_model_calls_run_at_once(monkeypatch):
+    import threading
+    import time as t
+    live, peak = [0], [0]
+    lock = threading.Lock()
+
+    def slow(*a, **k):
+        with lock:
+            live[0] += 1
+            peak[0] = max(peak[0], live[0])
+        t.sleep(0.05)
+        with lock:
+            live[0] -= 1
+        return {"candidates": [{"content": {"parts": [{"text": '{"overall": 7}'}]}}]}
+    monkeypatch.setattr(F, "_post", slow)
+    monkeypatch.setenv("GEMINI_API_KEYS", "k1")
+    ths = [threading.Thread(target=F.gemini, args=("x", None, "m")) for _ in range(10)]
+    [h.start() for h in ths]
+    [h.join() for h in ths]
+    assert peak[0] <= F.MAX_CALLS
