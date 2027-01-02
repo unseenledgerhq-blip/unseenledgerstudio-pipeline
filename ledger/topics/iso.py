@@ -37,7 +37,8 @@ Events (each lands when its "say" word is spoken; "at": seconds into the scene i
          an actor so close-ups (zoom 1.8-2.4) keep them big in frame. A scene's "cam" may also be {on, zoom}.
 Earlier scenes' beats are replayed to their end state, so the world keeps building and nothing resets.
 Close-up props (2026-12-31): "bottle" (one product: body, label band, neck, cap), "bottles" {n, colors} (rival
-brands side by side), "pile" {nx, ny, nz} (one product stacked by the pallet), "tag" {drop_text} (a price that falls).
+brands side by side), "pile" {nx, ny, nz} (one product stacked by the pallet), "tag" {drop_text} (a price that falls),
+"tops" {n, colors, z, layers} (folded shirts stacked on a table or shelf, each with a white collar V).
 Recognizable at phone size (2027-01-01): "car" is a sedan (hood, cabin with windows, trunk, wheels with hubs,
 head and tail lights; "face": -1 points it the other way); "bottle" takes "shape": "squeeze" (a ketchup-style
 bottle: wide body, tapered shoulder, flip cap) and "label" (a short word printed on its label band); "tag" shows
@@ -516,6 +517,24 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
             c.move_to(lx - e.width / 2 - e.x_bearing, ly + e.height / 2)
             c.set_source_rgb(*base)
             c.show_text(pr["label"])
+    elif k == "tops":                                  # folded shirts on a table top: stacks with a collar notch
+        n, z0 = int(pr.get("n", 2)), pr.get("z", 0.0)
+        cols = pr.get("colors") or [pr.get("color") or "blue"]
+        sw = w / n
+        for i in range(n):
+            cl = col(cols[i % len(cols)], "blue")
+            sx, sd = x + i * sw + sw * 0.08, d * 0.84
+            for j in range(int(pr.get("layers", 3))):
+                iso_box(c, cam, sx, y + d * 0.08, sw * 0.84, sd, 0.09, cl, z=z0 + j * 0.1, lw=cam.u * 0.02, glow=glow)
+            zt = z0 + int(pr.get("layers", 3)) * 0.1
+            cx_, cy_ = sx + sw * 0.42, y + d * 0.08 + sd * 0.18          # collar: a white V at the top edge
+            face_path(c, [cam.p(cx_ - sw * 0.16, cy_, zt), cam.p(cx_ + sw * 0.16, cy_, zt),
+                          cam.p(cx_, cy_ + sd * 0.22, zt)])
+            c.set_source_rgb(*WHITE)
+            c.fill_preserve()
+            c.set_source_rgb(*INK)
+            c.set_line_width(cam.u * 0.015)
+            c.stroke()
     elif k == "bottles":                               # a row of rival brands of one product, each its own colour
         n = int(pr.get("n", 6))
         cols = pr.get("colors") or ["red", "yellow", "green", "orange", "purple", "blue", "pink", "teal"]

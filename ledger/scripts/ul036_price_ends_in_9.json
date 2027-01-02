@@ -1,0 +1,730 @@
+{
+ "id": "ul036_price_ends_in_9",
+ "format": 2,
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ "title": "Why Do Prices End in 9?",
+ "description": "A clothing catalog priced the same top at $44, $49 and $54. The $49 one sold the most.",
+ "tags": [
+  "pricing",
+  "shopping",
+  "psychology",
+  "prices",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.chicagobooth.edu/review/yours-only-1999"
+ ],
+ "facts": [
+  {
+   "claim": "Chicago Booth Review, Mar 1 1999, on research by Eric Anderson and Duncan Simester: in a women's clothing catalog (a clothing company), the same item was priced $44, $49 and $54 in different versions; 'demand was significantly higher in the $49 condition'; 'Demand was almost identical at the $44 and $54'; customers 'infer that the item may have been discounted' and read a 9 ending 'like a sale sign' as 'good value'",
+   "source": "https://www.chicagobooth.edu/review/yours-only-1999"
+  }
+ ],
+ "story_type": "store tricks",
+ "story": {
+  "question": 0,
+  "tension": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "how": [
+   5
+  ],
+  "aha": 6,
+  "number": 2,
+  "payoff": 7,
+  "loop": true
+ },
+ "hold": "new script: held until it passes both gates",
+ "world": {
+  "place": "a bright clothing store: wall shelves of folded clothes in many colours, three display tables of the same blue top with big price tags, a till",
+  "floor": {
+   "w": 11,
+   "d": 10,
+   "wall_h": 2.8,
+   "color": "wood",
+   "wall": "white",
+   "bands": [
+    [
+     "pink",
+     2.2,
+     2.45
+    ]
+   ]
+  },
+  "walls": true,
+  "sign_safe": true,
+  "props": [
+   {
+    "kind": "shelf",
+    "x": 0.6,
+    "y": 0.6,
+    "w": 1.6,
+    "d": 0.6,
+    "h": 1.8,
+    "color": "pink"
+   },
+   {
+    "kind": "shelf",
+    "x": 2.6,
+    "y": 0.6,
+    "w": 1.6,
+    "d": 0.6,
+    "h": 1.8,
+    "color": "teal"
+   },
+   {
+    "kind": "shelf",
+    "x": 4.6,
+    "y": 0.6,
+    "w": 1.6,
+    "d": 0.6,
+    "h": 1.8,
+    "color": "yellow"
+   },
+   {
+    "kind": "shelf",
+    "x": 6.6,
+    "y": 0.6,
+    "w": 1.6,
+    "d": 0.6,
+    "h": 1.8,
+    "color": "purple"
+   },
+   {
+    "kind": "shelf",
+    "x": 0.4,
+    "y": 2.6,
+    "w": 0.6,
+    "d": 1.6,
+    "h": 1.8,
+    "color": "orange"
+   },
+   {
+    "kind": "shelf",
+    "x": 0.4,
+    "y": 4.6,
+    "w": 0.6,
+    "d": 1.6,
+    "h": 1.8,
+    "color": "green"
+   },
+   {
+    "id": "t0",
+    "kind": "counter",
+    "x": 2.6,
+    "y": 4.0,
+    "w": 1.5,
+    "d": 1.0,
+    "h": 0.8,
+    "color": "white"
+   },
+   {
+    "id": "tops0",
+    "kind": "tops",
+    "x": 2.6,
+    "y": 4.0,
+    "w": 1.5,
+    "d": 1.0,
+    "z": 0.8,
+    "n": 2,
+    "color": "blue",
+    "depth": 8.799999999999999
+   },
+   {
+    "id": "t1",
+    "kind": "counter",
+    "x": 4.8,
+    "y": 4.0,
+    "w": 1.5,
+    "d": 1.0,
+    "h": 0.8,
+    "color": "white"
+   },
+   {
+    "id": "tops1",
+    "kind": "tops",
+    "x": 4.8,
+    "y": 4.0,
+    "w": 1.5,
+    "d": 1.0,
+    "z": 0.8,
+    "n": 2,
+    "color": "blue",
+    "depth": 11.0
+   },
+   {
+    "id": "t2",
+    "kind": "counter",
+    "x": 7.0,
+    "y": 4.0,
+    "w": 1.5,
+    "d": 1.0,
+    "h": 0.8,
+    "color": "white"
+   },
+   {
+    "id": "tops2",
+    "kind": "tops",
+    "x": 7.0,
+    "y": 4.0,
+    "w": 1.5,
+    "d": 1.0,
+    "z": 0.8,
+    "n": 2,
+    "color": "blue",
+    "depth": 13.2
+   },
+   {
+    "id": "p44",
+    "kind": "tag",
+    "text": "$44",
+    "x": 3.3,
+    "y": 4.4,
+    "z": 1.9,
+    "size": 0.6,
+    "color": "white",
+    "hidden": true
+   },
+   {
+    "id": "p49",
+    "kind": "tag",
+    "text": "$49",
+    "x": 5.5,
+    "y": 4.4,
+    "z": 1.9,
+    "size": 0.6,
+    "color": "yellow",
+    "hidden": true
+   },
+   {
+    "id": "p54",
+    "kind": "tag",
+    "text": "$54",
+    "x": 7.7,
+    "y": 4.4,
+    "z": 1.9,
+    "size": 0.6,
+    "color": "white",
+    "hidden": true
+   },
+   {
+    "id": "hero",
+    "kind": "tag",
+    "text": "$50",
+    "drop_text": "$49",
+    "x": 5.6,
+    "y": 4.4,
+    "z": 2.4,
+    "size": 0.75,
+    "color": "white",
+    "hidden": true
+   },
+   {
+    "id": "till",
+    "kind": "counter",
+    "x": 8.6,
+    "y": 1.2,
+    "w": 0.8,
+    "d": 1.8,
+    "h": 1.0,
+    "color": "pink"
+   }
+  ],
+  "actors": {
+   "you": {
+    "x": 5.6,
+    "y": 8.6,
+    "shirt": "teal",
+    "hair": "brown",
+    "skin": "skin2",
+    "dir": -1
+   },
+   "a": {
+    "x": 30.0,
+    "y": 6.0,
+    "shirt": "red",
+    "hair": "black",
+    "skin": "skin1",
+    "dir": -1
+   },
+   "b": {
+    "x": 30.0,
+    "y": 6.0,
+    "shirt": "yellow",
+    "hair": "blonde",
+    "skin": "skin3",
+    "dir": -1
+   },
+   "staff": {
+    "x": 8.4,
+    "y": 3.2,
+    "shirt": "pink",
+    "hair": "black",
+    "skin": "skin1",
+    "dir": -1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "painter": "l_iso",
+   "cam": [
+    4.4,
+    3.2,
+    1.55
+   ],
+   "q": "WHY DO PRICES END IN 9?",
+   "nocap": true,
+   "frame0": true,
+   "lines": [
+    "Why do so many prices end in 9?"
+   ],
+   "beats": [
+    {
+     "do": "walk",
+     "who": "you",
+     "at": 0.0,
+     "path": [
+      [
+       5.6,
+       5.8
+      ]
+     ],
+     "speed": 2.6
+    },
+    {
+     "do": "show",
+     "id": "hero",
+     "at": 0.1
+    },
+    {
+     "do": "drop",
+     "id": "hero",
+     "at": 0.6
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "end",
+     "face": "confused",
+     "mark": "?"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.0,
+    3.0,
+    1.5
+   ],
+   "lines": [
+    "A clothing company tested it on one top."
+   ],
+   "hi": [
+    "tested"
+   ],
+   "beats": [
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 5.6,
+     "y": 6.0,
+     "dir": -1
+    },
+    {
+     "do": "glow",
+     "id": "tops1",
+     "say": "top"
+    },
+    {
+     "do": "emote",
+     "who": "staff",
+     "say": "tested",
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.6,
+    4.4,
+    1.5
+   ],
+   "lines": [
+    "Shoppers saw it at $44, $49, or $54."
+   ],
+   "hi": [
+    "$44",
+    "$49",
+    "$54"
+   ],
+   "beats": [
+    {
+     "do": "show",
+     "id": "p44",
+     "say": "$44"
+    },
+    {
+     "do": "show",
+     "id": "p49",
+     "say": "$49"
+    },
+    {
+     "do": "show",
+     "id": "p54",
+     "say": "$54"
+    },
+    {
+     "do": "glow",
+     "id": "tops0",
+     "say": "$44"
+    },
+    {
+     "do": "glow",
+     "id": "tops1",
+     "say": "$49"
+    },
+    {
+     "do": "glow",
+     "id": "tops2",
+     "say": "$54"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.6,
+    4.4,
+    1.5
+   ],
+   "lines": [
+    "You'd think the cheapest, $44, would sell best."
+   ],
+   "hi": [
+    "cheapest"
+   ],
+   "beats": [
+    {
+     "do": "show",
+     "id": "p44",
+     "at": 0.0
+    },
+    {
+     "do": "show",
+     "id": "p49",
+     "at": 0.0
+    },
+    {
+     "do": "show",
+     "id": "p54",
+     "at": 0.0
+    },
+    {
+     "do": "face",
+     "who": "you",
+     "say": "cheapest",
+     "dir": -1
+    },
+    {
+     "do": "glow",
+     "id": "p44",
+     "say": "$44"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "best",
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.6,
+    5.0,
+    1.35
+   ],
+   "lines": [
+    "But $44 and $54 sold about the same, and $49 beat both."
+   ],
+   "hi": [
+    "same",
+    "$49"
+   ],
+   "beats": [
+    {
+     "do": "show",
+     "id": "p44",
+     "at": 0.0
+    },
+    {
+     "do": "show",
+     "id": "p49",
+     "at": 0.0
+    },
+    {
+     "do": "show",
+     "id": "p54",
+     "at": 0.0
+    },
+    {
+     "do": "stack",
+     "id": "s44",
+     "say": "$44",
+     "x": 3.2,
+     "y": 5.6,
+     "coins": 5,
+     "dur": 0.8,
+     "label": ""
+    },
+    {
+     "do": "stack",
+     "id": "s49",
+     "say": "beat",
+     "x": 5.4,
+     "y": 5.6,
+     "coins": 14,
+     "dur": 1.0,
+     "label": ""
+    },
+    {
+     "do": "stack",
+     "id": "s54",
+     "say": "$54",
+     "x": 7.6,
+     "y": 5.6,
+     "coins": 5,
+     "dur": 0.8,
+     "label": ""
+    },
+    {
+     "do": "crown",
+     "on": "s49",
+     "say": "both"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "both",
+     "face": "surprised",
+     "mark": "!"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.4,
+    4.8,
+    1.6
+   ],
+   "lines": [
+    "A 9 at the end makes shoppers think the price was already marked down."
+   ],
+   "hi": [
+    "marked"
+   ],
+   "beats": [
+    {
+     "do": "show",
+     "id": "p49",
+     "at": 0.0
+    },
+    {
+     "do": "place",
+     "who": "a",
+     "at": 0.0,
+     "x": 4.6,
+     "y": 7.2,
+     "dir": -1
+    },
+    {
+     "do": "place",
+     "who": "b",
+     "at": 0.0,
+     "x": 6.6,
+     "y": 7.4,
+     "dir": -1
+    },
+    {
+     "do": "glow",
+     "id": "p49",
+     "say": "9"
+    },
+    {
+     "do": "walk",
+     "who": "a",
+     "say": "shoppers",
+     "path": [
+      [
+       4.4,
+       5.8
+      ]
+     ],
+     "speed": 1.6
+    },
+    {
+     "do": "walk",
+     "who": "b",
+     "say": "shoppers",
+     "path": [
+      [
+       6.6,
+       6.0
+      ]
+     ],
+     "speed": 1.6
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "9 = MARKED DOWN",
+     "say": "marked",
+     "style": "big",
+     "sy": 0.47
+    },
+    {
+     "do": "emote",
+     "who": "a",
+     "say": "down",
+     "face": "happy",
+     "mark": "!"
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.4,
+    4.8,
+    1.6
+   ],
+   "lines": [
+    "So a higher price can sell more, just because it ends in 9."
+   ],
+   "hi": [
+    "more"
+   ],
+   "beats": [
+    {
+     "do": "show",
+     "id": "p49",
+     "at": 0.0
+    },
+    {
+     "do": "place",
+     "who": "a",
+     "at": 0.0,
+     "x": 4.4,
+     "y": 5.8,
+     "dir": -1
+    },
+    {
+     "do": "place",
+     "who": "b",
+     "at": 0.0,
+     "x": 6.6,
+     "y": 6.0,
+     "dir": -1
+    },
+    {
+     "do": "emote",
+     "who": "a",
+     "say": "higher",
+     "face": "happy"
+    },
+    {
+     "do": "emote",
+     "who": "b",
+     "say": "sell",
+     "face": "happy",
+     "mark": "!"
+    },
+    {
+     "do": "note",
+     "caps": true,
+     "text": "HIGHER PRICE, MORE SALES",
+     "say": "more",
+     "style": "big",
+     "sy": 0.47
+    }
+   ]
+  },
+  {
+   "painter": "l_iso",
+   "cam": [
+    5.6,
+    4.6,
+    1.8
+   ],
+   "lines": [
+    "Next time you see $49, the 9 is doing the selling."
+   ],
+   "hi": [
+    "selling"
+   ],
+   "beats": [
+    {
+     "do": "show",
+     "id": "p49",
+     "at": 0.0
+    },
+    {
+     "do": "place",
+     "who": "a",
+     "at": 0.0,
+     "x": 30.0,
+     "y": 6.0
+    },
+    {
+     "do": "place",
+     "who": "b",
+     "at": 0.0,
+     "x": 30.0,
+     "y": 6.0
+    },
+    {
+     "do": "glow",
+     "id": "p49",
+     "say": "$49"
+    },
+    {
+     "do": "place",
+     "who": "you",
+     "at": 0.0,
+     "x": 5.6,
+     "y": 5.8,
+     "dir": -1
+    },
+    {
+     "do": "glow",
+     "id": "tops1",
+     "say": "selling"
+    },
+    {
+     "do": "emote",
+     "who": "staff",
+     "say": "selling",
+     "face": "happy",
+     "mark": "!"
+    }
+   ]
+  }
+ ]
+}
