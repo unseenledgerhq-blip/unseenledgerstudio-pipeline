@@ -1,9 +1,14 @@
 {
- "at": "2027-01-02T03:56:21Z",
- "state": "skipped",
- "why": "TimeoutError: The read operation timed out",
+ "at": "2027-01-02T04:07:49Z",
+ "state": "done",
+ "why": "",
  "mode": "loop",
  "script": "ul036_price_ends_in_9",
+ "result": {
+  "id": "ul036_price_ends_in_9",
+  "bar": 8.5,
+  "best_low": 8.6
+ },
  "models": {
   "a_first": "openai/gpt-4.1",
   "a_fallbacks": [
@@ -84,5 +89,6 @@
    "gemini-3.5-transcribe-live",
    "gemini-2.5-flash-native-audio-latest"
   ]
- }
+ },
+ "a_used": "gemini-2.5-pro"
 }

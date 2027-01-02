@@ -1,0 +1,24 @@
+{
+ "id": "ul036_price_ends_in_9",
+ "bar": 8.5,
+ "rounds": [
+  {
+   "round": 1,
+   "a": 8.9,
+   "b": 8.6,
+   "words": 82,
+   "lines": [
+    "Why do so many prices end in 9?",
+    "A clothing company tested it on one top.",
+    "Shoppers saw it at $44, $49, or $54.",
+    "You'd think the cheapest, $44, would sell best.",
+    "But $44 and $54 sold about the same, and $49 beat both.",
+    "A 9 at the end makes shoppers think the price was already marked down.",
+    "So a higher price can sell more, just because it ends in 9.",
+    "Next time you see $49, the 9 is doing the selling."
+   ],
+   "result": "reached the bar: ready for the Claude check"
+  }
+ ],
+ "best_low": 8.6
+}
