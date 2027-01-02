@@ -319,7 +319,27 @@ def ask_b(prompt: str, image: bytes | None = None) -> dict:
         raise RuntimeError(f"reviewer B unavailable: Gemini: {first} | {FALLBACK_B_GITHUB}: {short_error(e)}")
 
 
+MAX_CALLS = 3          # model calls at once across all topics in a run (free limits are per minute)
+_CALLS = threading.BoundedSemaphore(MAX_CALLS)
+
+
+def seed_models() -> None:
+    """Start each reviewer on the models that read the winners' bar, so a run needs no second calibration."""
+    try:
+        m = (json.loads(CAL.read_text()).get("video") or {}).get("models") or {}
+    except (OSError, ValueError):
+        m = {}
+    for who in ("a", "b"):
+        if m.get(who):
+            _STICK.setdefault(who, m[who])
+
+
 def gemini(prompt: str, image: bytes | None, model: str, _retry_depth: int = 0) -> dict:
+    with _CALLS:
+        return _gemini(prompt, image, model, _retry_depth)
+
+
+def _gemini(prompt: str, image: bytes | None, model: str, _retry_depth: int = 0) -> dict:
     parts: list = [{"text": prompt}]
     if image:
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(image).decode()}})
@@ -338,7 +358,7 @@ def gemini(prompt: str, image: bytes | None, model: str, _retry_depth: int = 0) 
             last = e
             new = replacement_model(e) if "HTTP 404" in str(e) else ""
             if new and new != model and not _retry_depth:   # a retired model: use the one the API names
-                return gemini(prompt, image, new, _retry_depth=1)
+                return _gemini(prompt, image, new, _retry_depth=1)
             if "HTTP 429" not in str(e) and "HTTP 403" not in str(e):
                 raise
     raise RuntimeError(f"every Gemini key is at its limit: {last}")
@@ -544,8 +564,9 @@ def record_video(spec: dict, va: dict, vb: dict, models: dict, pass_mark: float 
     gates.FREE.write_text(json.dumps(allsc, indent=1, ensure_ascii=False) + "\n")
 
 
-def patient(fn, prompt: str, image: bytes | None = None, waits=(60, 180)):
-    """A reviewer call that waits out a timeout or a busy model (HTTP 503) before it gives up."""
+def patient(fn, prompt: str, image: bytes | None = None, waits=(60, 180, 360, 600)):
+    """A reviewer call that waits out a timeout, a busy model (HTTP 503) or a used-up free limit (HTTP 429) for about
+    20 minutes before it gives up; then the video waits for the next run (owner: if a reviewer is down, it waits)."""
     for w in list(waits) + [None]:
         try:
             return fn(prompt, image)
@@ -890,6 +911,7 @@ def run(a) -> dict:
         raise ValueError("loop needs a script id")
     if a.bar == "winners" and (not CAL.exists() or json.loads(CAL.read_text()).get("bar") is None):
         calibrate()
+    seed_models()
     stems = queue_scripts() if a.script.strip() == "queue" else [x.strip() for x in a.script.split(",") if x.strip()]
     rounds, bar = min(a.rounds, 20), bar_value(a.bar)
     if len(stems) == 1:
