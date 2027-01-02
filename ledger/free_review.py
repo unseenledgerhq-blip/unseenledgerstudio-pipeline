@@ -155,6 +155,17 @@ def model_info() -> dict:
             "listed": _MODELS.get("listed", [])}
 
 
+def short_error(msg) -> str:
+    """A long API error in a few words, so the run log shows every model's reason."""
+    t = str(msg)
+    code = re.search(r"HTTP (\d{3})", t)
+    lim = re.search(r"metric: ([\w/.\-]+), limit: (\d+)", t)
+    if lim:
+        return f"HTTP {code.group(1) if code else '?'} free-tier limit {lim.group(2)} ({lim.group(1).split('/')[-1]})"
+    m = re.search(r'"message": "([^"]{0,120})', t)
+    return (f"HTTP {code.group(1)} " if code else "") + (m.group(1) if m else t[:120])
+
+
 def replacement_model(msg: str) -> str:
     """A retired model's 404 names the one to use instead ("...use models/gemini-3.8-flash ...")."""
     m = re.search(r"use (?:models/)?(gemini-[a-z0-9.\-]+)", str(msg))
@@ -205,7 +216,7 @@ def ask_a(prompt: str, image: bytes | None = None) -> dict:
         return out
     except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
         last: Exception = e
-    errors = [f"GitHub Models: {last}"]
+    errors = [f"GitHub Models: {short_error(last)}"]
     b_model, a_models = gemini_models()
     # pros first; free-tier pros can be at 0 quota, so end on a free flash (B's model, with A's own prompt)
     for fb in list(dict.fromkeys(a_models[:3] + [m for m in a_models if "flash" in m][:1] + [b_model])):
@@ -214,7 +225,7 @@ def ask_a(prompt: str, image: bytes | None = None) -> dict:
             _A_USED[0] = fb
             return out
         except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
-            errors.append(f"{fb}: {str(e)[:160]}")
+            errors.append(f"{fb}: {short_error(e)}")
     raise RuntimeError("reviewer A unavailable: " + " | ".join(errors))
 
 
@@ -359,7 +370,10 @@ def bar_value(bar: str) -> float:
     if bar == "winners":
         if not CAL.exists():
             raise SystemExit("no free_calibration.json yet: run 'calibrate' first")
-        return float(json.loads(CAL.read_text())["bar"])
+        bar = json.loads(CAL.read_text()).get("bar")
+        if bar is None:
+            raise SystemExit("not calibrated yet: run 'calibrate' first")
+        return float(bar)
     return float(bar)
 
 
@@ -455,7 +469,7 @@ def run(a) -> dict:
         return calibrate()
     if not a.script:
         raise ValueError("loop needs a script id")
-    if a.bar == "winners" and not CAL.exists():          # calibrate first, in the same run
+    if a.bar == "winners" and (not CAL.exists() or json.loads(CAL.read_text()).get("bar") is None):
         calibrate()
     log = loop(a.script, min(a.rounds, 20), bar_value(a.bar))
     return {k: log[k] for k in ("id", "bar", "best_low")}
@@ -475,7 +489,9 @@ def main() -> None:
         record("done", mode=a.mode, script=a.script, result=out, models=model_info(), a_used=reviewer_a_used())
         print(json.dumps(out, indent=1))
     except (Duplicate, SystemExit, Exception) as e:     # noqa: BLE001 - reported, never a red run
-        why = f"{type(e).__name__}: {e}"[:500]
+        why = f"{type(e).__name__}: {e}"[:1500]
+        if not CAL.exists():                             # lets the workflow save the status; bar stays unset
+            CAL.write_text(json.dumps({"state": "not calibrated yet", "bar": None}, indent=1) + "\n")
         try:
             info = model_info()
         except Exception:                                # noqa: BLE001
