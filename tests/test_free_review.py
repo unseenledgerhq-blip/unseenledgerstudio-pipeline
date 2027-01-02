@@ -445,3 +445,36 @@ def test_a_refused_rewrite_is_retried_once_with_the_reason(monkeypatch):
     cand, probs = F.rewrite(spec, "- fix")
     assert probs == [] and cand["scenes"][1]["lines"] == ["It costs just $5."]
     assert len(asked) == 2 and "refused" in asked[1] and "$5" in asked[1]
+
+
+# ---- run 53258016887: gate 1 passed, gate 2's reviewer timed out; the next run resumes at gate 2 ----
+
+def test_the_loop_resumes_at_gate_two_when_gate_one_already_passes(monkeypatch, tmp_path):
+    import gates
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec.update({"id": "ul098_t", "title": "Why X?"})
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    monkeypatch.setattr(F, "LOG", tmp_path / "logs")
+    import concepts
+    monkeypatch.setattr(concepts, "check_script", lambda path, online=True: None)
+    monkeypatch.setattr(gates, "topic", lambda s, scores=None: (True, "lowest reviewer score 8.5"))
+    monkeypatch.setattr(gates, "video", lambda s, scores=None: (False, "not reviewed yet"))
+    monkeypatch.setattr(F, "review", lambda *a: pytest.fail("gate 1 already passed: no new round"))
+    ran = []
+    monkeypatch.setattr(F, "video_gate", lambda stem, bar: ran.append(stem) or {"video": True})
+    log = F.loop("ul098_t", 20, 8.5)
+    assert ran == ["ul098_t"] and log["gates"]["video"] is True and log["gates"]["topic"] is True
+
+
+def test_a_reviewer_call_is_retried_after_a_timeout(monkeypatch):
+    monkeypatch.setattr(F.time, "sleep", lambda s: None)
+    tries = []
+
+    def flaky(prompt, image=None):
+        tries.append(1)
+        if len(tries) < 3:
+            raise RuntimeError("TimeoutError: The read operation timed out")
+        return {"overall": 8.6}
+    assert F.patient(flaky, "p", b"") == {"overall": 8.6} and len(tries) == 3
