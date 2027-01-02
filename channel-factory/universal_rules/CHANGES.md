@@ -10,3 +10,6 @@
 To apply v2 whether or not v1 was applied: copy every file in this folder over <channel-factory>/universal_rules/,
 then run `python universal_rules/install_rules.py <repo>` on every channel repo. It overwrites rules/ with the new
 files and adds the v2 AGENTS.md section once.
+
+## 2027-01-02
+- Added concepts.py and dupes.py (concept-level duplicate check, plain code, runs first) and section 0 of UNIVERSAL_RULES.md (no duplicate concepts, test-first and never red, least Claude tokens, published video is the outcome).

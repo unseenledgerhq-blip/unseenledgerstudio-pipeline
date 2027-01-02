@@ -86,3 +86,12 @@ def test_every_pipeline_step_runs_the_concept_check():
 def test_the_topic_writer_prompt_lists_told_concepts():
     src = (C.ROOT / "refill.py").read_text()
     assert "taken_list_for_prompt" in src
+
+
+def test_channel_factory_pack_ships_the_concept_check_without_this_channels_id():
+    root = C.ROOT.parent
+    for d in ("channel-factory/universal_rules", "rules"):
+        src = (root / d / "concepts.py").read_text()
+        assert "UCsJYxGl5d6YRER1oVWX4DCg" not in src and (root / d / "dupes.py").exists()
+    assert '"concepts.py"' in (root / "channel-factory/universal_rules/install_rules.py").read_text()
+    assert "No duplicate concepts" in (root / "channel-factory/universal_rules/UNIVERSAL_RULES.md").read_text()

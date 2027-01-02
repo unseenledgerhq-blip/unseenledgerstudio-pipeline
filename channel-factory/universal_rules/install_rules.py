@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FILES = ("UNIVERSAL_RULES.md", "gates.py", "flow.py", "steady.py", "frames.py", "voice.py", "calibrate.py", "scorer_check.py")
+FILES = ("UNIVERSAL_RULES.md", "gates.py", "flow.py", "steady.py", "frames.py", "voice.py", "calibrate.py", "scorer_check.py", "dupes.py", "concepts.py")
 MARK = "<!-- universal-rules v2 -->"
 
 
