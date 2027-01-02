@@ -1,4 +1,5 @@
 name: Backfill Top 5 Winners (IG + FB via Buffer, 1/day)
+# Re-saved by the owner account on 2027-01-02 so scheduled runs start without approval.
 on:
   schedule:
     - cron: "0 17,18,19,20 * * *"   # 12 PM, 1 PM, 2 PM, 3 PM ET (4/day, 1-hour gap)
