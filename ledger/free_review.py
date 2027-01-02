@@ -42,6 +42,9 @@ SAMPLES = 3          # gate 2 readings per reviewer, averaged (one reading moved
 STATUS = LOG / "_status.json"
 FALLBACK_A = GEMINI_FIXED_A = ("gemini-3.8-pro", "gemini-2.5-pro")   # used only if the model list can't be read
 _A_USED = ["openai/gpt-4.1"]
+_B_USED = [""]
+_STICK: dict = {}    # the model each reviewer answered from first in this run; later calls go to it first, so a
+                     # Short and the winners' bar are read by the same two models (Jan 2: A moved between models)
 
 
 class Duplicate(Exception):
@@ -209,19 +212,42 @@ def reviewer_a_used() -> str:
     return _A_USED[0]
 
 
+def reviewer_b_used() -> str:
+    return _B_USED[0] or gemini_models()[0]
+
+
+def reviewer_models() -> dict:
+    return {"a": reviewer_a_used(), "b": reviewer_b_used()}
+
+
+def _sticky(who: str, prompt: str, image):
+    """This run's model for reviewer `who`, if one has answered; None when there is none or it now fails."""
+    m = _STICK.get(who)
+    if not m:
+        return None
+    try:
+        return github_model(prompt, image, m) if m.startswith("openai/") else gemini(prompt, image, m)
+    except (RuntimeError, ValueError, KeyError, IndexError, TypeError):
+        return None
+
+
 def ask_a(prompt: str, image: bytes | None = None) -> dict:
     """GitHub Models first; if it is down or sends no JSON, a Gemini model other than reviewer B's."""
     content: list = [{"type": "text", "text": prompt}]
     if image:
         content.append({"type": "image_url",
                         "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(image).decode()}})
+    out = _sticky("a", prompt, image)
+    if out is not None:
+        _A_USED[0] = _STICK["a"]
+        return out
     model = os.environ.get("FREE_MODEL_A", "openai/gpt-4.1")
     try:
         r = _post("https://models.github.ai/inference/chat/completions",
                   {"model": model, "messages": [{"role": "user", "content": content}], "temperature": 0.2},
                   {"Authorization": f"Bearer {models_token()}", "Accept": "application/json"}, tries=2)
         out = parse_json(r["choices"][0]["message"]["content"])
-        _A_USED[0] = model
+        _A_USED[0] = _STICK["a"] = model
         return out
     except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
         last: Exception = e
@@ -232,6 +258,7 @@ def ask_a(prompt: str, image: bytes | None = None) -> dict:
         try:
             out = gemini(prompt, image, fb)
             _A_USED[0] = fb
+            _STICK.setdefault("a", fb)
             return out
         except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
             errors.append(f"{fb}: {short_error(e)}")
@@ -268,14 +295,24 @@ def ask_b(prompt: str, image: bytes | None = None) -> dict:
     flashes = [m for m in a_models if "flash" in m]
     a_flash = flashes[0] if flashes else ""                 # reviewer A's usual fallback: leave it to A if we can
     chain = [b_model] + [m for m in flashes if m != a_flash] + ([a_flash] if a_flash else [])
+    out = _sticky("b", prompt, image)
+    if out is not None:
+        _B_USED[0] = _STICK["b"]
+        return out
     first = ""
     for m in chain[:4]:                                     # a busy model (HTTP 503) passes to another flash model
         try:
-            return gemini(prompt, image, m)
+            out = gemini(prompt, image, m)
+            _B_USED[0] = m
+            _STICK.setdefault("b", m)
+            return out
         except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
             first = first or short_error(e)
     try:
-        return github_model(prompt, image, FALLBACK_B_GITHUB)
+        out = github_model(prompt, image, FALLBACK_B_GITHUB)
+        _B_USED[0] = FALLBACK_B_GITHUB
+        _STICK.setdefault("b", FALLBACK_B_GITHUB)
+        return out
     except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
         raise RuntimeError(f"reviewer B unavailable: Gemini: {first} | {FALLBACK_B_GITHUB}: {short_error(e)}")
 
@@ -583,7 +620,8 @@ def calibrate_video() -> dict:
         print("video", stem, res[stem], flush=True)
     cal = json.loads(CAL.read_text()) if CAL.exists() else {}
     cal["video"] = {"date": time.strftime("%Y-%m-%d"), "winners": res, "bar": min(v["low"] for v in res.values()),
-                    "item_min": min(v["item_low"] for v in res.values()), "samples": SAMPLES}
+                    "item_min": min(v["item_low"] for v in res.values()), "samples": SAMPLES,
+                    "models": reviewer_models()}
     CAL.write_text(json.dumps(cal, indent=1) + "\n")
     return cal
 
@@ -592,16 +630,19 @@ def video_gate(stem: str, bar: float, made=None) -> dict:
     """Gate 2 against the calibrated video bar (the posted winners on the same free reviewers)."""
     import gates
     spec = json.loads(script_path(stem).read_text())
-    try:
-        vc = video_cal()
-    except SystemExit:                                  # first gate 2 on this scale: score the winners' videos first
-        calibrate_video()
-        vc = video_cal()
     made = made or render(stem)
     if isinstance(made, str):
         return {"video": False, "why": made}
-    va, vb = video_scores(stem, made=made)
-    record_video(spec, va, vb, models={"a": reviewer_a_used(), "b": gemini_models()[0]},
+    va, vb = video_scores(stem, made=made)              # sets this run's two models
+    try:
+        vc = video_cal()
+        same = vc.get("models") == reviewer_models()
+    except SystemExit:
+        same = False
+    if not same:                                        # no bar yet, or other models read it: read the winners now
+        calibrate_video()
+        vc = video_cal()
+    record_video(spec, va, vb, models=reviewer_models(),
                  pass_mark=float(vc["bar"]), item_min=float(vc["item_min"]))
     v_ok, v_why = gates.video(spec)
     return {"video": v_ok, "video_why": v_why, "video_scores": [va.get("overall"), vb.get("overall")],

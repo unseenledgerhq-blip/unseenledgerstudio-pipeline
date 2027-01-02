@@ -310,6 +310,13 @@
      "instant": true
     },
     {
+     "do": "emote",
+     "who": "you",
+     "at": 0.0,
+     "face": "surprised",
+     "mark": "!"
+    },
+    {
      "do": "drop",
      "id": "hero",
      "at": 0.6
@@ -451,6 +458,18 @@
      "do": "glow",
      "id": "tops2",
      "say": "$54"
+    },
+    {
+     "do": "walk",
+     "who": "staff",
+     "say": "$54",
+     "path": [
+      [
+       8.2,
+       4.6
+      ]
+     ],
+     "speed": 1.2
     }
    ]
   },

@@ -2,6 +2,8 @@
 opportunities", "I hate seeing failed pipelines"). Plain HTTP, no Claude tokens:
   ask_a - GitHub Models (GH_MODELS_TOKEN in ALL_SECRETS or env, else GITHUB_TOKEN), then Gemini Pro models, then a
           Gemini flash model;
+  Each reviewer keeps the model that answered first in a run (reviewer_models() names them): record them with
+  any calibrated bar and read the bar again when they differ.
   ask_b - Gemini flash (GEMINI_API_KEYS rotated, pasted Windows keys cleaned; today's model names read from the
           API; a retired model follows the replacement its 404 names), then a second GitHub model.
 A channel's review loop calls ask_a/ask_b with its own prompts and storyboard, and wraps its main in
@@ -16,7 +18,11 @@ import time
 import urllib.error
 import urllib.request
 
+FALLBACK_A = GEMINI_FIXED_A = ("gemini-3.8-pro", "gemini-2.5-pro")   # used only if the model list can't be read
 _A_USED = ["openai/gpt-4.1"]
+_B_USED = [""]
+_STICK: dict = {}    # each reviewer keeps the model it first answered from in a run, so a video and the bar it is
+                     # held to are read by the same two models (Jan 2: reviewer A moved between models across runs)
 
 # ---------- model calls (free tiers) ----------
 
@@ -25,7 +31,7 @@ def _post(url: str, body: dict, headers: dict, tries: int = 4) -> dict:
     for i in range(tries):
         req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers})
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=300) as r:
                 raw = r.read().decode(errors="replace")
                 status = r.status
             try:
@@ -147,19 +153,42 @@ def reviewer_a_used() -> str:
     return _A_USED[0]
 
 
+def reviewer_b_used() -> str:
+    return _B_USED[0] or gemini_models()[0]
+
+
+def reviewer_models() -> dict:
+    return {"a": reviewer_a_used(), "b": reviewer_b_used()}
+
+
+def _sticky(who: str, prompt: str, image):
+    """This run's model for reviewer `who`, if one has answered; None when there is none or it now fails."""
+    m = _STICK.get(who)
+    if not m:
+        return None
+    try:
+        return github_model(prompt, image, m) if m.startswith("openai/") else gemini(prompt, image, m)
+    except (RuntimeError, ValueError, KeyError, IndexError, TypeError):
+        return None
+
+
 def ask_a(prompt: str, image: bytes | None = None) -> dict:
     """GitHub Models first; if it is down or sends no JSON, a Gemini model other than reviewer B's."""
     content: list = [{"type": "text", "text": prompt}]
     if image:
         content.append({"type": "image_url",
                         "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(image).decode()}})
+    out = _sticky("a", prompt, image)
+    if out is not None:
+        _A_USED[0] = _STICK["a"]
+        return out
     model = os.environ.get("FREE_MODEL_A", "openai/gpt-4.1")
     try:
         r = _post("https://models.github.ai/inference/chat/completions",
                   {"model": model, "messages": [{"role": "user", "content": content}], "temperature": 0.2},
                   {"Authorization": f"Bearer {models_token()}", "Accept": "application/json"}, tries=2)
         out = parse_json(r["choices"][0]["message"]["content"])
-        _A_USED[0] = model
+        _A_USED[0] = _STICK["a"] = model
         return out
     except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
         last: Exception = e
@@ -170,6 +199,7 @@ def ask_a(prompt: str, image: bytes | None = None) -> dict:
         try:
             out = gemini(prompt, image, fb)
             _A_USED[0] = fb
+            _STICK.setdefault("a", fb)
             return out
         except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
             errors.append(f"{fb}: {short_error(e)}")
@@ -202,12 +232,28 @@ def github_model(prompt: str, image: bytes | None, model: str) -> dict:
 
 def ask_b(prompt: str, image: bytes | None = None) -> dict:
     """Gemini flash first; if every key is over quota, a second GitHub model (not reviewer A's)."""
+    b_model, a_models = gemini_models()
+    flashes = [m for m in a_models if "flash" in m]
+    a_flash = flashes[0] if flashes else ""                 # reviewer A's usual fallback: leave it to A if we can
+    chain = [b_model] + [m for m in flashes if m != a_flash] + ([a_flash] if a_flash else [])
+    out = _sticky("b", prompt, image)
+    if out is not None:
+        _B_USED[0] = _STICK["b"]
+        return out
+    first = ""
+    for m in chain[:4]:                                     # a busy model (HTTP 503) passes to another flash model
+        try:
+            out = gemini(prompt, image, m)
+            _B_USED[0] = m
+            _STICK.setdefault("b", m)
+            return out
+        except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
+            first = first or short_error(e)
     try:
-        return gemini(prompt, image, gemini_models()[0])
-    except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
-        first = short_error(e)
-    try:
-        return github_model(prompt, image, FALLBACK_B_GITHUB)
+        out = github_model(prompt, image, FALLBACK_B_GITHUB)
+        _B_USED[0] = FALLBACK_B_GITHUB
+        _STICK.setdefault("b", FALLBACK_B_GITHUB)
+        return out
     except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
         raise RuntimeError(f"reviewer B unavailable: Gemini: {first} | {FALLBACK_B_GITHUB}: {short_error(e)}")
 
@@ -235,3 +281,5 @@ def gemini(prompt: str, image: bytes | None, model: str, _retry_depth: int = 0) 
             if "HTTP 429" not in str(e) and "HTTP 403" not in str(e):
                 raise
     raise RuntimeError(f"every Gemini key is at its limit: {last}")
+
+

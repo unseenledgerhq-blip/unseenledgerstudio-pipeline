@@ -580,3 +580,104 @@ def test_reviewer_b_tries_other_flash_models_when_one_is_busy(monkeypatch):
     assert F.ask_b("p") == {"overall": 6.3}
     assert tried[0] == "gemini-3.8-flash" and tried[1] == "gemini-3.6-flash"   # not A's usual flash if another exists
     F._MODELS.clear()
+
+
+# ---- Jan 2: reviewer A answered from gemini-3.7-flash one run and gemini-2.5-pro the next, so a Short's score
+# ---- was set against a bar read by another model. A run keeps the model that answered, and gate 2 reads the
+# ---- winners again whenever the bar was read by other models.
+
+def test_reviewer_a_keeps_the_model_that_answered_first_in_a_run(monkeypatch):
+    F._MODELS.clear()
+    F._STICK.clear()
+    monkeypatch.setattr(F, "gemini_models", lambda: ("flash-b", ["pro-1", "pro-2", "flash-x"]))
+    monkeypatch.setattr(F, "_post", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("HTTP 200 sent no JSON")))
+    up = {"pro-1": False}
+    used = []
+
+    def fake_gemini(prompt, image, model):
+        used.append(model)
+        if model == "pro-1" and not up["pro-1"]:
+            raise RuntimeError("HTTP 503 busy")
+        return {"overall": 6.0}
+    monkeypatch.setattr(F, "gemini", fake_gemini)
+    F.ask_a("x")
+    assert F.reviewer_a_used() == "pro-2"
+    up["pro-1"] = True                                  # pro-1 is back, but this run stays on pro-2
+    used.clear()
+    F.ask_a("x")
+    assert used == ["pro-2"] and F.reviewer_a_used() == "pro-2"
+
+
+def test_reviewer_b_keeps_the_model_that_answered_first_in_a_run(monkeypatch):
+    F._MODELS.clear()
+    F._STICK.clear()
+    monkeypatch.setattr(F, "gemini_models", lambda: ("flash-b", ["pro-1", "flash-x", "flash-y"]))
+    up = {"flash-b": False}
+    used = []
+
+    def fake_gemini(prompt, image, model):
+        used.append(model)
+        if model == "flash-b" and not up["flash-b"]:
+            raise RuntimeError("HTTP 503 busy")
+        return {"overall": 6.0}
+    monkeypatch.setattr(F, "gemini", fake_gemini)
+    F.ask_b("x")
+    first = F.reviewer_b_used()
+    assert first != "flash-b"
+    up["flash-b"] = True
+    used.clear()
+    F.ask_b("x")
+    assert used == [first] and F.reviewer_b_used() == first
+
+
+def test_calibration_records_which_models_read_the_winners(monkeypatch, tmp_path):
+    import gates
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5}')
+    v = {"overall": 6.2, "scores": {k: 5.5 for k in gates.VIDEO_RUBRIC}}
+    monkeypatch.setattr(F, "video_scores", lambda stem: (v, v))
+    monkeypatch.setattr(F, "reviewer_models", lambda: {"a": "pro-2", "b": "flash-b"})
+    assert F.calibrate_video()["video"]["models"] == {"a": "pro-2", "b": "flash-b"}
+
+
+def test_gate_two_reads_the_winners_again_when_other_models_set_the_bar(monkeypatch, tmp_path):
+    import gates
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    monkeypatch.setattr(gates, "FREE", tmp_path / "f.json")
+    monkeypatch.setattr(gates, "SCORES", tmp_path / "s.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5, "video": {"bar": 6.0, "item_min": 5.4, "samples": 3, '
+                                       '"models": {"a": "old-a", "b": "flash-b"}}}')
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    monkeypatch.setattr(F, "reviewer_models", lambda: {"a": "pro-2", "b": "flash-b"})
+    done = []
+    monkeypatch.setattr(F, "calibrate_video", lambda: done.append(1) or (tmp_path / "cal.json").write_text(
+        '{"bar": 8.5, "video": {"bar": 6.2, "item_min": 5.0, "samples": 3, '
+        '"models": {"a": "pro-2", "b": "flash-b"}}}'))
+    v = {"overall": 6.3, "scores": {k: 5.1 for k in gates.VIDEO_RUBRIC}}
+    monkeypatch.setattr(F, "video_scores", lambda stem, made=None: (v, v))
+    out = F.video_gate("ul098_t", 8.5, made=(tmp_path, [], {}))
+    assert done == [1] and out["video_bar"] == 6.2 and out["video"] is True
+
+
+def test_gate_two_keeps_the_bar_when_the_same_models_read_it(monkeypatch, tmp_path):
+    import gates
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    monkeypatch.setattr(gates, "FREE", tmp_path / "f.json")
+    monkeypatch.setattr(gates, "SCORES", tmp_path / "s.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5, "video": {"bar": 6.0, "item_min": 5.4, "samples": 3, '
+                                       '"models": {"a": "pro-2", "b": "flash-b"}}}')
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    monkeypatch.setattr(F, "reviewer_models", lambda: {"a": "pro-2", "b": "flash-b"})
+    monkeypatch.setattr(F, "calibrate_video", lambda: (_ for _ in ()).throw(AssertionError("no recalibration")))
+    v = {"overall": 6.3, "scores": {k: 5.1 for k in gates.VIDEO_RUBRIC}}
+    monkeypatch.setattr(F, "video_scores", lambda stem, made=None: (v, v))
+    out = F.video_gate("ul098_t", 8.5, made=(tmp_path, [], {}))
+    assert out["video_bar"] == 6.0 and out["video"] is False     # 5.1 is under the 5.4 line floor
