@@ -138,13 +138,21 @@ def gemini_models() -> tuple[str, list[str]]:
     if not _MODELS:
         try:
             key = (gemini_keys() or [""])[0]
-            _MODELS["pick"] = pick_gemini(_get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
-                                               {"x-goog-api-key": key}))
+            listing = _get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+                           {"x-goog-api-key": key})
+            _MODELS["listed"] = [m["name"].split("/")[-1] for m in listing.get("models", [])][:60]
+            _MODELS["pick"] = pick_gemini(listing)
         except Exception:                                 # noqa: BLE001 - fixed names, and 404 replacements below
             _MODELS["pick"] = (GEMINI_FIXED[0], list(GEMINI_FIXED[1:]))
     b, a = _MODELS["pick"]
     b = os.environ.get("FREE_MODEL_B") or b
     return b, [m for m in a if m != b]
+
+
+def model_info() -> dict:
+    b, a = gemini_models()
+    return {"a_first": os.environ.get("FREE_MODEL_A", "openai/gpt-4.1"), "a_fallbacks": a, "b": b,
+            "listed": _MODELS.get("listed", [])}
 
 
 def replacement_model(msg: str) -> str:
@@ -198,7 +206,9 @@ def ask_a(prompt: str, image: bytes | None = None) -> dict:
     except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
         last: Exception = e
     errors = [f"GitHub Models: {last}"]
-    for fb in gemini_models()[1][:3]:
+    b_model, a_models = gemini_models()
+    # pros first; free-tier pros can be at 0 quota, so end on a free flash (B's model, with A's own prompt)
+    for fb in list(dict.fromkeys(a_models[:3] + [m for m in a_models if "flash" in m][:1] + [b_model])):
         try:
             out = gemini(prompt, image, fb)
             _A_USED[0] = fb
@@ -462,11 +472,16 @@ def main() -> None:
     a = ap.parse_args()
     try:
         out = run(a)
-        record("done", mode=a.mode, script=a.script, result=out)
+        record("done", mode=a.mode, script=a.script, result=out, models=model_info(), a_used=reviewer_a_used())
         print(json.dumps(out, indent=1))
     except (Duplicate, SystemExit, Exception) as e:     # noqa: BLE001 - reported, never a red run
         why = f"{type(e).__name__}: {e}"[:500]
-        record("skipped", why, mode=a.mode, script=a.script)
+        try:
+            info = model_info()
+        except Exception:                                # noqa: BLE001
+            info = {}
+        record("skipped", why, mode=a.mode, script=a.script, models=info)
+        print("models: " + json.dumps(info))
         print(f"::warning::free review skipped: {why}")
 
 
