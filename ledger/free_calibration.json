@@ -21,5 +21,30 @@
  "models": {
   "a": "gemini-3.7-flash",
   "b": "gemini-3.8-flash"
+ },
+ "video": {
+  "date": "2027-01-02",
+  "winners": {
+   "ul001_costco_hot_dog": {
+    "a": 6.6,
+    "b": 6.6,
+    "low": 6.6,
+    "item_low": 6.1
+   },
+   "ul017_ikea_maze": {
+    "a": 6.1,
+    "b": 6.2,
+    "low": 6.1,
+    "item_low": 5.2
+   },
+   "ul019_planet_fitness": {
+    "a": 6.4,
+    "b": 6.2,
+    "low": 6.2,
+    "item_low": 5.4
+   }
+  },
+  "bar": 6.1,
+  "item_min": 5.2
  }
 }

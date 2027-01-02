@@ -5,18 +5,19 @@
  "gates": {
   "topic": true,
   "video": false,
-  "video_why": "free-a: under 7.5 on hook 5.7, acting_motion 4.5, steady_camera 6.8, clarity 6.2, pacing 6.0, voice_sound 6.7, payoff_loop 5.6, title_frame0 5.5, place 6.0",
+  "video_why": "free-b: under 5.2 on acting_motion 4.5",
   "video_scores": [
-   5.9,
-   6.0
+   6.1,
+   5.8
   ],
+  "video_bar": 6.1,
   "video_fixes": [
-   "Add dynamic character movements and gestures to match script lines.",
-   "Include a visible till or checkout counter to complete the store environment.",
-   "Increase visual contrast and punchiness in the opening hook frame.",
-   "Add a checkout till to fulfill the requested store setting.",
-   "Increase character animation and distinct gestural actions per line.",
-   "Introduce subtle focal shifts or framing variety to reduce visual monotony."
+   "Add a dynamic zoom or bolder visual element in frame 0 to boost scroll-stopping power.",
+   "Include a clearly visible cash register/till to complete the store environment.",
+   "Enhance character gestures and shopping animations to make customer behavior more expressive.",
+   "Add dynamic character movements and gestures instead of static poses.",
+   "Include a visible till/checkout counter to fully ground the store setting.",
+   "Enhance visual contrast and punchiness on frame 0 to stop scrolling."
   ]
  },
  "best_low": null
