@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T12:55:44Z",
+ "at": "2027-01-02T13:52:40Z",
  "state": "done",
  "why": "",
  "mode": "loop",
@@ -90,5 +90,5 @@
    "gemini-2.5-flash-native-audio-latest"
   ]
  },
- "a_used": "gemini-3.7-flash"
+ "a_used": "gemini-2.5-pro"
 }

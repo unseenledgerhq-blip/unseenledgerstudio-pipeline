@@ -265,6 +265,43 @@
    },
    "pass": 6.07,
    "item_min": 5.47
+  },
+  "a7e582a0f69a7254": {
+   "id": "ul036_price_ends_in_9",
+   "date": "2027-01-02",
+   "note": "free reviewers {'a': 'gemini-2.5-pro', 'b': 'gemini-3.8-flash'}",
+   "reviewers": {
+    "free-a": {
+     "overall": 6.13,
+     "items": {
+      "acting_motion": 5.0,
+      "clarity": 6.3,
+      "hook": 6.13,
+      "pacing": 6.0,
+      "payoff_loop": 5.8,
+      "place": 6.77,
+      "steady_camera": 6.83,
+      "title_frame0": 6.17,
+      "voice_sound": 6.77
+     }
+    },
+    "free-b": {
+     "overall": 7.87,
+     "items": {
+      "acting_motion": 6.2,
+      "clarity": 8.2,
+      "hook": 7.6,
+      "pacing": 7.8,
+      "payoff_loop": 7.6,
+      "place": 8.47,
+      "steady_camera": 8.77,
+      "title_frame0": 7.73,
+      "voice_sound": 8.53
+     }
+    }
+   },
+   "pass": 6.07,
+   "item_min": 5.47
   }
  }
 }
