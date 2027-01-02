@@ -173,3 +173,29 @@ def test_model_list_failure_falls_back_to_fixed_names(monkeypatch):
     F._MODELS.clear()
     b, a = F.gemini_models()
     assert b and a and b not in a
+
+
+def test_reviewer_a_ends_on_a_free_flash_model_when_every_pro_is_at_its_limit(monkeypatch):
+    F._MODELS.clear()
+    F._MODELS["pick"] = ("gemini-3.8-flash", ["gemini-2.5-pro"])
+    tried = []
+
+    def fake_gemini(prompt, image, model, _retry_depth=0):
+        tried.append(model)
+        if "pro" in model:
+            raise RuntimeError("every Gemini key is at its limit: HTTP 429")
+        return {"overall": 7.4}
+    monkeypatch.setattr(F, "gemini", fake_gemini)
+    monkeypatch.setattr(F, "_post", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("sent no JSON: 'OK'")))
+    assert F.ask_a("p") == {"overall": 7.4}
+    assert tried[-1] not in ("gemini-2.5-pro",) and "flash" in tried[-1]
+    F._MODELS.clear()
+
+
+def test_the_model_pick_is_logged_for_the_record(monkeypatch):
+    F._MODELS.clear()
+    F._MODELS["pick"] = ("gemini-3.8-flash", ["gemini-3.8-pro"])
+    F._MODELS["listed"] = ["gemini-3.8-flash", "gemini-3.8-pro"]
+    info = F.model_info()
+    assert info["b"] == "gemini-3.8-flash" and info["a_fallbacks"] == ["gemini-3.8-pro"] and info["listed"]
+    F._MODELS.clear()
