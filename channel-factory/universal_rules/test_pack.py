@@ -9,9 +9,11 @@ sys.path.insert(0, str(HERE))
 import install_rules  # noqa: E402
 
 STUBS = {
-    "review_loop.py": "import pipeline_guard\n\ndef main(p):\n    pipeline_guard.before_review(p)\n\n"
+    "review_loop.py": "import learn\nimport pipeline_guard\n\ndef main(p):\n    pipeline_guard.before_review(p)\n"
+                      "    return learn.prompt_block({})\n\n"
                       "pipeline_guard.never_red(lambda: None, 'status.json')\n",
-    "next_script.py": "import pipeline_guard\n\ndef pick(p):\n    pipeline_guard.before_review(p)\n",
+    "next_script.py": "import learn\nimport pipeline_guard\n\ndef pick(p, rest):\n    pipeline_guard.before_review(p)\n"
+                      "    return learn.queue_order(rest)\n",
     "upload.py": "import pipeline_guard\n\ndef up(p, low):\n    pipeline_guard.may_post(p, low, 'cal.json')\n",
     "gate.py": "import pipeline_guard\n\ndef bar():\n    return pipeline_guard.pass_bar('cal.json')\n",
 }
@@ -37,7 +39,7 @@ def _tests(repo: Path) -> subprocess.CompletedProcess:
 def test_install_puts_the_guards_the_wiring_and_the_build_test_in_a_new_channel(tmp_path):
     repo = _channel(tmp_path, wired=True)
     for f in ("rules/pipeline_guard.py", "rules/free_models.py", "rules/concepts.py", "rules/dupes.py",
-              "rules/wiring.json", "tests/test_universal_rules.py"):
+              "rules/wiring.json", "rules/learn.py", "workflow_templates/learn.yml", "tests/test_universal_rules.py"):
         assert (repo / f).exists(), f
     assert "<!-- universal-rules v3 -->" in (repo / "AGENTS.md").read_text()
 

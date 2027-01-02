@@ -14,3 +14,4 @@ files and adds the v2 AGENTS.md section once.
 ## 2027-01-02
 - Added concepts.py and dupes.py (concept-level duplicate check, plain code, runs first) and section 0 of UNIVERSAL_RULES.md (no duplicate concepts, test-first and never red, least Claude tokens, published video is the outcome).
 - v3: pipeline_guard.py (before_review, pass_bar, may_post, never_red), free_models.py (free reviewers with key rotation, current model names, fallbacks), wiring.json and tests/test_universal_rules.py installed into every channel; test_pack.py proves a new channel fails its build until each step calls its guard.
+- v3: analytics growth loop (learn.py, test_learn.py, learn.yml template, ANALYTICS.md) from Unseen Ledger PR #32; every channel must call learn.prompt_block in its review step and learn.queue_order in its pick step.
