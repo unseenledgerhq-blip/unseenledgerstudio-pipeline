@@ -264,10 +264,16 @@ def github_model(prompt: str, image: bytes | None, model: str) -> dict:
 
 def ask_b(prompt: str, image: bytes | None = None) -> dict:
     """Gemini flash first; if every key is over quota, a second GitHub model (not reviewer A's)."""
-    try:
-        return gemini(prompt, image, gemini_models()[0])
-    except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
-        first = short_error(e)
+    b_model, a_models = gemini_models()
+    flashes = [m for m in a_models if "flash" in m]
+    a_flash = flashes[0] if flashes else ""                 # reviewer A's usual fallback: leave it to A if we can
+    chain = [b_model] + [m for m in flashes if m != a_flash] + ([a_flash] if a_flash else [])
+    first = ""
+    for m in chain[:4]:                                     # a busy model (HTTP 503) passes to another flash model
+        try:
+            return gemini(prompt, image, m)
+        except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
+            first = first or short_error(e)
     try:
         return github_model(prompt, image, FALLBACK_B_GITHUB)
     except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:

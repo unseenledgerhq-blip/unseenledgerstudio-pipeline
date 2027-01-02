@@ -564,3 +564,19 @@ def test_gate_two_recalibrates_when_the_winners_were_read_a_different_number_of_
         F.video_cal()
     (tmp_path / "cal.json").write_text('{"bar": 8.5, "video": {"bar": 6.1, "item_min": 5.2, "samples": 3}}')
     assert F.video_cal()["bar"] == 6.1
+
+
+def test_reviewer_b_tries_other_flash_models_when_one_is_busy(monkeypatch):
+    F._MODELS.clear()
+    F._MODELS["pick"] = ("gemini-3.8-flash", ["gemini-2.5-pro", "gemini-3.7-flash", "gemini-3.6-flash"])
+    tried = []
+
+    def fake_gemini(prompt, image, model, _retry_depth=0):
+        tried.append(model)
+        if model == "gemini-3.8-flash":
+            raise RuntimeError("HTTP 503 This model is currently experiencing high demand")
+        return {"overall": 6.3}
+    monkeypatch.setattr(F, "gemini", fake_gemini)
+    assert F.ask_b("p") == {"overall": 6.3}
+    assert tried[0] == "gemini-3.8-flash" and tried[1] == "gemini-3.6-flash"   # not A's usual flash if another exists
+    F._MODELS.clear()
