@@ -5,7 +5,20 @@
  "gates": {
   "topic": true,
   "video": false,
-  "why": "HTTP 503 reviewer B unavailable: Gemini: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually "
+  "video_why": "free-a: under 5.47 on acting_motion 4.57, title_frame0 5.3",
+  "video_scores": [
+   6.03,
+   8.1
+  ],
+  "video_bar": 6.07,
+  "video_fixes": [
+   "Animate character interactions and purchasing gestures rather than idle standing.",
+   "Make the opening frame more arresting with contrasting focal elements.",
+   "Introduce subtle zooms on key price tags and coin stacks to emphasize data.",
+   "Make the characters act out the price comparison more distinctly across the tables in frames 7-12.",
+   "Ensure the seamless loop back to the title frame at the very end to boost retention.",
+   "Add more visual emphasis on the price tag transition ($50 crossed out to $49) in the early frames."
+  ]
  },
  "best_low": null
 }

@@ -84,39 +84,39 @@
   "c9c50b23ea8d4382": {
    "id": "ul036_price_ends_in_9",
    "date": "2027-01-02",
-   "note": "free reviewers {'a': 'gemini-3.8-flash', 'b': 'gemini-3.8-flash'}",
+   "note": "free reviewers {'a': 'gemini-2.5-pro', 'b': 'gemini-3.8-flash'}",
    "reviewers": {
     "free-a": {
-     "overall": 6.1,
+     "overall": 6.03,
      "items": {
-      "hook": 5.7,
-      "acting_motion": 4.5,
-      "steady_camera": 7.2,
-      "clarity": 6.4,
-      "pacing": 6.2,
-      "voice_sound": 6.9,
-      "payoff_loop": 5.8,
-      "title_frame0": 5.4,
-      "place": 6.8
+      "acting_motion": 4.57,
+      "clarity": 6.37,
+      "hook": 5.63,
+      "pacing": 5.93,
+      "payoff_loop": 5.73,
+      "place": 6.83,
+      "steady_camera": 7.13,
+      "title_frame0": 5.3,
+      "voice_sound": 6.87
      }
     },
     "free-b": {
-     "overall": 6.0,
+     "overall": 8.1,
      "items": {
-      "hook": 5.4,
-      "acting_motion": 4.6,
-      "steady_camera": 7.1,
-      "clarity": 6.3,
-      "pacing": 6.1,
-      "voice_sound": 6.9,
-      "payoff_loop": 5.8,
-      "title_frame0": 5.5,
-      "place": 6.8
+      "acting_motion": 6.93,
+      "clarity": 8.33,
+      "hook": 8.33,
+      "pacing": 7.83,
+      "payoff_loop": 7.5,
+      "place": 8.4,
+      "steady_camera": 9.17,
+      "title_frame0": 8.23,
+      "voice_sound": 8.73
      }
     }
    },
-   "pass": 6.1,
-   "item_min": 5.2
+   "pass": 6.07,
+   "item_min": 5.47
   },
   "f9aa05178a8c6114": {
    "id": "ul036_price_ends_in_9",
