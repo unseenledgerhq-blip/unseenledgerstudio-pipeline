@@ -77,7 +77,15 @@ def _post(url: str, body: dict, headers: dict, tries: int = 4) -> dict:
         req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers})
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
-                return json.loads(r.read().decode())
+                raw = r.read().decode(errors="replace")
+                status = r.status
+            try:
+                return json.loads(raw)
+            except ValueError:                           # an empty or non-JSON 2xx body: retry, then say what came back
+                if i < tries - 1:
+                    time.sleep(15 * (i + 1))
+                    continue
+                raise RuntimeError(f"{url.split('/')[2]} HTTP {status} sent no JSON: {raw[:200]!r}")
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503) and i < tries - 1:
                 time.sleep(20 * (i + 1))
@@ -102,7 +110,8 @@ def ask_a(prompt: str, image: bytes | None = None) -> dict:
     r = _post("https://models.github.ai/inference/chat/completions",
               {"model": os.environ.get("FREE_MODEL_A", "openai/gpt-4.1"),
                "messages": [{"role": "user", "content": content}], "temperature": 0.2},
-              {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
+              {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28"})
     return parse_json(r["choices"][0]["message"]["content"])
 
 
@@ -164,7 +173,10 @@ def storyboard(path: Path) -> bytes:
     sheet = OUT / f"{path.stem}_storyboard.jpg"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-pattern_type", "glob", "-i", str(d / "still_*.png"),
                     "-vf", "scale=360:640,tile=6x3", "-frames:v", "1", "-q:v", "4", str(sheet)], check=True)
-    return sheet.read_bytes()
+    small = OUT / f"{path.stem}_storyboard_api.jpg"    # what the free APIs get: same sheet, under their size limits
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(sheet), "-vf", "scale=1440:-2", "-q:v", "6",
+                    str(small)], check=True)
+    return small.read_bytes()
 
 
 def brief(spec: dict) -> str:
