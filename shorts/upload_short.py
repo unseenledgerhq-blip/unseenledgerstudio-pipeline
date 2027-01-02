@@ -69,6 +69,15 @@ def channel_privacy(record_dir: str, channel: str) -> str:
     return "private"
 
 
+def timeline_for(render_dir: str, vid_id: str) -> list:
+    """The render's own line timings ([{start, dur, lines}]) for the upload record; [] when missing or unreadable."""
+    try:
+        tl = json.loads((Path(render_dir) / vid_id / "timeline.json").read_text())
+        return [{"start": s["start"], "dur": s["dur"], "lines": list(s.get("lines") or [])} for s in tl]
+    except (OSError, ValueError, TypeError, KeyError):
+        return []
+
+
 def experiment_next(record_dir: str) -> dict:
     f = Path(record_dir) / "uploads" / "_experiment_next.json"
     try:
@@ -329,6 +338,9 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
            "made_for_kids": st.get("madeForKids"), "upload_status": st.get("uploadStatus")}
     if when:
         out["publish_at"] = st.get("publishAt") or when
+    tl = timeline_for(render_dir, vid_id)           # ledger/learn.py ties the drop-off second to the line said
+    if tl:
+        out["timeline"] = tl
     nxt = experiment_next(record_dir)
     if nxt:
         out["experiment"] = {k: nxt.get(k) for k in ("short", "test_factor", "want", "publish_et", "voice")}

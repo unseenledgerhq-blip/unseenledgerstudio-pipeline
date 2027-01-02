@@ -361,6 +361,9 @@ def review(spec: dict, image: bytes) -> dict:
     told = told_list(spec.get("id", ""))
     text = brief(spec) + ("\n\nConcepts already told on this channel (if this script repeats one of these ideas, "
                           "score topic_potential 0 and say so in top_fixes):\n" + told if told else "")
+    import learn                                         # what real viewers did (ledger/learn.py); "" until learned
+    seen = learn.prompt_block(spec)
+    text += "\n\n" + seen if seen else ""
     a = ask_a(PANEL_A.format(place=place) + "\n\n" + text, image)
     b = ask_b(PANEL_B.format(place=place) + "\n\n" + text, image)
     return {"a": a, "b": b, "low": min(float(a.get("overall", 0)), float(b.get("overall", 0)))}

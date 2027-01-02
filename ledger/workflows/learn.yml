@@ -1,0 +1,53 @@
+name: Analytics loop (no Claude tokens)
+# Pulls every Unseen Ledger Short's views over time, retention curve, drop-off line, subscribers gained and YPP
+# progress; learns which script traits retain; saves JSON in ledger/learned/ (ledger/learn.py). Posts nothing.
+# Never red: tests gate the run, every API call is guarded, and every step ends green.
+# The owner's account commits this file (copied from ledger/workflows/learn.yml).
+on:
+  schedule:
+    - cron: "17 5,11,17,23 * * *"   # 4 times a day
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: learn
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install free tools
+        run: |
+          for i in 1 2 3; do pip install -q google-api-python-client google-auth pytest && break || sleep 20; done
+          true
+      - name: Tests first (the loop runs only on green code)
+        id: tests
+        run: |
+          if python -m pytest -q tests/test_learn.py tests/test_learn_wiring.py; then echo "ok=1" >> "$GITHUB_OUTPUT"
+          else echo "::warning::analytics tests failed, so this run learns nothing new"; fi
+      - name: Pull analytics and learn
+        if: steps.tests.outputs.ok == '1'
+        env:
+          YT_TOKEN_UNSEEN_LEDGER: ${{ secrets.YT_TOKEN_UNSEEN_LEDGER }}
+        run: timeout 900 python ledger/learn.py --with-stats || true
+      - name: Save the results
+        if: steps.tests.outputs.ok == '1'
+        run: |
+          git config user.name "unseenledger-pipeline"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/keep
+          cp -r ledger/learned /tmp/keep/learned 2>/dev/null || true
+          for f in _stats.json _stats_daily.json _ranking.json; do cp "ledger/uploads/$f" /tmp/keep/ 2>/dev/null || true; done
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main || break
+            rm -rf ledger/learned && cp -r /tmp/keep/learned ledger/learned 2>/dev/null || true
+            cp /tmp/keep/_*.json ledger/uploads/ 2>/dev/null || true
+            git add ledger/learned ledger/uploads/_stats.json ledger/uploads/_stats_daily.json ledger/uploads/_ranking.json 2>/dev/null || true
+            git diff --cached --quiet && break
+            git commit -q -m "Analytics loop: views, retention, learned weights, YPP [skip ci]"
+            git push -q origin HEAD:main && break
+            sleep $((i * 15))
+          done
+          true

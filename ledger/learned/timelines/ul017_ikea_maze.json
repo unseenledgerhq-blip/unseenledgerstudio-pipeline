@@ -1,0 +1,58 @@
+[
+ {
+  "painter": "l_iso",
+  "start": 0.0,
+  "dur": 2.34,
+  "lines": [
+   "Why is IKEA built like a maze?"
+  ]
+ },
+ {
+  "painter": "l_iso",
+  "start": 2.34,
+  "dur": 3.63,
+  "lines": [
+   "It feels like bad design. But it's on purpose."
+  ]
+ },
+ {
+  "painter": "l_iso",
+  "start": 5.97,
+  "dur": 4.49,
+  "lines": [
+   "One long path walks you past every room. So you see it all."
+  ]
+ },
+ {
+  "painter": "l_iso",
+  "start": 10.46,
+  "dur": 3.27,
+  "lines": [
+   "It's so confusing, you can't find your way back."
+  ]
+ },
+ {
+  "painter": "l_iso",
+  "start": 13.74,
+  "dur": 3.41,
+  "lines": [
+   "So if you like something, you grab it now."
+  ]
+ },
+ {
+  "painter": "l_iso",
+  "start": 17.14,
+  "dur": 4.36,
+  "lines": [
+   "About 6 in 10 things people buy there? Not on their list."
+  ]
+ },
+ {
+  "painter": "l_iso",
+  "start": 21.51,
+  "dur": 4.38,
+  "lines": [
+   "The maze isn't a mistake. It's the best salesperson in the store."
+  ]
+ }
+]
