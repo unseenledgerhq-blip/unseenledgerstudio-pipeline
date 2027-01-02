@@ -19,6 +19,8 @@ def _no_render_or_network(monkeypatch):
     import free_review
     free_review._real_layout_check = free_review.__dict__.get("_real_layout_check", free_review.layout_check)
     free_review._real_post = free_review.__dict__.get("_real_post", free_review._post)
+    free_review._STICK.clear()
+    free_review._B_USED[0] = ""
     monkeypatch.setattr(free_review, "layout_check", lambda path: (True, "layout check passed", 30.0))
 
     def no_network(*a, **k):

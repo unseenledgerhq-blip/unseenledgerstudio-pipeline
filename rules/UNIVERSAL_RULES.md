@@ -18,6 +18,9 @@ them by default. Gus Asks Why and Unseen Ledger already follow them. Change them
 - Least Claude tokens, same quality: "always hunt for token saving opportunities." Anything code or a free model
   can do (checks, duplicate check, storyboards, review rounds, rewrites, voice pace, layout, data pulls) runs on
   free GitHub Actions; Claude only makes the final judgment call. Up to 20 free rounds per topic.
+- Same judges for the video and its bar: a free reviewer keeps the model it first answered from in a run, the
+  calibrated bar records which models read the winners, and a bar read by other models is read again in the same
+  run before any video is held to it (free_models.reviewer_models; Jan 2 fix after reviewer A changed models).
 - The only outcome that counts: "a published video that passes all checks."
 - No time limit (owner 2027-01-02): "There is no time limit. The only thing is you have to win. You have to get
   maximum views and keep the audience hooked." No word or length cap in any gate; only YouTube's own limit for a
