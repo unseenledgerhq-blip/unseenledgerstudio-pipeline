@@ -5,19 +5,19 @@
  "gates": {
   "topic": true,
   "video": false,
-  "video_why": "free-a: under 5.47 on acting_motion 5.1",
+  "video_why": "free-a: under 5.47 on acting_motion 5.27",
   "video_scores": [
-   6.23,
-   6.37
+   6.4,
+   7.07
   ],
   "video_bar": 6.07,
   "video_fixes": [
-   "Add character gestures and varied walking paths to avoid static staging.",
-   "Introduce subtle camera zooms or framing shifts to break up the static isometric view.",
-   "Refine the final line for a smoother audio-visual loop into the opening question.",
-   "Increase character animation and expressive gestures during buying moments.",
-   "Add visual emphasis or glow to the winning $49 stack to improve instant clarity.",
-   "Refine the final frame transition to seamlessly loop back into the hook."
+   "Add expressive character animations and walking cycles to avoid static poses.",
+   "Introduce dynamic camera punch-ins on key data points like the winning $49 table.",
+   "Enhance the closing frame visual transition to connect more smoothly with the opening loop.",
+   "Increase character animation and gestural variety during explanations.",
+   "Add selective camera zoom or visual punch-ins to emphasize data beats.",
+   "Enhance subtitle readability and placement consistency against the floor."
   ]
  },
  "best_low": null
