@@ -86,10 +86,17 @@ def experiment_next(record_dir: str) -> dict:
         return {}
 
 
-def publish_time(record_dir: str, channel: str, now=None):
+def publish_time(record_dir: str, channel: str, now=None, script_id: str = ""):
     """UTC publishAt string when the channel's policy file sets "publish_et" (e.g. "12:00"): today at that US Eastern
     time, or None when that time is less than 15 minutes away or already past (then the video goes public at once).
     Unseen Ledger, 2026-12-24: build at 5 AM ET as before, go public at midday ET when more viewers scroll."""
+    sp = Path(record_dir) / "scripts" / f"{script_id}.json"
+    if script_id and sp.exists():
+        try:
+            if json.loads(sp.read_text()).get("publish") == "now":   # owner 2027-01-02: "I need to post now"
+                return None
+        except ValueError:
+            pass
     f = Path(record_dir) / "channel.json"
     if not f.exists():
         return None
@@ -319,7 +326,7 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         "status": status_block(mfk),
     }
     body["status"]["privacyStatus"] = privacy
-    when = publish_time(record_dir, want_channel) if privacy == "public" and not old_id else None
+    when = publish_time(record_dir, want_channel, script_id=vid_id) if privacy == "public" and not old_id else None
     if when:                                         # scheduled: private until publishAt, then public by itself
         body["status"]["privacyStatus"] = "private"
         body["status"]["publishAt"] = when
