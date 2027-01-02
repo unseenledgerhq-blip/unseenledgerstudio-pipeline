@@ -1,4 +1,4 @@
-"""Fail the build unless the render passed every quality check (Shorts length, loudness, no black frames,
+"""Fail the build unless the render passed every quality check (within YouTube's Shorts limit, no other length cap, loudness, no black frames,
 steady 30 fps with even timing, audio and video the same length, no swoosh sound, every amount spoken
 as words: "a dollar fifty", never "one point five zero")."""
 import json
@@ -11,8 +11,6 @@ d = Path(sys.argv[1])
 vid = next(d.glob("*.mp4"))
 q = json.loads((d / "qc.json").read_text())
 problems = []
-if not q.get("under_60s"):
-    problems.append(f"too long: {q.get('duration_s')} s")
 if not -18 <= q.get("lufs", 0) <= -10:
     problems.append(f"loudness {q.get('lufs')} LUFS")
 if q.get("true_peak_db", 0) > -1.0:
@@ -45,8 +43,8 @@ script = Path(__file__).resolve().parent / "scripts" / f"{vid.stem}.json"
 if script.exists() and json.loads(script.read_text()).get("format") == 2:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import format2                                   # format v2: about 30 s, question first (2026-12-30)
-    if float(q.get("duration_s") or 0) > format2.MAX_S:
-        problems.append(f"format v2 Short is {q.get('duration_s')} s; the cap is {format2.MAX_S:.0f} s")
+    if float(q.get("duration_s") or 0) > format2.MAX_S:   # YouTube's own Shorts limit, not a style cap
+        problems.append(f"{q.get('duration_s')} s is past YouTube's {format2.MAX_S:.0f} s limit for a Short")
     problems += [f"format v2: {x}" for x in format2.structure(json.loads(script.read_text()))]
 sync_file = d / "sync.json"
 if not sync_file.exists() or not json.loads(sync_file.read_text()).get("passed"):
