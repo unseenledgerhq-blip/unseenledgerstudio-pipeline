@@ -90,6 +90,7 @@ def test_reviewer_b_model_differs_from_reviewer_a_fallback():
 
 def test_a_failed_calibrate_or_loop_exits_green_with_a_skip_record(monkeypatch, tmp_path):
     monkeypatch.setattr(F, "STATUS", tmp_path / "status.json")
+    monkeypatch.setattr(F, "CAL", tmp_path / "free_calibration.json")
     monkeypatch.setattr(F, "calibrate", lambda: (_ for _ in ()).throw(RuntimeError("every Gemini key is at its limit")))
     monkeypatch.setattr(sys, "argv", ["free_review.py", "calibrate"])
     F.main()                                                # must not raise or exit non-zero
@@ -218,3 +219,18 @@ def test_a_skip_before_calibration_still_leaves_files_the_workflow_can_save(monk
     assert cal["bar"] is None
     with pytest.raises(SystemExit):
         F.bar_value("winners")           # an uncalibrated bar never lets a script pass
+
+
+def test_reviewer_b_moves_to_a_second_github_model_when_every_gemini_key_is_over_quota(monkeypatch):
+    F._MODELS.clear()
+    F._MODELS["pick"] = ("gemini-3.8-flash", ["gemini-3.8-pro"])
+    monkeypatch.setattr(F, "gemini", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("HTTP 429 quota")))
+    used = []
+
+    def fake_post(url, body, headers, tries=4):
+        used.append(body["model"])
+        return {"choices": [{"message": {"content": '{"overall": 7.9}'}}]}
+    monkeypatch.setattr(F, "_post", fake_post)
+    assert F.ask_b("p") == {"overall": 7.9}
+    assert used == [F.FALLBACK_B_GITHUB] and F.FALLBACK_B_GITHUB != F.os.environ.get("FREE_MODEL_A", "openai/gpt-4.1")
+    F._MODELS.clear()

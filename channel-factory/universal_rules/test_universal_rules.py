@@ -1,0 +1,78 @@
+"""Installed into every channel as tests/test_universal_rules.py by the channel factory. It fails the build when
+a universal rule is missing from the channel's code (owner 2027-01-02: "hard coded in the code itself ... so it
+never gets missed"). Do not edit in a channel: change it in the factory and re-run install_rules.py."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parent.parent
+RULES = REPO / "rules"
+sys.path.insert(0, str(RULES))
+import concepts  # noqa: E402
+import pipeline_guard as G  # noqa: E402
+
+WIRING = json.loads((RULES / "wiring.json").read_text())
+STEPS = [k for k in WIRING if not k.startswith("_")]
+
+
+@pytest.mark.parametrize("step", STEPS)
+def test_every_step_calls_its_guard(step):
+    w = WIRING[step]
+    f = REPO / w["file"]
+    assert f.exists(), f"{step}: {w['file']} is missing"
+    src = f.read_text()
+    for call in w["must_call"]:
+        assert call in src, f"{step}: {w['file']} must call {call} (universal rule, channel factory)"
+
+
+def test_the_guard_files_are_present():
+    for name in ("concepts.py", "dupes.py", "pipeline_guard.py", "free_models.py", "UNIVERSAL_RULES.md"):
+        assert (RULES / name).exists(), name
+
+
+def test_a_repeat_concept_is_blocked_before_any_review(monkeypatch):
+    monkeypatch.setattr(concepts, "taken", lambda exclude_stem="", online=True: [
+        {"where": "on the channel", "id": "v1", "stem": "", "title": "Why Rolex Makes Fewer Watches on Purpose",
+         "tags": ["rolex"]}])
+    with pytest.raises(G.Blocked):
+        G.before_review({"id": "new", "title": "Why Ferrari Limits Production on Purpose", "tags": ["ferrari"]})
+
+
+def test_nothing_passes_without_a_calibrated_bar(tmp_path):
+    with pytest.raises(G.Blocked):
+        G.pass_bar(tmp_path / "none.json")
+    (tmp_path / "cal.json").write_text('{"bar": null}')
+    with pytest.raises(G.Blocked):
+        G.pass_bar(tmp_path / "cal.json")
+    (tmp_path / "cal.json").write_text('{"bar": 7.2}')
+    assert G.pass_bar(tmp_path / "cal.json") == 7.2
+
+
+def test_a_held_or_low_script_never_posts(monkeypatch, tmp_path):
+    monkeypatch.setattr(concepts, "posted_duplicate", lambda *a, **k: None)
+    (tmp_path / "cal.json").write_text('{"bar": 7.2}')
+    with pytest.raises(G.Blocked):
+        G.may_post({"id": "a", "title": "t", "hold": "waiting"}, 9.0, tmp_path / "cal.json")
+    with pytest.raises(G.Blocked):
+        G.may_post({"id": "a", "title": "t"}, 7.0, tmp_path / "cal.json")
+    G.may_post({"id": "a", "title": "t"}, 7.3, tmp_path / "cal.json")
+
+
+def test_a_failing_job_stays_green_with_a_saved_reason(tmp_path):
+    def boom():
+        raise RuntimeError("HTTP 429 quota")
+    assert G.never_red(boom, tmp_path / "status.json") is None
+    st = json.loads((tmp_path / "status.json").read_text())
+    assert st["state"] == "skipped" and "429" in st["why"]
+
+
+def test_free_reviewers_clean_pasted_keys_and_pick_current_models(monkeypatch):
+    import free_models as M
+    monkeypatch.setenv("GEMINI_API_KEYS", '\ufeff"k1",\r\nk2')
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert M.gemini_keys() == ["k1", "k2"]
+    b, a = M.pick_gemini({"models": [{"name": "models/gemini-9.1-flash", "supportedGenerationMethods": ["generateContent"]},
+                                     {"name": "models/gemini-9.1-pro", "supportedGenerationMethods": ["generateContent"]}]})
+    assert b == "gemini-9.1-flash" and a == ["gemini-9.1-pro"]

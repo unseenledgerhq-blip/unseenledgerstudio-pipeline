@@ -23,7 +23,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get("CHANNEL_DATA_DIR") or Path(__file__).resolve().parent)
 sys.path.insert(0, str(ROOT))
 import dupes  # noqa: E402
 
