@@ -238,3 +238,9 @@ def test_sedan_squeeze_bottles_with_labels_and_dollar_tag_draw():
              {"id": "pt", "kind": "tag", "text": "$3.49", "drop_text": "$2.29", "x": 5.0, "y": 4.0, "z": 1.6, "size": 0.4}]
     _draw_iso(_sign_world([5.0, 4.0, 1.2], extra=props), [5.0, 4.0, 1.2],
               beats=[{"do": "drop", "id": "pt", "at": 0.0}])
+
+
+def test_folded_tops_draw_on_a_table():
+    props = [{"kind": "counter", "x": 4.0, "y": 3.0, "w": 1.5, "d": 1.0, "h": 0.8, "color": "white"},
+             {"kind": "tops", "x": 4.0, "y": 3.0, "w": 1.5, "d": 1.0, "z": 0.8, "n": 2, "colors": ["blue", "red"]}]
+    _draw_iso(_sign_world([5.0, 4.0, 1.2], extra=props), [5.0, 4.0, 1.2])
