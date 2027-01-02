@@ -5,7 +5,8 @@ Gate 1, the script (before any storyboard render): at least two independent revi
 TOPIC_RUBRIC 0-10. Pass: every reviewer overall >= PASS and every line >= ITEM_MIN. A missing line fails.
 A score counts only for the exact narration it was given (lines_hash): change a line and it is scored again.
 Gate 2, the video (after one low-res render of that exact script): the same, on VIDEO_RUBRIC, keyed by script_hash.
-What each line means: docs/RUBRIC.md. Scores live in ledger/gate_scores.json:
+What each line means: docs/RUBRIC.md. gates.audience(spec) adds code-only notes from real viewer data
+(ledger/learn.py: predicted score vs the channel median, lines like the ones viewers left on): advisory, no tokens. Scores live in ledger/gate_scores.json:
   {"topic": {"<script id>": {"lines_hash": ..., "date": ..., "reviewers": {"<name>": {"overall": 9, "items": {...}}}}},
    "video": {"<script_hash>": {"id": "<script id>", "date": ..., "reviewers": {...}}}}
 """
@@ -75,3 +76,12 @@ def topic(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
 
 def video(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
     return _passes((scores or load()).get("video", {}).get(script_hash(spec)), VIDEO_RUBRIC)
+
+
+def audience(spec: dict) -> list[str]:
+    """What real viewers did, for the final check and the reviewers (ledger/learn.py). Advisory; never raises."""
+    try:
+        import learn
+        return learn.audience_notes(spec)
+    except Exception:  # noqa: BLE001
+        return []

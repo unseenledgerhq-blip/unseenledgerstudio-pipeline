@@ -69,6 +69,8 @@ def order(stems: list[str]) -> list[str]:
         live = [s for s in stems if s not in aside] or stems
         first = [s for s in live if s in repl]
         rest = [s for s in live if s not in repl]
+        import learn                                     # retention learned from real viewers first (ledger/learn.py)
+        rest = learn.queue_order(rest)
         recent, out = rank.recent_types(), []
         while rest:
             nxt = rank.pick(rest, recent)

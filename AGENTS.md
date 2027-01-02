@@ -16,6 +16,13 @@ that counts: "a published video that passes all checks." Older notes and the rea
 3. Claude makes one final check (gate 1 and gate 2 in `ledger/gates.py`); then the hold comes off and the
    script posts at the noon slot (owner: "Yes, post as they pass").
 4. Render, gate, duplicate checks again (`next_script.py`, `shorts/upload_short.py`), upload, stats: all free.
+5. Learn (owner 2027-01-02: "learning from the past videos, identifying which video stopped where with views ...
+   continuously keep improving"): `ledger/learn.py` on the free "Analytics loop" workflow, 4 times a day. Views
+   over time and the day they stalled, retention curve, the second and script line where viewers left, subs per
+   video, YPP progress with an ETA (bars change 2027-02-01), trait lifts (views x % watched). Output in
+   `ledger/learned/`. It feeds back: `next_script.py` posts the script predicted to retain best first,
+   `free_review.py` puts the lessons in every reviewer prompt, `gates.audience()` gives the final check the
+   same notes. Upload records keep the render timeline so the drop line is exact.
 
 ## Working rules
 - Least Claude tokens, same quality (owner 2027-01-01, permanent): anything code or a free model can do runs on

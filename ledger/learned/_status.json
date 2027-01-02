@@ -1,0 +1,8 @@
+{
+ "at": "2026-12-31 19:30Z",
+ "state": "ok",
+ "parts": {
+  "videos": "ok: offline from uploads/_stats.json",
+  "analytics": "ok: saved curves only"
+ }
+}
