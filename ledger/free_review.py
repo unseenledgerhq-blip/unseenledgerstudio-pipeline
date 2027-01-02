@@ -346,8 +346,8 @@ def gemini(prompt: str, image: bytes | None, model: str, _retry_depth: int = 0) 
 
 # ---------- storyboard and the repo's own checks ----------
 
-def _run(args: list[str], timeout: int = 1200) -> subprocess.CompletedProcess:
-    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+def _run(args: list[str], timeout: int = 1200, cwd=None) -> subprocess.CompletedProcess:
+    return subprocess.run(args, cwd=cwd or ROOT, capture_output=True, text=True, timeout=timeout)
 
 
 def layout_check(path: Path) -> tuple[bool, str, float]:
@@ -840,7 +840,33 @@ def queue_scripts(n: int = 10) -> list[str]:
     return out[:n]
 
 
+_GIT_LOCK = threading.Lock()
+
+
+def save_progress(stem: str) -> None:
+    """Commit and push one finished topic's scores and script at once (on Actions), so a pass is visible and can
+    post while other topics in the same run are still working. Never raises."""
+    try:
+        with _GIT_LOCK:
+            top = ROOT.parent
+            for c in (["git", "add", "ledger/free_reviews", f"ledger/scripts/{stem}.json", "ledger/free_calibration.json"],
+                      ["git", "-c", "user.name=unseenledger-pipeline", "-c", "user.email=actions@github.com", "commit",
+                       "-q", "-m", f"Free review: {stem} scores [skip ci]"],
+                      ["git", "pull", "--rebase", "--autostash", "-q"], ["git", "push", "-q"]):
+                _run(c, timeout=120, cwd=top)
+    except Exception as e:                              # noqa: BLE001 - the end-of-run save still runs
+        print(f"::warning::could not save {stem} early: {e}", flush=True)
+
+
 def _one(stem: str, rounds: int, bar: float) -> dict:
+    try:
+        return _one_inner(stem, rounds, bar)
+    finally:
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            save_progress(stem)
+
+
+def _one_inner(stem: str, rounds: int, bar: float) -> dict:
     try:
         log = loop(stem, rounds, bar)
         g = log.get("gates") or {}

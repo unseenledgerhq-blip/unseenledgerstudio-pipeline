@@ -746,3 +746,21 @@ def test_topics_in_one_run_are_worked_at_the_same_time_not_one_after_another(mon
     monkeypatch.setattr(F, "loop", fake_loop)
     out = F.run(F.argparse.Namespace(mode="loop", script=",".join(stems), rounds=20, bar="winners"))
     assert sorted(out["passed"]) == stems and F.PARALLEL >= 4
+
+
+def test_each_topic_is_saved_and_pushed_the_moment_it_finishes(monkeypatch, tmp_path):
+    """Jan 2: a pass sat unseen until the slowest topic in the run finished. Save each one as it ends."""
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5}')
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    pushed = []
+    monkeypatch.setattr(F, "save_progress", lambda stem: pushed.append(stem))
+    monkeypatch.setattr(F, "loop", lambda stem, rounds, bar: {"id": stem, "best_low": 8.6,
+                                                                "gates": {"topic": True, "video": True}})
+    F.run(F.argparse.Namespace(mode="loop", script="ul001_a,ul002_b", rounds=20, bar="winners"))
+    assert sorted(pushed) == ["ul001_a", "ul002_b"]
+
+
+def test_saving_progress_never_raises(monkeypatch):
+    monkeypatch.setattr(F, "_run", lambda *a, **k: (_ for _ in ()).throw(OSError("git missing")))
+    F.save_progress("ul001_a")
