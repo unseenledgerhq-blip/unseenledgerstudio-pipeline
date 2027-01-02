@@ -1,13 +1,42 @@
 {
- "at": "2027-01-02T17:09:16Z",
+ "at": "2027-01-02T19:12:22Z",
  "state": "done",
  "why": "",
  "mode": "loop",
- "script": "ul036_price_ends_in_9",
+ "script": "ul036_price_ends_in_9,ul032_gas_station_store,ul033_airline_overbooking,ul034_aldi_cart_quarter,ul035_costco_few_items",
  "result": {
-  "id": "ul036_price_ends_in_9",
   "bar": 8.5,
-  "best_low": null
+  "scripts": [
+   {
+    "id": "ul036_price_ends_in_9",
+    "best_low": null,
+    "topic": true,
+    "video": false,
+    "why": "HTTP 200 reviewer A unavailable: GitHub Models: HTTP 200 models.github.ai HTTP 200 sent no JSON: 'OK\\r\\n' | gemini-2.5-pro: HTTP "
+   },
+   {
+    "id": "ul032_gas_station_store",
+    "best_low": 8.3,
+    "parked": true
+   },
+   {
+    "id": "ul033_airline_overbooking",
+    "best_low": 8.5,
+    "topic": false,
+    "video": false,
+    "why": "HTTP 200 reviewer A unavailable: GitHub Models: HTTP 200 models.github.ai HTTP 200 sent no JSON: 'OK\\r\\n' | gemini-2.5-pro: HTTP "
+   },
+   {
+    "id": "ul034_aldi_cart_quarter",
+    "best_low": 8.4,
+    "parked": true
+   },
+   {
+    "id": "ul035_costco_few_items",
+    "skipped": "Duplicate: ul035_costco_few_items repeats queued script ul020_trader_joes (\"How Trader Joe's Wins With Fewer Products #traderjoes #business\"): same idea (few_products)"
+   }
+  ],
+  "passed": []
  },
  "models": {
   "a_first": "openai/gpt-4.1",
@@ -90,5 +119,5 @@
    "gemini-2.5-flash-native-audio-latest"
   ]
  },
- "a_used": "gemini-3.7-flash"
+ "a_used": "gemini-2.5-pro"
 }

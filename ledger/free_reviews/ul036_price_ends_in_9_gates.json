@@ -5,20 +5,7 @@
  "gates": {
   "topic": true,
   "video": false,
-  "video_why": "free-a: under 5.4 on acting_motion 5.0",
-  "video_scores": [
-   6.27,
-   6.2
-  ],
-  "video_bar": 6.17,
-  "video_fixes": [
-   "Increase character movement and expressive actions to avoid repetitive idle poses.",
-   "Add selective camera zooms to highlight specific tables and break visual monotony.",
-   "Enhance visual cues showing customer thought processes when perceiving the markdown.",
-   "Incorporate subtle camera shifts or close-ups to break the static isometric angle.",
-   "Enhance character movement and expressive customer reactions during the test.",
-   "Refine the final frame visual to transition seamlessly back into the hook."
-  ]
+  "why": "HTTP 200 reviewer A unavailable: GitHub Models: HTTP 200 models.github.ai HTTP 200 sent no JSON: 'OK\\r\\n' | gemini-2.5-pro: HTTP "
  },
  "best_low": null
 }

@@ -1,0 +1,31 @@
+{
+ "id": "ul033_airline_overbooking",
+ "bar": 8.5,
+ "rounds": [
+  {
+   "round": 1,
+   "a": 8.9,
+   "b": 8.5,
+   "words": 83,
+   "lines": [
+    "Why do airlines sell more tickets than seats?",
+    "Every flight, some ticket holders never show up.",
+    "Airlines know how many skip each route.",
+    "An empty seat earns nothing once the door closes.",
+    "So they sell about that many extra tickets.",
+    "If everyone shows, they pay a volunteer to fly later.",
+    "Empty seats cost them every flight. Payouts almost never happen.",
+    "In 2024, only 3 in 1,000 US flyers gave up or lost a seat.",
+    "So miss your flight, and your seat still flies."
+   ],
+   "seconds": 32.17,
+   "result": "reached the bar: gates next, then the Claude check"
+  }
+ ],
+ "gates": {
+  "topic": false,
+  "video": false,
+  "why": "HTTP 200 reviewer A unavailable: GitHub Models: HTTP 200 models.github.ai HTTP 200 sent no JSON: 'OK\\r\\n' | gemini-2.5-pro: HTTP "
+ },
+ "best_low": 8.5
+}

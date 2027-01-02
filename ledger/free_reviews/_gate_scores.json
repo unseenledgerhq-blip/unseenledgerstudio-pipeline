@@ -41,6 +41,48 @@
      }
     }
    }
+  },
+  "ul033_airline_overbooking": {
+   "lines_hash": "36faf2e591eb9b65",
+   "date": "2027-01-02",
+   "rubric": "v3-ledger",
+   "note": "free reviewers {'a': 'gemini-3.7-flash', 'b': 'gemini-3.8-flash'}; cold_open from the blind free reviewer",
+   "reviewers": {
+    "free-a": {
+     "overall": 8.9,
+     "items": {
+      "topic_potential": 9.2,
+      "hook": 8.9,
+      "what": 9.1,
+      "number": 8.7,
+      "how": 9.0,
+      "interesting": 8.6,
+      "clarity": 9.1,
+      "dialogue": 8.6,
+      "payoff_loop": 8.8,
+      "storyboard": 8.5,
+      "place": 9.2,
+      "cold_open": 8.8
+     }
+    },
+    "free-b": {
+     "overall": 8.5,
+     "items": {
+      "topic_potential": 8.8,
+      "hook": 8.5,
+      "what": 8.7,
+      "number": 8.6,
+      "how": 8.5,
+      "interesting": 8.6,
+      "clarity": 9.0,
+      "dialogue": 8.3,
+      "payoff_loop": 8.1,
+      "storyboard": 8.4,
+      "place": 8.8,
+      "cold_open": 8.8
+     }
+    }
+   }
   }
  },
  "video": {

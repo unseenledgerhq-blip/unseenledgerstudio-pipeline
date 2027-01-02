@@ -1,0 +1,29 @@
+{
+ "id": "ul034_aldi_cart_quarter",
+ "bar": 8.5,
+ "rounds": [
+  {
+   "round": 1,
+   "a": 8.4,
+   "b": 8.5,
+   "words": 76,
+   "lines": [
+    "Why does Aldi make you pay a quarter for a cart?",
+    "It sounds like a cheap trick.",
+    "But the quarter comes back when you return the cart.",
+    "So shoppers walk the cart back themselves.",
+    "That means Aldi never pays staff to collect carts.",
+    "That quarter turns you into Aldi's unpaid cart crew.",
+    "Nearly 2,000 US stores, and not one needs a cart crew.",
+    "So the quarter you get back is part of why prices stay low."
+   ],
+   "seconds": 30.44,
+   "rewrite": "kept the last script: \u001b[0;93m2027-01-02 17:33:46.180427719 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at \"/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171\" because filename \"5620e0c7-8062-4dce-aeb7-520c7ef76171\" did not mat"
+  },
+  {
+   "round": 2,
+   "result": "stopped: could not score this round (HTTP 200 reviewer A unavailable: GitHub Models: HTTP 200 models.github.ai HTTP 200 sent no JSON: 'OK\\r\\n' | gemini-2.5-pro: HTTP )"
+  }
+ ],
+ "best_low": 8.4
+}
