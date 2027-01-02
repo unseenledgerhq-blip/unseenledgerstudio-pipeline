@@ -26,26 +26,30 @@
   "date": "2027-01-02",
   "winners": {
    "ul001_costco_hot_dog": {
-    "a": 6.53,
-    "b": 7.33,
-    "low": 6.53,
-    "item_low": 6.1
+    "a": 6.4,
+    "b": 7.4,
+    "low": 6.4,
+    "item_low": 5.67
    },
    "ul017_ikea_maze": {
-    "a": 6.07,
-    "b": 6.83,
-    "low": 6.07,
-    "item_low": 5.47
+    "a": 6.17,
+    "b": 6.97,
+    "low": 6.17,
+    "item_low": 5.4
    },
    "ul019_planet_fitness": {
-    "a": 6.33,
-    "b": 7.8,
-    "low": 6.33,
-    "item_low": 5.47
+    "a": 6.43,
+    "b": 6.4,
+    "low": 6.4,
+    "item_low": 5.83
    }
   },
-  "bar": 6.07,
-  "item_min": 5.47,
-  "samples": 3
+  "bar": 6.17,
+  "item_min": 5.4,
+  "samples": 3,
+  "models": {
+   "a": "gemini-3.7-flash",
+   "b": "gemini-3.8-flash"
+  }
  }
 }

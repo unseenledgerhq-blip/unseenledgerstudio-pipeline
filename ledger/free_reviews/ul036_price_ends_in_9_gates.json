@@ -5,19 +5,19 @@
  "gates": {
   "topic": true,
   "video": false,
-  "video_why": "free-a: under 5.47 on acting_motion 5.0",
+  "video_why": "free-a: under 5.4 on acting_motion 5.0",
   "video_scores": [
-   6.13,
-   7.87
+   6.27,
+   6.2
   ],
-  "video_bar": 6.07,
+  "video_bar": 6.17,
   "video_fixes": [
-   "Increase character movement and expressive customer reactions instead of static poses.",
-   "Introduce selective camera framing or scale shifts to punctuate key data points.",
-   "Strengthen visual continuity between the final frame and the opening hook to seamless loop.",
-   "Increase character animation and expressive gestures to visually dramatize purchasing choices.",
-   "Add subtle camera emphasis or zooms onto the winning table to vary the rigid perspective.",
-   "Make the initial frame hook more dynamic with immediate shopper reaction rather than static text."
+   "Increase character movement and expressive actions to avoid repetitive idle poses.",
+   "Add selective camera zooms to highlight specific tables and break visual monotony.",
+   "Enhance visual cues showing customer thought processes when perceiving the markdown.",
+   "Incorporate subtle camera shifts or close-ups to break the static isometric angle.",
+   "Enhance character movement and expressive customer reactions during the test.",
+   "Refine the final frame visual to transition seamlessly back into the hook."
   ]
  },
  "best_low": null
