@@ -109,13 +109,20 @@ def parse_json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
+def clean_secret(v: str) -> str:
+    """A key pasted from a Windows .env file: drop a byte-order mark, quotes, spaces, CR and a NAME= prefix."""
+    v = str(v or "").replace("\ufeff", "").strip().strip("[]").strip().strip('"').strip("'").strip()
+    return v.split("=", 1)[1].strip().strip('"').strip("'") if re.match(r"^[A-Z_]+=", v) else v
+
+
 def models_token() -> str:
     """GH_MODELS_TOKEN (a PAT with models access, in ALL_SECRETS or env) first; else the run's GITHUB_TOKEN."""
     try:
         allsec = json.loads(os.environ.get("ALL_SECRETS") or "{}")
     except ValueError:
         allsec = {}
-    return allsec.get("GH_MODELS_TOKEN") or os.environ.get("GH_MODELS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
+    return clean_secret(allsec.get("GH_MODELS_TOKEN") or os.environ.get("GH_MODELS_TOKEN")
+                        or os.environ.get("GITHUB_TOKEN", ""))
 
 
 def reviewer_a_used() -> str:
@@ -152,7 +159,7 @@ def gemini_keys() -> list[str]:
     """GEMINI_API_KEYS (comma, space or newline separated) first, then GEMINI_API_KEY; duplicates dropped."""
     raw = re.split(r"[\s,;]+", os.environ.get("GEMINI_API_KEYS", "")) + [os.environ.get("GEMINI_API_KEY", "")]
     out: list[str] = []
-    for k in (x.strip() for x in raw):
+    for k in (clean_secret(x) for x in raw):
         if k and k not in out:
             out.append(k)
     return out

@@ -4,6 +4,22 @@ These rules come from the owner's own words (Nov 29 - Dec 30, 2026). Every chann
 them by default. Gus Asks Why and Unseen Ledger already follow them. Change them here, then re-run
 `universal_rules/install_rules.py` on each channel repo.
 
+## 0. Permanent rules added 2027-01-02 (owner's words)
+- No duplicate concepts, on any channel: "Any channel, you have to check all the existing videos. Make sure you're
+  not posting duplicate ones." `concepts.py` (with `dupes.py`) gives every script and every channel video concept
+  keys (company, idea, words) and refuses a repeat idea in plain code, no model tokens ("All this should be
+  embedded in code logic"). It runs first, before any review round or debate ("When you start the multi-agent
+  debate, you already know what is duplicating"), again before render and before upload, and the list of told
+  ideas goes into every reviewer's and writer's prompt. Inputs: every upload from the YouTube API
+  (uploads/_channel_videos.json, with descriptions), the channel's public feed, and every queued script.
+- Test-driven, never red: "I hate seeing failed pipelines, failures, missed logic." Write the failing test first,
+  then the code. Every external call (free model quotas, YouTube API, feeds) has retries, a fallback and a clear
+  skip state saved to a file, and the job stays green; the failure paths have tests too.
+- Least Claude tokens, same quality: "always hunt for token saving opportunities." Anything code or a free model
+  can do (checks, duplicate check, storyboards, review rounds, rewrites, voice pace, layout, data pulls) runs on
+  free GitHub Actions; Claude only makes the final judgment call. Up to 20 free rounds per topic.
+- The only outcome that counts: "a published video that passes all checks."
+
 ## 1. How work is done
 - Hands-off: no creative or review work from the owner; he only approves now and then.
 - Multi-agent: independent reviewers debate and score every stage; a director-minded reviewer checks the story.

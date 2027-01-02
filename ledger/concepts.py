@@ -17,6 +17,7 @@ concepts goes into the reviewers' prompt so they reject repeats too.
 Taken = every queued script, every upload record, and every video on the channel: uploads/_channel_videos.json
 (the full list each upload run saves from the YouTube API) plus the channel's public feed when it can be read."""
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import dupes  # noqa: E402
 
-CHANNEL_ID = "UCsJYxGl5d6YRER1oVWX4DCg"
+CHANNEL_ID = os.environ.get("YT_CHANNEL_ID", "UCsJYxGl5d6YRER1oVWX4DCg")   # Unseen Ledger Studio
 WORDS_ANY = 0.40
 WORDS_SAME_COMPANY = 0.25
 
@@ -134,6 +135,8 @@ def same_concept(a: dict, b: dict) -> str:
 
 def feed_videos(channel_id: str = CHANNEL_ID, timeout: int = 20) -> list[dict]:
     """The channel's public feed (latest 15, with descriptions). Free, no key. [] when it can't be read."""
+    if not channel_id:
+        return []
     try:
         with urllib.request.urlopen(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}",
                                     timeout=timeout) as r:

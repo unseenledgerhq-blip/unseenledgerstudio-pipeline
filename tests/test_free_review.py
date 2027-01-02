@@ -119,3 +119,12 @@ def test_reviewer_prompts_carry_the_list_of_told_concepts(monkeypatch):
     monkeypatch.setattr(F, "told_list", lambda stem="": "- Why Rolex Makes Fewer Watches [posted; idea: scarcity]")
     F.review({"id": "x", "title": "t", "scenes": []}, b"")
     assert all("Why Rolex Makes Fewer Watches" in p and "already told" in p for p in seen)
+
+
+def test_keys_pasted_from_a_windows_env_file_are_cleaned(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEYS", '\ufeff"k1",\r\nk2 ')
+    monkeypatch.setenv("GEMINI_API_KEY", "GEMINI_API_KEY=k3")
+    assert F.gemini_keys() == ["k1", "k2", "k3"]
+    monkeypatch.setenv("GITHUB_TOKEN", "\ufefftok\r\n")
+    monkeypatch.delenv("ALL_SECRETS", raising=False)
+    assert F.models_token() == "tok"

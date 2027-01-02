@@ -1,15 +1,35 @@
 # Unseen Ledger: rules for any AI or person working in this repo
 
-Owner: Vijay. He does no creative or review work; the pipeline must decide, check and fix itself.
-Least Claude credits: everything that repeats (render, upload, stats, ranking) runs free on GitHub Actions with no
-Claude. Claude only for judgment (new scripts, weekly review). Never edit `.github/workflows/` (owner rule).
-Every workflow run posts a public Short: there is no test mode, so test with local renders, never extra runs.
-Merges that only change scripts or code use `[skip ci]` in the commit title unless a post is wanted.
+Owner: Vijay. He does no creative or review work; the pipeline decides, checks and fixes itself. The only outcome
+that counts: "a published video that passes all checks." Older notes and the reasons behind past changes are in
+`docs/HISTORY.md`; this file holds only the current rules and flow.
+
+## Current flow (2027-01-02)
+1. Topic: a new idea only. `ledger/concepts.py` (plain code, no tokens) refuses any concept already told on the
+   channel (every upload from the YouTube API and the public feed, every queued script): same idea with a new
+   brand, same brand with the same words, or the same title topic. It runs first, before any round.
+2. Script and storyboard (below), then rounds on free GitHub Actions: `ledger/free_review.py` via the
+   "Free review loop" workflow. Two free reviewers (GitHub Models gpt-4.1, else Gemini 2.5 Pro; and Gemini 2.5
+   Flash, 6 keys rotated) score the storyboard sheet; a free rewrite applies their fixes; format2, flow and the
+   layout check run on each rewrite; up to 20 rounds, stop after 3 with no rise. The told-ideas list is in every
+   prompt. Pass mark: the calibrated bar in `ledger/free_calibration.json` (the weakest posted winner's score).
+3. Claude makes one final check (gate 1 and gate 2 in `ledger/gates.py`); then the hold comes off and the
+   script posts at the noon slot (owner: "Yes, post as they pass").
+4. Render, gate, duplicate checks again (`next_script.py`, `shorts/upload_short.py`), upload, stats: all free.
+
+## Working rules
+- Least Claude tokens, same quality (owner 2027-01-01, permanent): anything code or a free model can do runs on
+  free GitHub Actions; Claude only for the final judgment. Never edit `.github/workflows/`: workflow templates
+  live in `ledger/workflows/` and the owner account commits them.
+- Test-driven, never red (owner 2027-01-02: "I hate seeing failed pipelines, failures, missed logic"): write the
+  failing test first, then the code. Every external call has retries, a fallback and a saved skip state
+  (`ledger/free_reviews/_status.json`); a job never ends red on a quota or an outage.
+- A push to main touching `ledger/scripts/**` without `[skip ci]` starts a run that posts a public Short: there is
+  no test mode. Merges that only change scripts or code use `[skip ci]` unless a post is wanted.
+- A script with `"hold"` never posts.
 
 ## Format v2 (2026-12-30) - the only format that may post
 Gate: `ledger/format2.py` (next_script.py skips anything that fails; gate.py re-checks the render).
-Why: Shorts 1-13 (45-50 s, spoken brand line at 9 s, dark frame with one emoji, company-accounts angle) got
-3-248 views. Near-1M Shorts in the niche (see docs/V2_STUDY.md) do the opposite.
 1. Topic: the viewer's own question about a place or thing they know ("Why is IKEA built like a maze?",
    "Why is Planet Fitness so cheap?"), answered by the money reason. Not a company's accounts ("X is secretly
    a landlord", 10-K stamps): those angles get 10+ AI clones a day at under 100 views.
@@ -28,7 +48,7 @@ Why: Shorts 1-13 (45-50 s, spoken brand line at 9 s, dark frame with one emoji, 
 7. Title = the question, 50 characters or fewer, one emoji, no hashtags (they go in the description by code).
 8. Rule 23: every on-screen text is said in its own scene; no visual before its word. Facts only from the
    script's sources; never invent figures.
-9. No duplicate topics (posted or queued): `ledger/dupes.py`. No background music; sound effects only (footsteps,
+9. No duplicate concepts (posted, on the channel or queued): `ledger/concepts.py` and `ledger/dupes.py`. No background music; sound effects only (footsteps,
    pops, coin clinks, a thunk on the number); no swoosh/whoosh sounds.
 10. Measure: `ledger/stats.py` logs views, % watched, engaged views (stay rate = engaged/views) and the retention
     curve at 10% steps for the newest Shorts. Judge v2 by stay rate and % watched, not by views on day 1.
@@ -46,7 +66,7 @@ it, so you reduce the number of reruns."
 5. A Short posts only when both gates in `ledger/gates.py` pass (below) or the owner says so (`"owner_ok": true`).
    A script the owner rejected carries `"hold"` and never posts until it is rewritten and the hold is removed.
 6. Never delete a Short people are watching: `shorts/upload_short.py` keeps any video at 100+ views when
-   replacing or cleaning up (the Costco Short was lost this way). `ledger/stats.py` keeps the analytics of
+   replacing or cleaning up. `ledger/stats.py` keeps the analytics of
    videos no longer on the channel under `gone_videos`.
 
 ## Shared with Gus Asks Why: the story flow and the two gates (owner 2026-12-30)
