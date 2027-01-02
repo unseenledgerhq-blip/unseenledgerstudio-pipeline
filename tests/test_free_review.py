@@ -128,3 +128,48 @@ def test_keys_pasted_from_a_windows_env_file_are_cleaned(monkeypatch):
     monkeypatch.setenv("GITHUB_TOKEN", "\ufefftok\r\n")
     monkeypatch.delenv("ALL_SECRETS", raising=False)
     assert F.models_token() == "tok"
+
+
+# ---- Gemini model names change; pick what the API lists today (run 53235934916: gemini-2.0-flash retired) ----
+
+_LIST = {"models": [
+    {"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent"]},
+    {"name": "models/gemini-3.8-flash", "supportedGenerationMethods": ["generateContent", "countTokens"]},
+    {"name": "models/gemini-3.8-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+    {"name": "models/gemini-3.8-pro", "supportedGenerationMethods": ["generateContent"]},
+    {"name": "models/gemini-3.9-pro-preview", "supportedGenerationMethods": ["generateContent"]},
+    {"name": "models/gemini-3.8-flash-tts", "supportedGenerationMethods": ["generateContent"]},
+    {"name": "models/text-embedding-9", "supportedGenerationMethods": ["embedContent"]}]}
+
+
+def test_pick_gemini_takes_the_newest_stable_flash_for_b_and_a_pro_for_a():
+    b, a = F.pick_gemini(_LIST)
+    assert b == "gemini-3.8-flash"
+    assert a[0] == "gemini-3.8-pro" and "gemini-3.9-pro-preview" in a and b not in a
+
+
+def test_a_retired_model_reply_names_its_replacement():
+    msg = 'HTTP 404: {"error": {"message": "This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest"}}'
+    assert F.replacement_model(msg) == "gemini-3.8-flash"
+
+
+def test_gemini_moves_to_the_named_replacement_when_a_model_is_retired(monkeypatch):
+    seen = []
+
+    def fake_post(url, body, headers, tries=4):
+        seen.append(url)
+        if "gemini-old" in url:
+            raise RuntimeError('generativelanguage.googleapis.com HTTP 404: no longer available. Please update your '
+                               'code to use models/gemini-new for the latest')
+        return {"candidates": [{"content": {"parts": [{"text": '{"overall": 8}'}]}}]}
+    monkeypatch.setattr(F, "_post", fake_post)
+    monkeypatch.setenv("GEMINI_API_KEYS", "k1")
+    assert F.gemini("p", None, "gemini-old") == {"overall": 8}
+    assert "gemini-new" in seen[-1]
+
+
+def test_model_list_failure_falls_back_to_fixed_names(monkeypatch):
+    monkeypatch.setattr(F, "_get", lambda url, headers: (_ for _ in ()).throw(RuntimeError("down")))
+    F._MODELS.clear()
+    b, a = F.gemini_models()
+    assert b and a and b not in a
