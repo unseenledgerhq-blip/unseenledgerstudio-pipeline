@@ -28,7 +28,8 @@ def test_every_step_calls_its_guard(step):
 
 
 def test_the_guard_files_are_present():
-    for name in ("concepts.py", "dupes.py", "pipeline_guard.py", "free_models.py", "learn.py", "UNIVERSAL_RULES.md"):
+    for name in ("concepts.py", "dupes.py", "pipeline_guard.py", "free_models.py", "learn.py", "UNIVERSAL_RULES.md",
+                 "reserve.py", "reserve_ops.py"):
         assert (RULES / name).exists(), name
 
 
@@ -76,3 +77,13 @@ def test_free_reviewers_clean_pasted_keys_and_pick_current_models(monkeypatch):
     b, a = M.pick_gemini({"models": [{"name": "models/gemini-9.1-flash", "supportedGenerationMethods": ["generateContent"]},
                                      {"name": "models/gemini-9.1-pro", "supportedGenerationMethods": ["generateContent"]}]})
     assert b == "gemini-9.1-flash" and a == ["gemini-9.1-pro"]
+
+
+def test_every_channel_posts_two_a_day_from_a_reserve_of_four():
+    """Owner 2027-01-02: "Any day 2 shorts gets posted for all channels no exceptions"; "Make it 4 in reserve"."""
+    import reserve
+    assert reserve.RESERVE >= 4, "the reserve must hold at least 4 Shorts"
+    assert len(reserve.SLOTS_ET) >= 2, "every channel posts at least 2 Shorts a day"
+    assert reserve.LEAD_H >= 3, "a Short is uploaded private at least a few hours before its slot"
+    tpl = REPO / "workflow_templates" / "reserve.yml"
+    assert tpl.exists() and "cron" in tpl.read_text(), "the reserve workflow template is missing"

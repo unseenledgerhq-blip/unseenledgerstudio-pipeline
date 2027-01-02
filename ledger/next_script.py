@@ -90,12 +90,23 @@ if want:
     if want in scripts:
         print(want)
 else:
+    import datetime as _dt
+    import reserve                                       # the ready reserve first (ledger/reserve.py, 2027-01-02)
+    try:
+        nxt_r = reserve.plan(_dt.datetime.now(_dt.timezone.utc))
+    except Exception as e:                               # noqa: BLE001 - never block the day's Short
+        nxt_r = {}
+        print(f"reserve plan skipped: {e}", file=sys.stderr)
+    if nxt_r:
+        print(nxt_r["id"])
+        sys.exit(0)
     for stem in order([st for st in scripts if pending(st)]):
         if not repeats(scripts[stem]):
             try:   # the planned voice (ledger/experiments.py) becomes this Short's narrator
                 nxt = json.loads((root / "uploads" / "_experiment_next.json").read_text())
                 s = json.loads(scripts[stem].read_text())
-                if nxt.get("voice") and (s.get("narrator") or {}).get("voice") != nxt["voice"]:
+                import gates                             # a voice change would void a passed gate 2 (script hash)
+                if nxt.get("voice") and not gates.video(s)[0] and (s.get("narrator") or {}).get("voice") != nxt["voice"]:
                     s["narrator"] = dict(s.get("narrator") or {}, tts="kokoro", voice=nxt["voice"])
                     scripts[stem].write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n")
             except (OSError, ValueError):

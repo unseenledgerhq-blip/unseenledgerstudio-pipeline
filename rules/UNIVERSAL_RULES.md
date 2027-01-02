@@ -21,6 +21,8 @@ them by default. Gus Asks Why and Unseen Ledger already follow them. Change them
 - Same judges for the video and its bar: a free reviewer keeps the model it first answered from in a run, the
   calibrated bar records which models read the winners, and a bar read by other models is read again in the same
   run before any video is held to it (free_models.reviewer_models; Jan 2 fix after reviewer A changed models).
+- Two a day from a reserve of four: "Any day 2 shorts gets posted for all channels no exceptions"; "Make it 4 in
+  reserve. All queues fill up at 4." Shorts are uploaded private with their slot set hours ahead (rules/reserve.py).
 - The only outcome that counts: "a published video that passes all checks."
 - No time limit (owner 2027-01-02): "There is no time limit. The only thing is you have to win. You have to get
   maximum views and keep the audience hooked." No word or length cap in any gate; only YouTube's own limit for a

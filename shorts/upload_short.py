@@ -93,8 +93,14 @@ def publish_time(record_dir: str, channel: str, now=None, script_id: str = ""):
     sp = Path(record_dir) / "scripts" / f"{script_id}.json"
     if script_id and sp.exists():
         try:
-            if json.loads(sp.read_text()).get("publish") == "now":   # owner 2027-01-02: "I need to post now"
+            sd = json.loads(sp.read_text())
+            if sd.get("publish") == "now":                # owner 2027-01-02: "I need to post now"
                 return None
+            if re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:00Z", str(sd.get("slot", ""))):   # ledger/reserve.py
+                import datetime as dt
+                at = dt.datetime.strptime(sd["slot"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+                return sd["slot"] if at - (now or dt.datetime.now(dt.timezone.utc)) >= dt.timedelta(minutes=15) \
+                    else None
         except ValueError:
             pass
     f = Path(record_dir) / "channel.json"

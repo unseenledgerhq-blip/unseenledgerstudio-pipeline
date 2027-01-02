@@ -717,3 +717,16 @@ def test_queue_picks_held_scripts_that_have_not_passed_or_posted(monkeypatch, tm
     (tmp_path / "uploads" / "ul004_d.json").write_text('{"video_id": "x"}')
     monkeypatch.setattr(F, "ROOT", tmp_path)
     assert F.queue_scripts(5) == ["ul002_b", "ul003_c"]
+
+
+def test_a_script_that_misses_gate_one_after_its_rounds_is_parked_and_left_out_of_the_queue(monkeypatch, tmp_path):
+    sd = tmp_path / "scripts"
+    sd.mkdir()
+    (tmp_path / "uploads").mkdir()
+    for s in ("ul001_a", "ul002_b"):
+        (sd / f"{s}.json").write_text(F.json.dumps({"id": s, "hold": "new"}))
+    monkeypatch.setattr(F, "ROOT", tmp_path)
+    monkeypatch.setattr(F, "LOG", tmp_path / "fr")
+    monkeypatch.setattr(F, "loop", lambda stem, rounds, bar: {"id": stem, "best_low": 7.9, "rounds": [1] * 20})
+    r = F._one("ul001_a", 20, 8.5)
+    assert r["parked"] and F.queue_scripts() == ["ul002_b"]
