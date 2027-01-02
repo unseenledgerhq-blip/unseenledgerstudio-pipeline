@@ -1,0 +1,47 @@
+{
+ "topic": {
+  "ul036_price_ends_in_9": {
+   "lines_hash": "acab357219b6138f",
+   "date": "2027-01-02",
+   "rubric": "v3-ledger",
+   "note": "free reviewers {'a': 'gemini-3.7-flash', 'b': 'gemini-3.8-flash'}; cold_open from the blind free reviewer",
+   "reviewers": {
+    "free-a": {
+     "overall": 8.6,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.6,
+      "what": 8.7,
+      "number": 7.5,
+      "how": 8.8,
+      "interesting": 8.9,
+      "clarity": 9.1,
+      "dialogue": 9.0,
+      "payoff_loop": 8.4,
+      "storyboard": 8.0,
+      "place": 8.2,
+      "cold_open": 9.0
+     }
+    },
+    "free-b": {
+     "overall": 8.5,
+     "items": {
+      "topic_potential": 9.2,
+      "hook": 8.8,
+      "what": 8.6,
+      "number": 8.4,
+      "how": 8.0,
+      "interesting": 8.6,
+      "clarity": 9.0,
+      "dialogue": 8.5,
+      "payoff_loop": 8.1,
+      "storyboard": 8.3,
+      "place": 8.4,
+      "cold_open": 9.0
+     }
+    }
+   }
+  }
+ },
+ "video": {}
+}
