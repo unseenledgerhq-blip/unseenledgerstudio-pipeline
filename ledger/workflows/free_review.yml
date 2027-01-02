@@ -1,0 +1,65 @@
+name: Free review loop (no Claude tokens)
+# Rounds of storyboard, two free reviewers and a free rewrite (ledger/free_review.py). Scripts keep their "hold",
+# so nothing here posts. The owner's account commits this file (copied from ledger/workflows/free_review.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "calibrate (score the 3 posted Shorts) or loop (improve one held script)"
+        default: loop
+      script:
+        description: script id for loop, e.g. ul036_price_ends_in_9
+        default: ""
+      rounds:
+        description: most rounds (up to 20)
+        default: "20"
+      bar:
+        description: "winners (the weakest posted Short's free score) or a number such as 8"
+        default: winners
+permissions:
+  contents: write
+  models: read
+concurrency: free-review
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1
+      - name: Install free tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install -q pycairo cairosvg kokoro-onnx soundfile numpy pillow
+      - name: Free review
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          SCRIPT: ${{ inputs.script }}
+          ROUNDS: ${{ inputs.rounds }}
+          BAR: ${{ inputs.bar }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Add the GEMINI_API_KEY secret first"; exit 1; fi
+          case "$MODE" in calibrate|loop) ;; *) echo "::error::mode must be calibrate or loop"; exit 1;; esac
+          python ledger/free_review.py "$MODE" "$SCRIPT" --rounds "$ROUNDS" --bar "$BAR"
+      - name: Keep the storyboards
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: free-review
+          path: renders/free_review/*.jpg
+      - name: Save scores and the best script
+        if: always()
+        run: |
+          git config user.name "unseenledger-pipeline"
+          git config user.email "actions@github.com"
+          git add ledger/free_calibration.json ledger/free_reviews ledger/scripts 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Free review: scores and best script [skip ci]"
+          git pull --rebase -q || true
+          git push || true
