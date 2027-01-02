@@ -5,19 +5,19 @@
  "gates": {
   "topic": true,
   "video": false,
-  "video_why": "free-a: under 5.47 on acting_motion 4.57, title_frame0 5.3",
+  "video_why": "free-a: under 5.47 on acting_motion 5.07",
   "video_scores": [
-   6.03,
-   8.1
+   6.3,
+   8.4
   ],
   "video_bar": 6.07,
   "video_fixes": [
-   "Animate character interactions and purchasing gestures rather than idle standing.",
-   "Make the opening frame more arresting with contrasting focal elements.",
-   "Introduce subtle zooms on key price tags and coin stacks to emphasize data.",
-   "Make the characters act out the price comparison more distinctly across the tables in frames 7-12.",
-   "Ensure the seamless loop back to the title frame at the very end to boost retention.",
-   "Add more visual emphasis on the price tag transition ($50 crossed out to $49) in the early frames."
+   "Increase character animation with dynamic gestures or walking rather than static postures.",
+   "Introduce subtle punch-ins on key data points to vary visual perspective across the 30 seconds.",
+   "Improve text contrast on lower on-screen captions against the floor plane.",
+   "Animate character movements more dynamically so shoppers physically react or interact with the price tags.",
+   "Incorporate subtle camera reframing or zooms between major script beats to maintain visual engagement across 30 seconds.",
+   "Make character animations more active, like shoppers physically picking up clothes or shrugging when looking at price tags."
   ]
  },
  "best_low": null
