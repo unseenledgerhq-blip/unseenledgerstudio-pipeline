@@ -48,7 +48,7 @@ Gate: `ledger/format2.py` (next_script.py skips anything that fails; gate.py re-
    exactly what is said when it is said (walk, jog, pick, look back, shrug, crowds arriving and leaving, coins
    flowing to the till). The world keeps building; nothing resets. Steady camera: eased glides only, never
    shake, zoom punch or flash.
-5. 45-80 spoken words, 32 s max rendered. One checked number on screen when said. No spoken brand line and no
+5. 45-85 spoken words, 35 s max rendered (owner 2027-01-02: "why do hard on 32"; was 32 s). One checked number on screen when said. No spoken brand line and no
    "Follow" line: a small UNSEEN LEDGER corner logo is on every frame.
 6. Last line answers and loops: "That's why IKEA is built like a maze." while the camera glides back to the
    first shot, so the replay is seamless.
