@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 05:52Z",
+ "updated": "2027-01-02 11:43Z",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
  "subscribers": 5,
  "videos": {
@@ -24,7 +24,7 @@
    "published": "2026-12-31",
    "privacy": "public",
    "duration_s": 26.0,
-   "views": 1266,
+   "views": 1282,
    "likes": 9,
    "comments": 0,
    "script": "ul017_ikea_maze",
@@ -33,14 +33,14 @@
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 6.7242
+   "score": 6.7665
   },
   "MBwWE9cMImo": {
    "title": "Why Is Costco's Hot Dog Still $1.50?",
    "published": "2026-12-31",
    "privacy": "public",
    "duration_s": 31.0,
-   "views": 731,
+   "views": 751,
    "likes": 10,
    "comments": 0,
    "script": "ul001_costco_hot_dog",
@@ -49,7 +49,7 @@
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 5.1095
+   "score": 5.1789
   },
   "wLGRvbGHhpk": {
    "title": "How Is Planet Fitness So Cheap?",
