@@ -199,3 +199,22 @@ def test_the_model_pick_is_logged_for_the_record(monkeypatch):
     info = F.model_info()
     assert info["b"] == "gemini-3.8-flash" and info["a_fallbacks"] == ["gemini-3.8-pro"] and info["listed"]
     F._MODELS.clear()
+
+
+def test_a_quota_reply_is_summed_up_in_a_few_words():
+    e = ('generativelanguage.googleapis.com HTTP 429: {"error": {"code": 429, "message": "You exceeded your current '
+         'quota, please check your plan. * Quota exceeded for metric: generate_content_free_tier_requests, limit: 0, '
+         'model: gemini-2.5-pro"}}')
+    assert F.short_error(e) == "HTTP 429 free-tier limit 0 (generate_content_free_tier_requests)"
+
+
+def test_a_skip_before_calibration_still_leaves_files_the_workflow_can_save(monkeypatch, tmp_path):
+    monkeypatch.setattr(F, "STATUS", tmp_path / "free_reviews" / "_status.json")
+    monkeypatch.setattr(F, "CAL", tmp_path / "free_calibration.json")
+    monkeypatch.setattr(F, "calibrate", lambda: (_ for _ in ()).throw(RuntimeError("quota")))
+    monkeypatch.setattr(sys, "argv", ["free_review.py", "calibrate"])
+    F.main()
+    cal = F.json.loads((tmp_path / "free_calibration.json").read_text())
+    assert cal["bar"] is None
+    with pytest.raises(SystemExit):
+        F.bar_value("winners")           # an uncalibrated bar never lets a script pass
