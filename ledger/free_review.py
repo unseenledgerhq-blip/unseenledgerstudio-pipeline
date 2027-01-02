@@ -822,7 +822,7 @@ def record(state: str, why: str = "", **extra) -> None:
                                   "why": why, **extra}, indent=1) + "\n")
 
 
-PARALLEL = 3          # held scripts worked side by side in one run (6 Gemini keys; a runner has 4 cores)
+PARALLEL = 4          # held scripts worked at the same time in one run (6 Gemini keys, 4 cores; the reserve is 4)
 
 
 def queue_scripts(n: int = 10) -> list[str]:

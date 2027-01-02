@@ -730,3 +730,19 @@ def test_a_script_that_misses_gate_one_after_its_rounds_is_parked_and_left_out_o
     monkeypatch.setattr(F, "loop", lambda stem, rounds, bar: {"id": stem, "best_low": 7.9, "rounds": [1] * 20})
     r = F._one("ul001_a", 20, 8.5)
     assert r["parked"] and F.queue_scripts() == ["ul002_b"]
+
+
+def test_topics_in_one_run_are_worked_at_the_same_time_not_one_after_another(monkeypatch, tmp_path):
+    """Jan 2: one topic held the only free run for 2 hours while 4 waited. All queued topics start together."""
+    import threading
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5}')
+    stems = [f"ul00{i}_t" for i in range(1, 5)]
+    together = threading.Barrier(len(stems), timeout=5)       # breaks unless all 4 are running at once
+
+    def fake_loop(stem, rounds, bar):
+        together.wait()
+        return {"id": stem, "best_low": 8.6, "gates": {"topic": True, "video": True}}
+    monkeypatch.setattr(F, "loop", fake_loop)
+    out = F.run(F.argparse.Namespace(mode="loop", script=",".join(stems), rounds=20, bar="winners"))
+    assert sorted(out["passed"]) == stems and F.PARALLEL >= 4
