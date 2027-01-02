@@ -594,6 +594,28 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
         for yy in (y + d * 0.12, y + d * 0.7):
             iso_box(c, cam, fx, yy, 0.04, d * 0.18, 0.1, col("yellow"), z=0.36, lw=cam.u * 0.015)
             iso_box(c, cam, bx, yy, 0.04, d * 0.18, 0.1, RED, z=0.36, lw=cam.u * 0.015)
+    elif k == "register":                              # a checkout till: counter, register with a screen, drawer
+        iso_box(c, cam, x, y, w, d, h, base, glow=glow)
+        rx, ry, rw, rd = x + w * 0.22, y + d * 0.18, w * 0.5, d * 0.55
+        iso_box(c, cam, rx, ry, rw, rd, 0.16, col("grey"), z=h, lw=cam.u * 0.025)          # cash drawer
+        iso_box(c, cam, rx + rw * 0.1, ry + rd * 0.1, rw * 0.8, rd * 0.5, 0.12, INK, z=h + 0.16,
+                lw=cam.u * 0.02)                                                             # keypad block
+        sx, sy = rx + rw * 0.15, ry + rd * 0.05                                              # screen on a post
+        iso_box(c, cam, sx + rw * 0.3, sy, rw * 0.1, rd * 0.1, 0.32, INK, z=h + 0.28, lw=cam.u * 0.015)
+        face_path(c, [cam.p(sx, sy, h + 0.62), cam.p(sx + rw * 0.7, sy, h + 0.62),
+                      cam.p(sx + rw * 0.7, sy, h + 0.9), cam.p(sx, sy, h + 0.9)])
+        c.set_source_rgb(*col("teal", "teal"))
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(cam.u * 0.02)
+        c.stroke()
+        face_path(c, [cam.p(rx + rw * 0.75, ry + rd * 0.6, h + 0.16), cam.p(rx + rw * 0.95, ry + rd * 0.6, h + 0.16),
+                      cam.p(rx + rw * 0.95, ry + rd * 0.6, h + 0.42), cam.p(rx + rw * 0.75, ry + rd * 0.6, h + 0.42)])
+        c.set_source_rgb(*WHITE)                                                             # a receipt sticking up
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(cam.u * 0.012)
+        c.stroke()
     elif k == "arrow":                                   # a floor decal arrow (IKEA-style path arrows)
         dx, dy = pr.get("dir", [1, 0])
         L = math.hypot(dx, dy) or 1

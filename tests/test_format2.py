@@ -198,6 +198,7 @@ def _draw_iso(world, cam, q=None, beats=None):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, L.W, L.H)
     c = cairo.Context(surf)
     L.PAINTERS["l_iso"](c, st)                   # the painter runs the layout check itself (raises LayoutError)
+    return surf
 
 
 def test_sign_safe_fails_a_sign_cut_by_the_frame_and_passes_a_whole_one():
@@ -254,3 +255,16 @@ def test_folded_tops_draw_on_a_table():
 def test_clothes_rack_draws():
     props = [{"kind": "clothesrack", "x": 3.0, "y": 2.0, "w": 0.8, "d": 2.4, "h": 1.6, "n": 6}]
     _draw_iso(_sign_world([5.0, 4.0, 1.2], extra=props), [5.0, 4.0, 1.2])
+
+
+def test_checkout_register_draws():
+    """Free video reviewers (Jan 2) asked for a visible till in the clothing store."""
+    import numpy as np
+    props = [{"kind": "register", "x": 4.0, "y": 3.0, "w": 1.2, "d": 0.8, "h": 0.9, "color": "pink"}]
+    def px(surf):
+        return np.ndarray((L.H, L.W, 4), np.uint8, surf.get_data()).astype(int)
+    a = px(_draw_iso(_sign_world([5.0, 4.0, 1.2], extra=props), [5.0, 4.0, 1.2]))
+    b = px(_draw_iso(_sign_world([5.0, 4.0, 1.2]), [5.0, 4.0, 1.2]))
+    assert (np.abs(a - b).sum(axis=-1) > 30).mean() > 0.005          # the till is really drawn
+    box = px(_draw_iso(_sign_world([5.0, 4.0, 1.2], extra=[dict(props[0], kind="counter")]), [5.0, 4.0, 1.2]))
+    assert (np.abs(a - box).sum(axis=-1) > 30).mean() > 0.001        # more than a plain counter: the register on top
