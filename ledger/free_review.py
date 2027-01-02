@@ -38,6 +38,7 @@ WINNERS = ("ul001_costco_hot_dog", "ul017_ikea_maze", "ul019_planet_fitness")
 ITEMS = ("topic_potential", "hook", "what", "number", "how", "interesting", "clarity", "dialogue",
          "payoff_loop", "storyboard", "place")
 PLATEAU = 3
+SAMPLES = 3          # gate 2 readings per reviewer, averaged (one reading moved ~0.3 between near-identical videos)
 STATUS = LOG / "_status.json"
 FALLBACK_A = GEMINI_FIXED_A = ("gemini-3.8-pro", "gemini-2.5-pro")   # used only if the model list can't be read
 _A_USED = ["openai/gpt-4.1"]
@@ -539,12 +540,24 @@ def video_scores(stem: str, made=None) -> tuple[dict, dict]:
     vtext = VIDEO.format(place=place) + f"\n\nTitle: {spec.get('title')}\nScript: {' '.join(gates.lines_of(spec))}\n" \
         f"Measured voice pace: {pace:.2f} words a second over {dur:.1f} s."
     vimg = _sheet(path, video_times(dur), "video", "6x3")
-    return patient(ask_a, vtext, vimg), patient(ask_b, vtext, vimg)
+    return (average([patient(ask_a, vtext, vimg) for _ in range(SAMPLES)]),
+            average([patient(ask_b, vtext, vimg) for _ in range(SAMPLES)]))
+
+
+def average(readings: list[dict]) -> dict:
+    """Mean of several readings from one reviewer (overall and each line), one decimal; fixes from all of them."""
+    def mean(xs):
+        xs = [float(x) for x in xs if isinstance(x, (int, float))]
+        return round(sum(xs) / len(xs), 2) if xs else None
+    keys = sorted({k for r in readings for k in (r.get("scores") or {})})
+    return {"overall": mean([r.get("overall") for r in readings]),
+            "scores": {k: mean([(r.get("scores") or {}).get(k) for r in readings]) for k in keys},
+            "top_fixes": [f for r in readings for f in (r.get("top_fixes") or [])][:6], "readings": len(readings)}
 
 
 def video_cal() -> dict:
     cal = json.loads(CAL.read_text()) if CAL.exists() else {}
-    if not (cal.get("video") or {}).get("bar"):
+    if not (cal.get("video") or {}).get("bar") or (cal.get("video") or {}).get("samples") != SAMPLES:
         raise SystemExit("gate 2 not calibrated yet: run 'calibrate' first")
     return cal["video"]
 
@@ -564,7 +577,7 @@ def calibrate_video() -> dict:
         print("video", stem, res[stem], flush=True)
     cal = json.loads(CAL.read_text()) if CAL.exists() else {}
     cal["video"] = {"date": time.strftime("%Y-%m-%d"), "winners": res, "bar": min(v["low"] for v in res.values()),
-                    "item_min": min(v["item_low"] for v in res.values())}
+                    "item_min": min(v["item_low"] for v in res.values()), "samples": SAMPLES}
     CAL.write_text(json.dumps(cal, indent=1) + "\n")
     return cal
 
