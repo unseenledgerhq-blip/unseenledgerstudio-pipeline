@@ -40,12 +40,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           MODE: ${{ inputs.mode }}
           SCRIPT: ${{ inputs.script }}
           ROUNDS: ${{ inputs.rounds }}
           BAR: ${{ inputs.bar }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Add the GEMINI_API_KEY secret first"; exit 1; fi
+          if [ -z "$GEMINI_API_KEY$GEMINI_API_KEYS" ]; then echo "::error::Add the GEMINI_API_KEY secret first"; exit 1; fi
           case "$MODE" in calibrate|loop) ;; *) echo "::error::mode must be calibrate or loop"; exit 1;; esac
           python ledger/free_review.py "$MODE" "$SCRIPT" --rounds "$ROUNDS" --bar "$BAR"
       - name: Keep the storyboards

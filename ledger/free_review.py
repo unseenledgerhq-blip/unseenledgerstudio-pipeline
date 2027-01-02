@@ -7,7 +7,7 @@ checks only a script that reaches the bar here (ledger/gates.py still decides wh
 
 Reviewers (free tiers):
   A: GitHub Models (GITHUB_TOKEN with models: read), model FREE_MODEL_A, default openai/gpt-4.1
-  B: Gemini API (GEMINI_API_KEY), model FREE_MODEL_B, default gemini-2.5-flash
+  B: Gemini API (GEMINI_API_KEYS rotated on limits, else GEMINI_API_KEY), model FREE_MODEL_B, default gemini-2.5-flash
 A reviews as panel-a and also rewrites; B reviews as panel-b (first-time listener) and scores the cold open.
 A rewrite may change only spoken lines, highlight words, the title question and note texts. It is kept only if
 format2, flow, the 85-word limit and the render's layout check all pass; otherwise the last good script stays.
@@ -106,16 +106,37 @@ def ask_a(prompt: str, image: bytes | None = None) -> dict:
     return parse_json(r["choices"][0]["message"]["content"])
 
 
+def gemini_keys() -> list[str]:
+    """GEMINI_API_KEYS (comma, space or newline separated) first, then GEMINI_API_KEY; duplicates dropped."""
+    raw = re.split(r"[\s,;]+", os.environ.get("GEMINI_API_KEYS", "")) + [os.environ.get("GEMINI_API_KEY", "")]
+    out: list[str] = []
+    for k in (x.strip() for x in raw):
+        if k and k not in out:
+            out.append(k)
+    return out
+
+
 def ask_b(prompt: str, image: bytes | None = None) -> dict:
     parts: list = [{"text": prompt}]
     if image:
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(image).decode()}})
     model = os.environ.get("FREE_MODEL_B", "gemini-2.5-flash")
-    r = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-              {"contents": [{"parts": parts}],
-               "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}},
-              {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-    return parse_json(r["candidates"][0]["content"]["parts"][0]["text"])
+    keys = gemini_keys()
+    if not keys:
+        raise RuntimeError("no Gemini key: set GEMINI_API_KEY or GEMINI_API_KEYS")
+    last: Exception | None = None
+    for key in keys:                                   # a key at its free daily limit passes to the next one
+        try:
+            r = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                      {"contents": [{"parts": parts}],
+                       "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}},
+                      {"x-goog-api-key": key}, tries=2)
+            return parse_json(r["candidates"][0]["content"]["parts"][0]["text"])
+        except RuntimeError as e:
+            last = e
+            if "HTTP 429" not in str(e) and "HTTP 403" not in str(e):
+                raise
+    raise RuntimeError(f"every Gemini key is at its limit: {last}")
 
 
 # ---------- storyboard and the repo's own checks ----------
