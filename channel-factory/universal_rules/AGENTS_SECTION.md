@@ -12,3 +12,11 @@ a round, a debate or a render), `pass_bar` (the calibrated bar; uncalibrated mea
 right before an upload, and `never_red` around each job's main. Review rounds run on free models
 (`rules/free_models.py`); Claude makes only the final check. `tests/test_universal_rules.py` fails the build when a
 step named in `rules/wiring.json` skips its guard. Test-driven: the failing test first, then the code.
+
+### Ready reserve (v4, owner 2027-01-02)
+"Any day 2 shorts gets posted for all channels no exceptions"; "Make it 4 in reserve. All queues fill up at 4."
+`rules/reserve.py` keeps 4 Shorts that passed every check uploaded private with YouTube's publishAt set to their
+slot (12:00 and 18:30 ET), at least 3 hours ahead, so YouTube publishes each on time by itself. The reserve
+workflow (`workflow_templates/reserve.yml`, every 15 minutes, free Actions) makes a late slot public, hands a slot
+that fails for 2 hours to the next reserve Short, checks the next 48 hours, starts free review runs when the reserve
+is short, retries a failed render once then parks it, and opens one repo issue only for a step the owner must clear.

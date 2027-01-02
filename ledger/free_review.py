@@ -833,7 +833,9 @@ def queue_scripts(n: int = 10) -> list[str]:
             d = json.loads(p.read_text())
         except ValueError:
             continue
-        if d.get("hold") and not (ROOT / "uploads" / f"{p.stem}.json").exists():
+        pk = LOG / "_parked.json"
+        parked = json.loads(pk.read_text()) if pk.exists() else {}
+        if d.get("hold") and p.stem not in parked and not (ROOT / "uploads" / f"{p.stem}.json").exists():
             out.append(p.stem)
     return out[:n]
 
@@ -842,6 +844,13 @@ def _one(stem: str, rounds: int, bar: float) -> dict:
     try:
         log = loop(stem, rounds, bar)
         g = log.get("gates") or {}
+        if not g:                                   # gate 1 missed (round cap or no rise for 3 rounds): park it
+            LOG.mkdir(parents=True, exist_ok=True)
+            pk = LOG / "_parked.json"
+            d = json.loads(pk.read_text()) if pk.exists() else {}
+            d[stem] = {"best_low": log.get("best_low"), "at": time.strftime("%Y-%m-%d")}
+            pk.write_text(json.dumps(d, indent=1) + "\n")
+            return {"id": stem, "best_low": log.get("best_low"), "parked": True}
         return {"id": stem, "best_low": log.get("best_low"), "topic": g.get("topic"), "video": g.get("video"),
                 "why": g.get("video_why") or g.get("why") or ""}
     except (Duplicate, SystemExit, Exception) as e:     # noqa: BLE001 - one script's failure never stops the rest

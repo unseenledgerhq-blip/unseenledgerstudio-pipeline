@@ -24,6 +24,12 @@ that counts: "a published video that passes all checks." Older notes and the rea
    `free_review.py` puts the lessons in every reviewer prompt, `gates.audience()` gives the final check the
    same notes. Upload records keep the render timeline so the drop line is exact.
 
+6. Reserve (owner 2027-01-02: "Any day 2 shorts gets posted ... no exceptions"; "Make it 4 in reserve"):
+   `ledger/reserve.py` keeps 4 Shorts that passed every check uploaded private with their slot (12:00 and 18:30
+   ET) set at least 3 hours ahead; YouTube publishes each on time. The reserve workflow (template
+   `ledger/workflows/reserve.yml`, every 15 minutes) repairs late slots, checks the next 48 hours, starts free
+   review runs when short, and handles each failure in `ledger/reserve_ops.py` (tests in tests/test_reserve*.py).
+
 ## Working rules
 - Least Claude tokens, same quality (owner 2027-01-01, permanent): anything code or a free model can do runs on
   free GitHub Actions; Claude only for the final judgment. Never edit `.github/workflows/`: workflow templates

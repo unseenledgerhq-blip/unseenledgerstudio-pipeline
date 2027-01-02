@@ -1,0 +1,79 @@
+name: Unseen Ledger reserve (2 a day, 4 ready, no Claude)
+# Keeps 4 Shorts that passed every check uploaded private with their slot set (12:00 and 18:30 ET), so YouTube makes
+# each public on time by itself (ledger/reserve.py, ledger/reserve_ops.py). Never ends red: each step records what
+# it could not do and the next run, 15 minutes later, tries again. The owner's account commits this file
+# (copied from ledger/workflows/reserve.yml).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+  issues: write
+concurrency: unseen-ledger
+jobs:
+  reserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Light tools
+        run: pip install -q google-api-python-client google-auth
+      - name: Late slots (make public; after 2 hours the next reserve Short takes the slot)
+        continue-on-error: true
+        run: python ledger/reserve.py late
+      - name: 48-hour self-check and topics when the reserve is short
+        continue-on-error: true
+        run: |
+          python ledger/reserve.py check | tee /tmp/check.json
+          n=$(python3 -c "import json; print(json.load(open('/tmp/check.json'))['start_topics'])" 2>/dev/null || echo 0)
+          python ledger/reserve_ops.py topics "$n"
+      - name: Watchdog and cleanup
+        continue-on-error: true
+        run: |
+          python ledger/reserve_ops.py watchdog
+          python ledger/reserve_ops.py clean
+      - name: Pick the next Short for the reserve
+        id: pick
+        run: echo "id=$(python3 ledger/reserve.py plan)" >> "$GITHUB_OUTPUT"
+      - if: steps.pick.outputs.id != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1
+      - name: Render tools
+        if: steps.pick.outputs.id != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install -q pycairo cairosvg kokoro-onnx soundfile numpy pillow
+      - name: Render and quality gate (one retry, then parked)
+        id: render
+        if: steps.pick.outputs.id != ''
+        continue-on-error: true
+        run: python ledger/reserve_ops.py render "${{ steps.pick.outputs.id }}"
+      - name: Upload private with its slot
+        if: steps.pick.outputs.id != '' && steps.render.outcome == 'success'
+        continue-on-error: true
+        env:
+          CROSSPOST_ENABLED: "1"
+        run: |
+          id="${{ steps.pick.outputs.id }}"
+          mkdir -p renders/req
+          echo "{\"id\": \"$id\", \"channel\": \"Unseen Ledger\", \"hashtag\": \"#UnseenLedger\"}" > "renders/req/$id.json"
+          python -m shorts.upload_short "renders/req/$id.json" renders ledger
+      - name: Save records
+        if: always()
+        run: |
+          git config user.name "unseenledger-pipeline"
+          git config user.email "actions@github.com"
+          for p in ledger/uploads ledger/scripts ledger/failed; do [ -e "$p" ] && git add "$p"; done
+          git diff --cached --quiet || git commit -m "Reserve: records [skip ci]"
+          git pull --rebase -q || true
+          git push || true

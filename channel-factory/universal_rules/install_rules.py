@@ -5,18 +5,19 @@ channel, and safe to run again on an existing one).
 
 It copies UNIVERSAL_RULES.md and the shared code (gates, flow, steady, frames, voice, calibrate, scorer_check) into
 <repo>/rules/, creates an empty rules/gate_scores.json, and adds the universal rules section to <repo>/AGENTS.md
-once per version (v1, v2, v3; it never removes text). v3 adds the rules in code: pipeline_guard.py,
-free_models.py, rules/wiring.json and tests/test_universal_rules.py, which fails the build if a step skips a guard. Safe to run again, before or after the v1 pack."""
+once per version (v1 to v4; it never removes text). v3 adds the rules in code: pipeline_guard.py,
+free_models.py, rules/wiring.json and tests/test_universal_rules.py, which fails the build if a step skips a guard. v4 adds the ready reserve: reserve.py, reserve_ops.py and workflow_templates/reserve.yml (2 Shorts a day, 4 in reserve). Safe to run again, before or after the v1 pack."""
 from __future__ import annotations
 
+import json
 import shutil
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FILES = ("UNIVERSAL_RULES.md", "gates.py", "flow.py", "steady.py", "frames.py", "voice.py", "calibrate.py", "scorer_check.py", "dupes.py", "concepts.py",
-         "pipeline_guard.py", "free_models.py", "learn.py", "ANALYTICS.md")
-MARK = "<!-- universal-rules v3 -->"
+         "pipeline_guard.py", "free_models.py", "learn.py", "ANALYTICS.md", "reserve.py", "reserve_ops.py")
+MARK = "<!-- universal-rules v4 -->"
 
 
 def install(repo: str | Path) -> list[str]:
@@ -34,6 +35,13 @@ def install(repo: str | Path) -> list[str]:
     tpl.mkdir(exist_ok=True)
     shutil.copy2(HERE / "learn.yml", tpl / "learn.yml")
     done.append("workflow_templates/learn.yml (analytics loop; owner commits it)")
+    shutil.copy2(HERE / "reserve.yml", tpl / "reserve.yml")
+    done.append("workflow_templates/reserve.yml (2 a day, 4 in reserve; owner commits it)")
+    w = json.loads((dst / "wiring.json").read_text())       # v4: an older channel's wiring gains the reserve step
+    if "reserve" not in w:
+        w["reserve"] = json.loads((HERE / "wiring.json").read_text())["reserve"]
+        (dst / "wiring.json").write_text(json.dumps(w, indent=1) + "\n")
+        done.append("rules/wiring.json (reserve step added)")
     (repo / "tests").mkdir(exist_ok=True)
     shutil.copy2(HERE / "test_universal_rules.py", repo / "tests" / "test_universal_rules.py")
     done.append("tests/test_universal_rules.py (fails the build if a rule is missing from the code)")
