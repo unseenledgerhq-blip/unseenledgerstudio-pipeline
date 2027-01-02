@@ -478,3 +478,64 @@ def test_a_reviewer_call_is_retried_after_a_timeout(monkeypatch):
             raise RuntimeError("TimeoutError: The read operation timed out")
         return {"overall": 8.6}
     assert F.patient(flaky, "p", b"") == {"overall": 8.6} and len(tries) == 3
+
+
+# ---- gate 2 calibrated like gate 1: the free reviewers judge stills, so the posted winners set the video bar ----
+
+def test_gates_use_an_entrys_own_calibrated_pass_mark(monkeypatch, tmp_path):
+    import gates
+    monkeypatch.setattr(gates, "SCORES", tmp_path / "s.json")
+    monkeypatch.setattr(gates, "FREE", tmp_path / "f.json")
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    items = {k: 6.0 for k in gates.VIDEO_RUBRIC}
+    entry = {"id": "ul098_t", "date": "2027-01-02", "pass": 5.8, "item_min": 4.0,
+             "reviewers": {"free-a": {"overall": 6.0, "items": items}, "free-b": {"overall": 5.9, "items": items}}}
+    (tmp_path / "f.json").write_text(F.json.dumps({"topic": {}, "video": {gates.script_hash(spec): entry}}))
+    assert gates.video(spec)[0] is True
+    entry["pass"] = 6.2
+    (tmp_path / "f.json").write_text(F.json.dumps({"topic": {}, "video": {gates.script_hash(spec): entry}}))
+    assert gates.video(spec)[0] is False
+
+
+def test_an_entry_without_its_own_mark_keeps_the_fixed_8(monkeypatch, tmp_path):
+    import gates
+    items = {k: 7.9 for k in gates.VIDEO_RUBRIC}
+    e = {"reviewers": {"a": {"overall": 7.9, "items": items}, "b": {"overall": 7.9, "items": items}}}
+    assert gates._passes(e, gates.VIDEO_RUBRIC)[0] is False
+
+
+def test_video_calibration_takes_the_weakest_winner(monkeypatch, tmp_path):
+    import gates
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5}')
+    vals = iter([(6.5, 6.3, 5.0), (6.0, 6.1, 4.5), (6.8, 6.6, 5.5)])
+
+    def fake(stem):
+        a, b, lo = next(vals)
+        sc = {k: max(lo, a - 0.5) for k in gates.VIDEO_RUBRIC}
+        sc["acting_motion"] = lo
+        return {"overall": a, "scores": sc}, {"overall": b, "scores": dict(sc)}
+    monkeypatch.setattr(F, "video_scores", fake)
+    cal = F.calibrate_video()
+    assert cal["video"]["bar"] == 6.0 and cal["video"]["item_min"] == 4.5 and cal["bar"] == 8.5
+
+
+def test_gate_two_calibrates_first_when_it_has_no_video_bar(monkeypatch, tmp_path):
+    import gates
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    monkeypatch.setattr(gates, "FREE", tmp_path / "f.json")
+    monkeypatch.setattr(gates, "SCORES", tmp_path / "s.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5}')
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    done = []
+    monkeypatch.setattr(F, "calibrate_video", lambda: done.append(1) or (tmp_path / "cal.json").write_text(
+        '{"bar": 8.5, "video": {"bar": 6.0, "item_min": 4.5}}'))
+    v = {"overall": 6.2, "scores": {k: 5.0 for k in gates.VIDEO_RUBRIC}}
+    monkeypatch.setattr(F, "video_scores", lambda stem, made=None: (v, v))
+    out = F.video_gate("ul098_t", 8.5, made=(tmp_path, [], {}))
+    assert done == [1] and out["video"] is True and out["video_bar"] == 6.0

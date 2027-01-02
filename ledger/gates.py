@@ -63,6 +63,9 @@ def _passes(entry: dict | None, rubric: tuple) -> tuple[bool, str]:
     if not entry:
         return False, "not reviewed yet"
     marks = entry.get("reviewers", {})
+    # free reviewers carry the mark calibrated on the posted winners ("pass", "item_min"); others use 8 and 7.5
+    pass_mark = float(entry.get("pass", PASS))
+    item_min = float(entry.get("item_min", ITEM_MIN))
     if len(marks) < MIN_REVIEWERS:
         return False, f"only {len(marks)} reviewer(s), needs {MIN_REVIEWERS}"
     for name, m in marks.items():
@@ -70,12 +73,12 @@ def _passes(entry: dict | None, rubric: tuple) -> tuple[bool, str]:
         missing = [k for k in rubric if k not in items]
         if missing:
             return False, f"{name} did not score {', '.join(missing)} (every rubric line must be scored)"
-        weak = [f"{k} {items[k]}" for k in rubric if items[k] < ITEM_MIN]
+        weak = [f"{k} {items[k]}" for k in rubric if items[k] < item_min]
         if weak:
-            return False, f"{name}: under {ITEM_MIN} on {', '.join(weak)}"
+            return False, f"{name}: under {item_min} on {', '.join(weak)}"
     low = min(float(m["overall"]) for m in marks.values())
-    if low < PASS:
-        return False, f"lowest reviewer score {low} is under {PASS}"
+    if low < pass_mark:
+        return False, f"lowest reviewer score {low} is under {pass_mark}"
     return True, f"lowest reviewer score {low}"
 
 

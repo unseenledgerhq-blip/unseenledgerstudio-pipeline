@@ -484,14 +484,17 @@ def record_topic(spec: dict, r: dict, cold: dict, models: dict) -> None:
     gates.FREE.write_text(json.dumps(allsc, indent=1, ensure_ascii=False) + "\n")
 
 
-def record_video(spec: dict, va: dict, vb: dict, models: dict) -> None:
+def record_video(spec: dict, va: dict, vb: dict, models: dict, pass_mark: float | None = None,
+                 item_min: float | None = None) -> None:
     import gates
     allsc = gates.load(gates.FREE)
     revs = {name: {"overall": float(v.get("overall") or 0),
                    "items": {k: float(x) for k, x in (v.get("scores") or {}).items() if isinstance(x, (int, float))}}
             for name, v in (("free-a", va), ("free-b", vb))}
     allsc.setdefault("video", {})[gates.script_hash(spec)] = {
-        "id": spec["id"], "date": time.strftime("%Y-%m-%d"), "note": f"free reviewers {models}", "reviewers": revs}
+        "id": spec["id"], "date": time.strftime("%Y-%m-%d"), "note": f"free reviewers {models}", "reviewers": revs,
+        **({"pass": pass_mark} if pass_mark is not None else {}),
+        **({"item_min": item_min} if item_min is not None else {})}
     gates.FREE.parent.mkdir(parents=True, exist_ok=True)
     gates.FREE.write_text(json.dumps(allsc, indent=1, ensure_ascii=False) + "\n")
 
@@ -522,14 +525,14 @@ def render(stem: str) -> tuple[Path, list, dict] | str:
     return d, tl, qc
 
 
-def video_gate(stem: str, bar: float, made=None) -> dict:
-    """One render, then gate 2 from 18 frames and the measured voice pace; must reach the calibrated bar too."""
+def video_scores(stem: str, made=None) -> tuple[dict, dict]:
+    """Render once (unless given) and have both free reviewers score 18 frames plus the measured voice pace."""
     import gates
     path = script_path(stem)
     spec = json.loads(path.read_text())
     made = made or render(stem)
     if isinstance(made, str):
-        return {"video": False, "why": made}
+        raise RuntimeError(made)
     d, tl, qc = made
     dur = float(qc.get("duration_s") or (tl[-1]["start"] + tl[-1]["dur"]))
     pace = words(spec) / dur if dur else 0
@@ -537,12 +540,54 @@ def video_gate(stem: str, bar: float, made=None) -> dict:
     vtext = VIDEO.format(place=place) + f"\n\nTitle: {spec.get('title')}\nScript: {' '.join(gates.lines_of(spec))}\n" \
         f"Measured voice pace: {pace:.2f} words a second over {dur:.1f} s."
     vimg = _sheet(path, video_times(dur), "video", "6x3")
-    va, vb = patient(ask_a, vtext, vimg), patient(ask_b, vtext, vimg)
-    record_video(spec, va, vb, models={"a": reviewer_a_used(), "b": gemini_models()[0]})
+    return patient(ask_a, vtext, vimg), patient(ask_b, vtext, vimg)
+
+
+def video_cal() -> dict:
+    cal = json.loads(CAL.read_text()) if CAL.exists() else {}
+    if not (cal.get("video") or {}).get("bar"):
+        raise SystemExit("gate 2 not calibrated yet: run 'calibrate' first")
+    return cal["video"]
+
+
+def calibrate_video() -> dict:
+    """Gate 2 bar: the posted winners' videos on the same free reviewers. Bar = weakest winner's lower overall;
+    item_min = the lowest line any winner got. A new Short must look at least as good here as one that posted."""
+    import gates
+    res, lows = {}, []
+    for stem in WINNERS:
+        va, vb = video_scores(stem)
+        items = [float(x) for v in (va, vb) for k, x in (v.get("scores") or {}).items()
+                 if k in gates.VIDEO_RUBRIC and isinstance(x, (int, float))]
+        res[stem] = {"a": va.get("overall"), "b": vb.get("overall"),
+                     "low": min(float(va.get("overall") or 0), float(vb.get("overall") or 0)),
+                     "item_low": min(items) if items else 0.0}
+        print("video", stem, res[stem], flush=True)
+    cal = json.loads(CAL.read_text()) if CAL.exists() else {}
+    cal["video"] = {"date": time.strftime("%Y-%m-%d"), "winners": res, "bar": min(v["low"] for v in res.values()),
+                    "item_min": min(v["item_low"] for v in res.values())}
+    CAL.write_text(json.dumps(cal, indent=1) + "\n")
+    return cal
+
+
+def video_gate(stem: str, bar: float, made=None) -> dict:
+    """Gate 2 against the calibrated video bar (the posted winners on the same free reviewers)."""
+    import gates
+    spec = json.loads(script_path(stem).read_text())
+    try:
+        vc = video_cal()
+    except SystemExit:                                  # first gate 2 on this scale: score the winners' videos first
+        calibrate_video()
+        vc = video_cal()
+    made = made or render(stem)
+    if isinstance(made, str):
+        return {"video": False, "why": made}
+    va, vb = video_scores(stem, made=made)
+    record_video(spec, va, vb, models={"a": reviewer_a_used(), "b": gemini_models()[0]},
+                 pass_mark=float(vc["bar"]), item_min=float(vc["item_min"]))
     v_ok, v_why = gates.video(spec)
-    low_v = min(float(va.get("overall") or 0), float(vb.get("overall") or 0))
-    return {"video": v_ok and low_v >= bar, "video_why": v_why, "video_scores": [va.get("overall"), vb.get("overall")],
-            "video_fixes": (va.get("top_fixes") or [])[:3] + (vb.get("top_fixes") or [])[:3]}
+    return {"video": v_ok, "video_why": v_why, "video_scores": [va.get("overall"), vb.get("overall")],
+            "video_bar": vc["bar"], "video_fixes": (va.get("top_fixes") or [])[:3] + (vb.get("top_fixes") or [])[:3]}
 
 
 def run_gates(stem: str, r: dict, bar: float) -> dict:
@@ -611,6 +656,10 @@ def calibrate() -> dict:
     cal = {"date": time.strftime("%Y-%m-%d"), "winners": res, "bar": min(v["low"] for v in res.values()),
            "models": {"a": reviewer_a_used(), "b": gemini_models()[0]}}
     CAL.write_text(json.dumps(cal, indent=1) + "\n")
+    try:
+        cal = calibrate_video()
+    except (RuntimeError, ValueError, KeyError, IndexError, TypeError, OSError) as e:
+        print(f"::warning::gate 2 calibration skipped: {short_error(e)}")
     return cal
 
 
