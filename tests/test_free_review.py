@@ -48,3 +48,11 @@ def test_loop_refuses_a_script_that_can_post(tmp_path, monkeypatch):
     monkeypatch.setattr(F, "ROOT", tmp_path)
     with pytest.raises(SystemExit):
         F.loop("x", 1, 8.0)
+
+
+def test_gemini_keys_rotate_from_the_list_then_the_single_key(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEYS", "k1, k2\nk3")
+    monkeypatch.setenv("GEMINI_API_KEY", "k2")
+    assert F.gemini_keys() == ["k1", "k2", "k3"]
+    monkeypatch.delenv("GEMINI_API_KEYS")
+    assert F.gemini_keys() == ["k2"]
