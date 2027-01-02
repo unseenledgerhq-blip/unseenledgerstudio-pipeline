@@ -4,6 +4,42 @@
  "rounds": [
   {
    "round": 1,
+   "a": 8.7,
+   "b": 8.5,
+   "words": 82,
+   "lines": [
+    "Why do so many prices end in 9?",
+    "A clothing company tested it on one top.",
+    "Shoppers saw it at $44, $49, or $54.",
+    "You'd think the cheapest, $44, would sell best.",
+    "But $44 and $54 sold about the same, and $49 beat both.",
+    "A 9 at the end makes shoppers think the price was already marked down.",
+    "So a higher price can sell more, just because it ends in 9.",
+    "Next time you see $49, the 9 is doing the selling."
+   ],
+   "seconds": 33.37,
+   "rewrite": "kept the last script: stage 3 story: the last line dangles: end on the answer; the last line dangles: end on the answer"
+  },
+  {
+   "round": 2,
+   "a": 8.4,
+   "b": 8.8,
+   "words": 82,
+   "lines": [
+    "Why do so many prices end in 9?",
+    "A clothing company tested it on one top.",
+    "Shoppers saw it at $44, $49, or $54.",
+    "You'd think the cheapest, $44, would sell best.",
+    "But $44 and $54 sold about the same, and $49 beat both.",
+    "A 9 at the end makes shoppers think the price was already marked down.",
+    "So a higher price can sell more, just because it ends in 9.",
+    "Next time you see $49, the 9 is doing the selling."
+   ],
+   "seconds": 33.37,
+   "rewrite": "kept the last script: ValueError: l_iso beat says '$49' but scene lines never say it"
+  },
+  {
+   "round": 3,
    "a": 8.9,
    "b": 8.6,
    "words": 82,
@@ -17,7 +53,30 @@
     "So a higher price can sell more, just because it ends in 9.",
     "Next time you see $49, the 9 is doing the selling."
    ],
-   "result": "reached the bar: ready for the Claude check"
+   "seconds": 33.37,
+   "rewrite": "kept the last script: ValueError: l_iso beat says 'sell' but scene lines never say it"
+  },
+  {
+   "round": 4,
+   "a": 8.6,
+   "b": 8.8,
+   "words": 82,
+   "lines": [
+    "Why do so many prices end in 9?",
+    "A clothing company tested it on one top.",
+    "Shoppers saw it at $44, $49, or $54.",
+    "You'd think the cheapest, $44, would sell best.",
+    "But $44 and $54 sold about the same, and $49 beat both.",
+    "A 9 at the end makes shoppers think the price was already marked down.",
+    "So a higher price can sell more, just because it ends in 9.",
+    "Next time you see $49, the 9 is doing the selling."
+   ],
+   "seconds": 33.37,
+   "rewrite": "kept the last script: ValueError: l_iso beat says '$44' but scene lines never say it"
+  },
+  {
+   "round": 5,
+   "result": "stopped: could not score this round (HTTP 503 reviewer B unavailable: Gemini: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually )"
   }
  ],
  "best_low": 8.6
