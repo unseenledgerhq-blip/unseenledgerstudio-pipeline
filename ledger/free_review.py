@@ -85,7 +85,7 @@ def _post(url: str, body: dict, headers: dict, tries: int = 4) -> dict:
     for i in range(tries):
         req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers})
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=300) as r:
                 raw = r.read().decode(errors="replace")
                 status = r.status
             try:
@@ -496,38 +496,72 @@ def record_video(spec: dict, va: dict, vb: dict, models: dict) -> None:
     gates.FREE.write_text(json.dumps(allsc, indent=1, ensure_ascii=False) + "\n")
 
 
-def run_gates(stem: str, r: dict, bar: float) -> dict:
-    """Gate 1 (cold open + the round that reached the bar), then one render and gate 2. Both must also reach the
-    calibrated bar on the free scale. The hold stays: a Claude final check comes before any post."""
-    import gates
+def patient(fn, prompt: str, image: bytes | None = None, waits=(60, 180)):
+    """A reviewer call that waits out a timeout or a busy model (HTTP 503) before it gives up."""
+    for w in list(waits) + [None]:
+        try:
+            return fn(prompt, image)
+        except (RuntimeError, ValueError, KeyError, IndexError, TypeError):
+            if w is None:
+                raise
+            time.sleep(w)
+
+
+def render(stem: str) -> tuple[Path, list, dict] | str:
     path = script_path(stem)
-    spec = json.loads(path.read_text())
     d = OUT / "render" / stem
     shutil.rmtree(d, ignore_errors=True)
     rr = _run([sys.executable, "make_short.py", str(path), "--out", str(d)], timeout=2400)
-    if rr.returncode != 0:
-        return {"topic": False, "video": False, "why": "render failed: " + (rr.stdout + rr.stderr)[-300:]}
+    if rr.returncode != 0 or not (d / "timeline.json").exists():
+        return "render failed: " + (rr.stdout + rr.stderr)[-300:]
     tl = json.loads((d / "timeline.json").read_text())
     qc = json.loads((d / "qc.json").read_text()) if (d / "qc.json").exists() else {}
     secs = float(qc.get("duration_s") or 0)
     if secs > max_s():                                   # the posting run's render gate would refuse it
-        return {"topic": False, "video": False, "why": f"render runs {secs:.1f} s; the cap is {max_s():.0f} s"}
-    cold = ask_b(COLD + "\n\nWords said in the first 5 seconds: " + first_words(tl), _sheet(path, cold_times(), "cold", "6x1"))
-    record_topic(spec, r, cold, models={"a": reviewer_a_used(), "b": gemini_models()[0]})
-    t_ok, t_why = gates.topic(spec)
+        return f"render runs {secs:.1f} s; the cap is {max_s():.0f} s"
+    return d, tl, qc
+
+
+def video_gate(stem: str, bar: float, made=None) -> dict:
+    """One render, then gate 2 from 18 frames and the measured voice pace; must reach the calibrated bar too."""
+    import gates
+    path = script_path(stem)
+    spec = json.loads(path.read_text())
+    made = made or render(stem)
+    if isinstance(made, str):
+        return {"video": False, "why": made}
+    d, tl, qc = made
     dur = float(qc.get("duration_s") or (tl[-1]["start"] + tl[-1]["dur"]))
     pace = words(spec) / dur if dur else 0
     place = (spec.get("world") or {}).get("place") or "the place in the script"
     vtext = VIDEO.format(place=place) + f"\n\nTitle: {spec.get('title')}\nScript: {' '.join(gates.lines_of(spec))}\n" \
         f"Measured voice pace: {pace:.2f} words a second over {dur:.1f} s."
     vimg = _sheet(path, video_times(dur), "video", "6x3")
-    va, vb = ask_a(vtext, vimg), ask_b(vtext, vimg)
+    va, vb = patient(ask_a, vtext, vimg), patient(ask_b, vtext, vimg)
     record_video(spec, va, vb, models={"a": reviewer_a_used(), "b": gemini_models()[0]})
     v_ok, v_why = gates.video(spec)
     low_v = min(float(va.get("overall") or 0), float(vb.get("overall") or 0))
-    return {"topic": t_ok and r["low"] >= bar, "topic_why": t_why, "cold_open": cold.get("cold_open"),
-            "video": v_ok and low_v >= bar, "video_why": v_why, "video_scores": [va.get("overall"), vb.get("overall")],
+    return {"video": v_ok and low_v >= bar, "video_why": v_why, "video_scores": [va.get("overall"), vb.get("overall")],
             "video_fixes": (va.get("top_fixes") or [])[:3] + (vb.get("top_fixes") or [])[:3]}
+
+
+def run_gates(stem: str, r: dict, bar: float) -> dict:
+    """Gate 1 (cold open + the round that reached the bar), then one render and gate 2. Both must also reach the
+    calibrated bar on the free scale. The hold stays: a Claude final check comes before any post."""
+    import gates
+    path = script_path(stem)
+    spec = json.loads(path.read_text())
+    made = render(stem)
+    if isinstance(made, str):
+        return {"topic": False, "video": False, "why": made}
+    d, tl, qc = made
+    cold = patient(ask_b, COLD + "\n\nWords said in the first 5 seconds: " + first_words(tl),
+                   _sheet(path, cold_times(), "cold", "6x1"))
+    record_topic(spec, r, cold, models={"a": reviewer_a_used(), "b": gemini_models()[0]})
+    t_ok, t_why = gates.topic(spec)
+    out = {"topic": t_ok and r["low"] >= bar, "topic_why": t_why, "cold_open": cold.get("cold_open")}
+    out.update(video_gate(stem, bar, made=made))
+    return out
 
 
 # ---------- scoring ----------
@@ -598,6 +632,15 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
         raise SystemExit(f"{stem} has no hold: the free loop only rewrites held scripts, never one that can post")
     LOG.mkdir(parents=True, exist_ok=True)
     log = {"id": stem, "bar": bar, "rounds": []}
+    import gates
+    if gates.topic(cur)[0] and not gates.video(cur)[0]:   # gate 1 already passed for these lines: resume at gate 2
+        try:
+            log["gates"] = {"topic": True, **video_gate(stem, bar)}
+        except (RuntimeError, ValueError, KeyError, IndexError, TypeError, OSError) as e:
+            log["gates"] = {"topic": True, "video": False, "why": short_error(e)}
+        log["best_low"] = None
+        (LOG / f"{stem}_gates.json").write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n")
+        return log
     hist: list[float] = []
     best_low = -1.0
     for n in range(1, rounds + 1):
