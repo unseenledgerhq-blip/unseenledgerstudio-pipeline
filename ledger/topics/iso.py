@@ -31,11 +31,17 @@ Events (each lands when its "say" word is spoken; "at": seconds into the scene i
   ticker {from, to, dur, sx, sy}                           a number (a year) counting from one value to another
   drop   {id}                                              a price tag's words are struck and its "drop_text" pops
                                                            in below on green (the price falls)
+  drive  {id, path: [[x,y],...], speed}                    a prop (a car) rolls from where it stands along a path
+                                                           and stays where it stops (motion in the first second)
   cam    {x, y, zoom, dur} or {on: actor, zoom, off}       smooth eased camera move (never shake); "on" follows
          an actor so close-ups (zoom 1.8-2.4) keep them big in frame. A scene's "cam" may also be {on, zoom}.
 Earlier scenes' beats are replayed to their end state, so the world keeps building and nothing resets.
 Close-up props (2026-12-31): "bottle" (one product: body, label band, neck, cap), "bottles" {n, colors} (rival
 brands side by side), "pile" {nx, ny, nz} (one product stacked by the pallet), "tag" {drop_text} (a price that falls).
+Recognizable at phone size (2027-01-01): "car" is a sedan (hood, cabin with windows, trunk, wheels with hubs,
+head and tail lights; "face": -1 points it the other way); "bottle" takes "shape": "squeeze" (a ketchup-style
+bottle: wide body, tapered shoulder, flip cap) and "label" (a short word printed on its label band); "tag" shows
+real prices, like text "$3.49" and drop_text "$2.29".
 Sign-safe framing: world "sign_safe": true makes every sign, board and tag a checked layout item, so a sign that is
 cut by the frame edge or covered by the title, a note or a caption fails the render (layout check) before review.
 
@@ -483,17 +489,42 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
         iso_box(c, cam, x, y + d, w, 0.06, 0.35, col("grey"), glow=glow)
         iso_box(c, cam, x, y, 0.06, d + 0.06, 0.35, col("grey"), glow=glow)
     elif k == "bottle":                                # one product, close up: body, white label band, neck, cap
-        iso_box(c, cam, x, y, w, d, h * 0.72, base, glow=glow)
-        iso_box(c, cam, x - 0.01, y - 0.01, w + 0.02, d + 0.02, h * 0.22, WHITE, z=h * 0.25, lw=cam.u * 0.02)
-        iso_box(c, cam, x + w * 0.3, y + d * 0.3, w * 0.4, d * 0.4, h * 0.16, base, z=h * 0.72)
-        iso_box(c, cam, x + w * 0.25, y + d * 0.25, w * 0.5, d * 0.5, h * 0.1, col(pr.get("cap"), "white"), z=h * 0.88)
+        sq = pr.get("shape") == "squeeze"              # ketchup-style: wide body, tapered shoulder, flip cap
+        top = h * (0.62 if sq else 0.72)
+        lz, lh = h * (0.2 if sq else 0.28), h * 0.2
+        iso_box(c, cam, x, y, w, d, lz, base, glow=glow)                       # body below the label
+        iso_box(c, cam, x - 0.01, y - 0.01, w + 0.02, d + 0.02, lh, WHITE, z=lz, lw=cam.u * 0.02)
+        iso_box(c, cam, x, y, w, d, top - lz - lh, base, z=lz + lh, glow=glow)  # body above the label
+        if sq:
+            iso_box(c, cam, x + w * 0.12, y + d * 0.12, w * 0.76, d * 0.76, h * 0.12, base, z=top)
+            iso_box(c, cam, x + w * 0.28, y + d * 0.28, w * 0.44, d * 0.44, h * 0.12, base, z=h * 0.74)
+            iso_box(c, cam, x + w * 0.22, y + d * 0.22, w * 0.56, d * 0.56, h * 0.14, col(pr.get("cap"), "white"),
+                    z=h * 0.86)
+        else:
+            iso_box(c, cam, x + w * 0.3, y + d * 0.3, w * 0.4, d * 0.4, h * 0.16, base, z=top)
+            iso_box(c, cam, x + w * 0.25, y + d * 0.25, w * 0.5, d * 0.5, h * 0.1, col(pr.get("cap"), "white"),
+                    z=h * 0.88)
+        if pr.get("label"):                            # a short word on the label, on the face toward the viewer
+            lx, ly = cam.p(x + w * 0.5, y + d + 0.01, lz + lh * 0.5)
+            fs = max(6.0, cam.u * lh * 0.7)
+            c.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+            c.set_font_size(fs)
+            e = c.text_extents(pr["label"])
+            if e.width > cam.u * w * 1.1:              # shrink a long word to fit the label
+                c.set_font_size(fs * cam.u * w * 1.1 / e.width)
+                e = c.text_extents(pr["label"])
+            c.move_to(lx - e.width / 2 - e.x_bearing, ly + e.height / 2)
+            c.set_source_rgb(*base)
+            c.show_text(pr["label"])
     elif k == "bottles":                               # a row of rival brands of one product, each its own colour
         n = int(pr.get("n", 6))
         cols = pr.get("colors") or ["red", "yellow", "green", "orange", "purple", "blue", "pink", "teal"]
         bw = w / n
         for i in range(n):
             prop(c, cam, {"kind": "bottle", "x": x + i * bw + bw * 0.1, "y": y, "w": bw * 0.8, "d": d, "h": h,
-                          "color": cols[i % len(cols)], "cap": "white"}, glow=glow)
+                          "color": cols[i % len(cols)], "cap": "white", "shape": pr.get("shape"),
+                          "label": (pr.get("labels") or [None] * n)[i % max(1, len(pr.get("labels") or [1]))]},
+                 glow=glow)
     elif k == "pile":                                  # one product stacked by the pallet: many cases, all the same
         iso_box(c, cam, x, y, w, d, 0.12, col("wood"), glow=glow)
         nx, ny, nz = int(pr.get("nx", 3)), int(pr.get("ny", 2)), int(pr.get("nz", 4))
@@ -508,14 +539,27 @@ def prop(c, cam, pr, glow=0.0, vis=1.0):
         iso_box(c, cam, x, y, w, d, h, base, z=0.12, glow=glow)
         iso_box(c, cam, x - 0.01, y + d * 0.2, 0.02, d * 0.6, h * 0.25, (0.15, 0.17, 0.2), z=0.12 + h * 0.6)
         iso_box(c, cam, x + w * 0.3, y + d + 0.01, w * 0.4, 0.06, h * 0.45, INK, z=0.12 + h * 0.2)
-    elif k == "car":                                   # a simple car: body, cabin, windows, wheels
-        for (px_, py_) in ((x + w * 0.15, y), (x + w * 0.75, y), (x + w * 0.15, y + d), (x + w * 0.75, y + d)):
-            qx, qy = cam.p(px_, py_, 0.18)
-            c.arc(qx, qy, cam.u * 0.16, 0, 2 * math.pi)
-            c.set_source_rgb(*INK)
-            c.fill()
-        iso_box(c, cam, x, y, w, d, 0.45, base, z=0.15, glow=glow)
-        iso_box(c, cam, x + w * 0.25, y + d * 0.08, w * 0.45, d * 0.84, 0.38, (0.72, 0.86, 0.95), z=0.6)
+    elif k == "car":                                   # a sedan: hood, cabin with windows, trunk, wheels, lights
+        f = pr.get("face", 1)                          # 1: front at +x, -1: front at the low-x end
+        for px_ in (x + w * 0.2, x + w * 0.78):
+            for py_ in (y, y + d):
+                qx, qy = cam.p(px_, py_, 0.2)
+                c.arc(qx, qy, cam.u * 0.2, 0, 2 * math.pi)
+                c.set_source_rgb(*INK)
+                c.fill()
+                c.arc(qx, qy, cam.u * 0.09, 0, 2 * math.pi)
+                c.set_source_rgb(0.78, 0.8, 0.84)
+                c.fill()
+        iso_box(c, cam, x, y, w, d, 0.36, base, z=0.16, glow=glow)          # lower body
+        cx0 = x + w * (0.3 if f > 0 else 0.22)
+        iso_box(c, cam, cx0, y + d * 0.1, w * 0.46, d * 0.8, 0.24, (0.62, 0.8, 0.93), z=0.52,
+                lw=cam.u * 0.025)                                            # glass all round
+        iso_box(c, cam, cx0 - w * 0.02, y + d * 0.06, w * 0.5, d * 0.88, 0.07, base, z=0.76)  # roof
+        fx = x + w - 0.02 if f > 0 else x - 0.02
+        bx = x - 0.02 if f > 0 else x + w - 0.02
+        for yy in (y + d * 0.12, y + d * 0.7):
+            iso_box(c, cam, fx, yy, 0.04, d * 0.18, 0.1, col("yellow"), z=0.36, lw=cam.u * 0.015)
+            iso_box(c, cam, bx, yy, 0.04, d * 0.18, 0.1, RED, z=0.36, lw=cam.u * 0.015)
     elif k == "arrow":                                   # a floor decal arrow (IKEA-style path arrows)
         dx, dy = pr.get("dir", [1, 0])
         L = math.hypot(dx, dy) or 1
@@ -852,6 +896,19 @@ def screen_dir(dx, dy):
     return 1 if sx >= 0 else -1
 
 
+def along_pt(pts, dist):
+    """The point dist units along a polyline (stops at its end)."""
+    x, y = pts[0]
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        seg = math.hypot(bx - ax, by - ay)
+        if dist <= seg:
+            k = dist / seg if seg else 1.0
+            return ax + (bx - ax) * k, ay + (by - ay) * k
+        dist -= seg
+        x, y = bx, by
+    return x, y
+
+
 def new_state(world):
     acts = {}
     for k, a in (world.get("actors") or {}).items():
@@ -860,7 +917,7 @@ def new_state(world):
                        mark="", mark_k=0.0)
     return {"actors": acts, "notes": [], "trails": [], "coins": [], "glow": {}, "crowds": {}, "pops": [], "xmarks": [], "ticker": None,
             "shown": {}, "swell": {}, "stacks": {}, "crowns": {}, "catalog": None, "plan": None, "picks": [],
-            "links": [], "drops": {}}
+            "links": [], "drops": {}, "drives": {}}
 
 
 def apply(state, ev, t0, t, scene_end, st=None, prior=False):
@@ -964,6 +1021,8 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
         state["drops"][ev["id"]] = 1.0 if prior else clamp(el / 0.9)
         if st is not None and st.at(t0):
             st.cues.append((st.t, "slap"))
+    elif kind == "drive":                              # a prop rolls along a path; resolved where it is drawn
+        state["drives"][ev["id"]] = (ev["path"], (99.0 if prior else el) * ev.get("speed", 2.5))
     elif kind == "strike":
         for n in state["notes"]:
             if n["text"] == ev["on"]:
@@ -1487,6 +1546,9 @@ def l_iso(c, st):
     for pr in world.get("props", []):
         if pr.get("kind") in ("sign", "tag"):
             continue
+        if pr.get("id") in state["drives"]:
+            path, dist = state["drives"][pr["id"]]
+            pr = dict(pr, **dict(zip(("x", "y"), along_pt([[pr["x"], pr["y"]]] + list(path), dist))))
         if pr.get("kind") != "arrow" and (not pr.get("hidden") or pr.get("id") in state["shown"]):
             items.append((pr.get("depth", pr["x"] + pr.get("w", 1) + pr["y"] + pr.get("d", 1) - 0.4), "prop", pr))
     for name, a in state["actors"].items():
