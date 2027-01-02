@@ -367,6 +367,18 @@
      "who": "staff",
      "say": "tested",
      "face": "happy"
+    },
+    {
+     "do": "walk",
+     "who": "you",
+     "say": "clothing",
+     "path": [
+      [
+       5.4,
+       6.6
+      ]
+     ],
+     "speed": 1.2
     }
    ]
   },
@@ -505,6 +517,13 @@
      "who": "you",
      "say": "best",
      "color": "blue"
+    },
+    {
+     "do": "emote",
+     "who": "you",
+     "say": "think",
+     "face": "confused",
+     "mark": "?"
     }
    ]
   },
@@ -778,6 +797,19 @@
       ]
      ],
      "speed": 1.5
+    },
+    {
+     "do": "crowd",
+     "id": "queue",
+     "say": "more",
+     "x": 7.4,
+     "y": 7.4,
+     "cols": 3,
+     "rows": 1,
+     "gap": 0.6,
+     "dir": 1,
+     "scale": 0.6,
+     "scene_only": true
     }
    ]
   },
@@ -850,6 +882,18 @@
       ]
      ],
      "speed": 1.0
+    },
+    {
+     "do": "walk",
+     "who": "staff",
+     "say": "$49",
+     "path": [
+      [
+       6.8,
+       5.2
+      ]
+     ],
+     "speed": 1.3
     }
    ]
   }
