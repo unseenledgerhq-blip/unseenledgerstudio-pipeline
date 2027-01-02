@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T02:44:40Z",
+ "at": "2027-01-02T03:56:21Z",
  "state": "skipped",
- "why": "RuntimeError: reviewer A unavailable: GitHub Models: HTTP 200 models.github.ai HTTP 200 sent no JSON: 'OK\\r\\n' | gemini-2.5-pro: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | gemini-pro-latest: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | gemini-3.1-pro-preview: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | gemini-3.7-flash: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | gemini-3.8-flash: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
- "mode": "calibrate",
- "script": "",
+ "why": "TimeoutError: The read operation timed out",
+ "mode": "loop",
+ "script": "ul036_price_ends_in_9",
  "models": {
   "a_first": "openai/gpt-4.1",
   "a_fallbacks": [

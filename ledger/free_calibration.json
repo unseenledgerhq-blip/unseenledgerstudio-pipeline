@@ -1,4 +1,25 @@
 {
- "state": "not calibrated yet",
- "bar": null
+ "date": "2027-01-02",
+ "winners": {
+  "ul001_costco_hot_dog": {
+   "a": 9.2,
+   "b": 9.0,
+   "low": 9.0
+  },
+  "ul017_ikea_maze": {
+   "a": 8.5,
+   "b": 8.7,
+   "low": 8.5
+  },
+  "ul019_planet_fitness": {
+   "a": 9.0,
+   "b": 8.8,
+   "low": 8.8
+  }
+ },
+ "bar": 8.5,
+ "models": {
+  "a": "gemini-3.7-flash",
+  "b": "gemini-3.8-flash"
+ }
 }
