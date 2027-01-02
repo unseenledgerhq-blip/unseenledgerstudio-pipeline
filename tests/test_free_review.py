@@ -528,8 +528,39 @@ def test_gate_two_calibrates_first_when_it_has_no_video_bar(monkeypatch, tmp_pat
     monkeypatch.setattr(F, "script_path", lambda stem: p)
     done = []
     monkeypatch.setattr(F, "calibrate_video", lambda: done.append(1) or (tmp_path / "cal.json").write_text(
-        '{"bar": 8.5, "video": {"bar": 6.0, "item_min": 4.5}}'))
+        '{"bar": 8.5, "video": {"bar": 6.0, "item_min": 4.5, "samples": 3}}'))
     v = {"overall": 6.2, "scores": {k: 5.0 for k in gates.VIDEO_RUBRIC}}
     monkeypatch.setattr(F, "video_scores", lambda stem, made=None: (v, v))
     out = F.video_gate("ul098_t", 8.5, made=(tmp_path, [], {}))
     assert done == [1] and out["video"] is True and out["video_bar"] == 6.0
+
+
+# ---- gate 2 readings move ~0.3 between runs of near-identical videos: average several readings ----
+
+def test_average_of_readings():
+    a = {"overall": 6.0, "scores": {"hook": 6.0, "pacing": 5.0}, "top_fixes": ["x"]}
+    b = {"overall": 6.6, "scores": {"hook": 7.0, "pacing": 6.0}, "top_fixes": ["y"]}
+    m = F.average([a, b])
+    assert m["overall"] == 6.3 and m["scores"] == {"hook": 6.5, "pacing": 5.5} and m["top_fixes"] == ["x", "y"]
+
+
+def test_video_scores_average_several_readings_per_reviewer(monkeypatch, tmp_path):
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    monkeypatch.setattr(F, "_sheet", lambda *a, **k: b"")
+    vals = iter([5.0, 7.0, 6.0, 6.0, 6.0, 6.0])
+    monkeypatch.setattr(F, "patient", lambda fn, prompt, image=None: {"overall": next(vals), "scores": {}})
+    va, vb = F.video_scores("ul098_t", made=(tmp_path, [{"start": 0, "dur": 30, "lines": ["x"]}], {"duration_s": 30}))
+    assert F.SAMPLES == 3 and va["overall"] == 6.0 and vb["overall"] == 6.0
+
+
+def test_gate_two_recalibrates_when_the_winners_were_read_a_different_number_of_times(monkeypatch, tmp_path):
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5, "video": {"bar": 6.1, "item_min": 5.2}}')
+    with pytest.raises(SystemExit):
+        F.video_cal()
+    (tmp_path / "cal.json").write_text('{"bar": 8.5, "video": {"bar": 6.1, "item_min": 5.2, "samples": 3}}')
+    assert F.video_cal()["bar"] == 6.1

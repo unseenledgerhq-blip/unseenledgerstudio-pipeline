@@ -306,7 +306,7 @@
     {
      "do": "show",
      "id": "hero",
-     "at": 0.0
+     "at": 0.1
     },
     {
      "do": "drop",
@@ -336,18 +336,6 @@
     "tested"
    ],
    "beats": [
-    {
-     "do": "walk",
-     "who": "staff",
-     "at": 0.0,
-     "path": [
-      [
-       6.4,
-       5.4
-      ]
-     ],
-     "speed": 1.4
-    },
     {
      "do": "place",
      "who": "you",
@@ -385,14 +373,6 @@
     "$54"
    ],
    "beats": [
-    {
-     "do": "place",
-     "who": "staff",
-     "at": 0.0,
-     "x": 8.4,
-     "y": 3.2,
-     "dir": -1
-    },
     {
      "do": "walk",
      "who": "you",
@@ -565,20 +545,7 @@
      "who": "you",
      "say": "both",
      "face": "surprised",
-     "mark": "!",
-     "shrug": true
-    },
-    {
-     "do": "walk",
-     "who": "you",
-     "say": "beat",
-     "path": [
-      [
-       5.4,
-       6.3
-      ]
-     ],
-     "speed": 1.2
+     "mark": "!"
     }
    ]
   },
@@ -736,9 +703,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    4.4,
-    3.2,
-    1.55
+    5.6,
+    4.6,
+    1.8
    ],
    "lines": [
     "Next time you see $49, the 9 is doing the selling."
@@ -790,24 +757,6 @@
      "say": "selling",
      "face": "happy",
      "mark": "!"
-    },
-    {
-     "do": "pick",
-     "who": "you",
-     "say": "$49",
-     "color": "blue"
-    },
-    {
-     "do": "walk",
-     "who": "you",
-     "say": "selling",
-     "path": [
-      [
-       5.6,
-       6.4
-      ]
-     ],
-     "speed": 1.0
     }
    ]
   }
