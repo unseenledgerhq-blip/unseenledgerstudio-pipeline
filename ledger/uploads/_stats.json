@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 11:43Z",
+ "checked": "2027-01-02 17:41Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
  "retention": "ok: 15 videos",
@@ -30,7 +30,7 @@
    "published": "2026-12-31",
    "privacy": "public",
    "script": "ul001_costco_hot_dog",
-   "views": 751,
+   "views": 766,
    "likes": 10,
    "comments": 0
   },
@@ -39,7 +39,7 @@
    "published": "2026-12-30",
    "privacy": "public",
    "script": "ul019_planet_fitness",
-   "views": 1162,
+   "views": 1163,
    "likes": 3,
    "comments": 0,
    "avg_view_pct": 72.5,
@@ -90,7 +90,7 @@
    "published": "2026-12-27",
    "privacy": "public",
    "script": "ul012_berkshire_float",
-   "views": 10,
+   "views": 12,
    "likes": 1,
    "comments": 0,
    "avg_view_pct": 49.8,

@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 11:43Z",
+ "checked": "2027-01-02 17:41Z",
  "retention": "ok: 15 videos",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "types": {
@@ -32,10 +32,10 @@
   },
   "holds your money": {
    "n": 2,
-   "score": 0.3,
+   "score": 0.33,
    "status": "testing",
    "weight": 1,
-   "views": 23,
+   "views": 25,
    "avg_view_pct": 42.5,
    "best": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business"
   },
@@ -98,7 +98,7 @@
    "score": 53.42,
    "status": "winner",
    "weight": 3,
-   "views": 3195,
+   "views": 3211,
    "avg_view_pct": 72.5,
    "best": "How Is Planet Fitness So Cheap?"
   }
@@ -123,10 +123,10 @@
    "title": "How Is Planet Fitness So Cheap?",
    "script": "ul019_planet_fitness",
    "type": "store tricks",
-   "views": 1162,
-   "rel_views": 44.692,
+   "views": 1163,
+   "rel_views": 44.731,
    "rel_retention": 1.323,
-   "score": 59.128
+   "score": 59.179
   },
   "t8lGm255asI": {
    "title": "Why Is IKEA Built Like a Maze?",
@@ -141,10 +141,10 @@
    "title": "Why Is Costco's Hot Dog Still $1.50?",
    "script": "ul001_costco_hot_dog",
    "type": "store tricks",
-   "views": 751,
-   "rel_views": 31.292,
+   "views": 766,
+   "rel_views": 31.917,
    "rel_retention": 1.0,
-   "score": 31.292
+   "score": 31.917
   },
   "u3Sp67M_itI": {
    "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
@@ -249,10 +249,10 @@
    "title": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business",
    "script": "ul012_berkshire_float",
    "type": "holds your money",
-   "views": 10,
-   "rel_views": 0.357,
+   "views": 12,
+   "rel_views": 0.429,
    "rel_retention": 0.909,
-   "score": 0.325
+   "score": 0.39
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",

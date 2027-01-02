@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-02 11:43Z",
+ "updated": "2027-01-02 17:42Z",
  "scored": 17,
  "confident": true,
  "k_shrink": 2,
  "scores": {
   "wbccynT6w3M": 1.0,
   "t8lGm255asI": 6.7665,
-  "MBwWE9cMImo": 5.1789,
-  "wLGRvbGHhpk": 6.9012,
+  "MBwWE9cMImo": 5.2304,
+  "wLGRvbGHhpk": 6.9041,
   "Ab_fxqjDZ04": 0.3533,
   "jN1zRKaZsWA": 0.7298,
-  "TMCofoV6Adw": 0.6192,
+  "TMCofoV6Adw": 0.6783,
   "DayEBfI4Fe4": 0.7754,
   "FHhxu3WzMyg": 1.0516,
   "jflu9WnD5Ok": 1.6482,
@@ -25,31 +25,31 @@
  "lifts": {
   "format": {
    "v1": {
-    "lift": 0.938,
+    "lift": 0.943,
     "n": 14
    },
    "v2": {
-    "lift": 2.997,
+    "lift": 3.003,
     "n": 3
    }
   },
   "title": {
    "statement": {
-    "lift": 0.91,
+    "lift": 0.916,
     "n": 11
    },
    "question": {
-    "lift": 2.036,
+    "lift": 2.039,
     "n": 6
    }
   },
   "place": {
    "no": {
-    "lift": 0.938,
+    "lift": 0.943,
     "n": 14
    },
    "yes": {
-    "lift": 2.997,
+    "lift": 3.003,
     "n": 3
    }
   },
@@ -59,7 +59,7 @@
     "n": 1
    },
    "store tricks": {
-    "lift": 2.997,
+    "lift": 3.003,
     "n": 3
    },
    "clever business model": {
@@ -71,7 +71,7 @@
     "n": 4
    },
    "holds your money": {
-    "lift": 0.782,
+    "lift": 0.8,
     "n": 2
    },
    "pricing psychology": {
@@ -85,21 +85,21 @@
   },
   "hook": {
    "question": {
-    "lift": 2.997,
+    "lift": 3.003,
     "n": 3
    },
    "statement": {
-    "lift": 0.934,
+    "lift": 0.94,
     "n": 13
    }
   },
   "length": {
    "up to 90 words": {
-    "lift": 2.433,
+    "lift": 2.439,
     "n": 2
    },
    "over 90 words": {
-    "lift": 1.058,
+    "lift": 1.064,
     "n": 14
    }
   }

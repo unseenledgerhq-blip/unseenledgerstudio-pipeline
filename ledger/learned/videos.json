@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 11:43Z",
+ "updated": "2027-01-02 17:42Z",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
  "subscribers": 5,
  "videos": {
@@ -40,7 +40,7 @@
    "published": "2026-12-31",
    "privacy": "public",
    "duration_s": 31.0,
-   "views": 751,
+   "views": 766,
    "likes": 10,
    "comments": 0,
    "script": "ul001_costco_hot_dog",
@@ -49,14 +49,14 @@
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 5.1789
+   "score": 5.2304
   },
   "wLGRvbGHhpk": {
    "title": "How Is Planet Fitness So Cheap?",
    "published": "2026-12-30",
    "privacy": "public",
    "duration_s": 31.0,
-   "views": 1162,
+   "views": 1163,
    "likes": 3,
    "comments": 0,
    "analytics_views": 1150,
@@ -101,7 +101,7 @@
     0.4301
    ],
    "subs_per_1k_views": 0.86,
-   "score": 6.9012
+   "score": 6.9041
   },
   "Ab_fxqjDZ04": {
    "title": "Arm Barely Makes Chips, Yet Earns on Billions #arm #business",
@@ -158,7 +158,7 @@
    "published": "2026-12-27",
    "privacy": "public",
    "duration_s": 57.0,
-   "views": 10,
+   "views": 12,
    "likes": 1,
    "comments": 0,
    "analytics_views": 10,
@@ -176,7 +176,7 @@
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 0.6192
+   "score": 0.6783
   },
   "Z7Rj99gjvZc": {
    "title": "Closed Sundays, Still Beats McDonald's? + 4 More Hidden Money Moves",
