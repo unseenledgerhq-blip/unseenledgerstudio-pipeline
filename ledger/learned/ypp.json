@@ -2,10 +2,10 @@
  "rules_from": "2000-01-01",
  "rules_source": "support.google.com/youtube/answer/72851; 2027-02-01 bars as reported by shortsgate.app/ypp-requirements-2027",
  "pace": {
-  "subs_per_day": 0.12,
-  "shorts_views_per_day": 287.5,
-  "days": 8,
-  "source": "saved daily totals (public views)"
+  "subs_per_day": 0.0,
+  "shorts_views_per_day": 89.0,
+  "days": 7,
+  "source": "YouTube Analytics, all views (Shorts and long)"
  },
  "tiers": {
   "full": {
@@ -20,12 +20,12 @@
     "pct": 0.0
    },
    "shorts_views_90d": {
-    "have": 2710,
+    "have": 899,
     "need": 10000000,
     "pct": 0.0
    },
    "eligible": false,
-   "eta_days": 34774
+   "eta_days": null
   },
   "early": {
    "subs": {
@@ -44,14 +44,14 @@
     "pct": 0.0
    },
    "shorts_views_90d": {
-    "have": 2710,
+    "have": 899,
     "need": 3000000,
-    "pct": 0.1
+    "pct": 0.0
    },
    "eligible": false,
-   "eta_days": 10426
+   "eta_days": null
   }
  },
- "updated": "2026-12-31 19:30Z",
- "shorts_views_counted": "public views of Shorts posted in the last 90 days (analytics not pulled)"
+ "updated": "2027-01-02 05:52Z",
+ "shorts_views_counted": "engaged views (Shorts)"
 }

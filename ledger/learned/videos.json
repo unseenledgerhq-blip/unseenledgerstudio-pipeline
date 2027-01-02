@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 19:30Z",
+ "updated": "2027-01-02 05:52Z",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
  "subscribers": 5,
  "videos": {
@@ -7,126 +7,199 @@
    "title": "Why Costco Refuses to Raise Its $4.99 Chicken Price #Shorts",
    "published": "2026-12-31",
    "privacy": "public",
-   "script": "costco_chicken_01",
-   "views": 0,
-   "likes": 0,
+   "duration_s": 34.0,
+   "views": 28,
+   "likes": 3,
    "comments": 0,
+   "script": "costco_chicken_01",
    "views_over_time": {
     "total": 0,
     "stalled_on": null
    },
-   "score": 0.1325
+   "subs_per_1k_views": 0.0,
+   "score": 1.0
   },
   "t8lGm255asI": {
    "title": "Why Is IKEA Built Like a Maze?",
    "published": "2026-12-31",
    "privacy": "public",
-   "script": "ul017_ikea_maze",
-   "views": 584,
-   "likes": 8,
+   "duration_s": 26.0,
+   "views": 1266,
+   "likes": 9,
    "comments": 0,
+   "script": "ul017_ikea_maze",
    "views_over_time": {
     "total": 0,
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 4.5267
+   "score": 6.7242
   },
   "MBwWE9cMImo": {
    "title": "Why Is Costco's Hot Dog Still $1.50?",
    "published": "2026-12-31",
    "privacy": "public",
-   "script": "ul001_costco_hot_dog",
-   "views": 401,
-   "likes": 8,
+   "duration_s": 31.0,
+   "views": 731,
+   "likes": 10,
    "comments": 0,
+   "script": "ul001_costco_hot_dog",
    "views_over_time": {
     "total": 0,
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 3.751
+   "score": 5.1095
   },
   "wLGRvbGHhpk": {
    "title": "How Is Planet Fitness So Cheap?",
    "published": "2026-12-30",
    "privacy": "public",
-   "script": "ul019_planet_fitness",
-   "views": 1148,
+   "duration_s": 31.0,
+   "views": 1162,
    "likes": 3,
    "comments": 0,
+   "analytics_views": 1150,
+   "engaged_views": 542,
+   "watch_minutes": 221.0,
+   "avg_view_pct": 72.5,
+   "subs_gained": 1,
+   "stay_rate": 0.471,
+   "script": "ul019_planet_fitness",
    "views_over_time": {
-    "total": 0,
+    "day1": 422,
+    "day3": 422,
+    "day7": 422,
+    "total": 422,
     "stalled_on": null
    },
-   "subs_per_1k_views": 0.0,
-   "score": 6.3467
+   "drop": {
+    "swipe_loss": 0.222,
+    "steepest": {
+     "at_s": 5.3,
+     "loss": 0.142
+    },
+    "kept_at_end": 0.306,
+    "half_life_s": 10.2
+   },
+   "drop_line": {
+    "start": 4.94,
+    "end": 8.49,
+    "line": "The average Planet Fitness has over 7,000 members.",
+    "source": "render timeline"
+   },
+   "curve10": [
+    1.1295,
+    0.886,
+    0.7617,
+    0.6632,
+    0.601,
+    0.5337,
+    0.5181,
+    0.4974,
+    0.4819,
+    0.4301
+   ],
+   "subs_per_1k_views": 0.86,
+   "score": 6.9012
   },
   "Ab_fxqjDZ04": {
    "title": "Arm Barely Makes Chips, Yet Earns on Billions #arm #business",
    "published": "2026-12-29",
    "privacy": "public",
-   "script": "ul018_arm_royalties",
+   "duration_s": 50.0,
    "views": 10,
    "likes": 0,
    "comments": 0,
+   "analytics_views": 10,
+   "engaged_views": 3,
+   "watch_minutes": 0.0,
+   "avg_view_pct": 13.5,
+   "subs_gained": 0,
+   "stay_rate": 0.3,
+   "script": "ul018_arm_royalties",
    "views_over_time": {
-    "total": 0,
+    "day1": 6,
+    "day3": 10,
+    "day7": 10,
+    "total": 10,
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 0.5923
+   "score": 0.3533
   },
   "jN1zRKaZsWA": {
    "title": "Why In-N-Out Will Never Franchise #innout #business",
    "published": "2026-12-28",
    "privacy": "public",
-   "script": "ul029_in_n_out",
+   "duration_s": 49.0,
    "views": 13,
    "likes": 0,
    "comments": 1,
-   "avg_view_pct": 75.0,
+   "analytics_views": 13,
+   "engaged_views": 7,
+   "watch_minutes": 3.0,
+   "avg_view_pct": 66.3,
    "subs_gained": 0,
-   "duration_s": 48.0,
+   "stay_rate": 0.538,
+   "script": "ul029_in_n_out",
    "views_over_time": {
-    "total": 0,
+    "day1": 11,
+    "day3": 13,
+    "day7": 13,
+    "total": 13,
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 0.7421
+   "score": 0.7298
   },
   "TMCofoV6Adw": {
    "title": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business",
    "published": "2026-12-27",
    "privacy": "public",
-   "script": "ul012_berkshire_float",
+   "duration_s": 57.0,
    "views": 10,
    "likes": 1,
    "comments": 0,
-   "avg_view_pct": 44.7,
+   "analytics_views": 10,
+   "engaged_views": 7,
+   "watch_minutes": 3.0,
+   "avg_view_pct": 49.8,
    "subs_gained": 0,
-   "duration_s": 55.9,
+   "stay_rate": 0.7,
+   "script": "ul012_berkshire_float",
    "views_over_time": {
-    "total": 0,
+    "day1": 6,
+    "day3": 10,
+    "day7": 10,
+    "total": 10,
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 0.5572
+   "score": 0.6192
   },
   "Z7Rj99gjvZc": {
    "title": "Closed Sundays, Still Beats McDonald's? + 4 More Hidden Money Moves",
    "published": "2026-12-27",
    "privacy": "public",
-   "script": "",
+   "duration_s": 293.0,
    "views": 4,
    "likes": 1,
    "comments": 0,
-   "avg_view_pct": 49.1,
+   "analytics_views": 4,
+   "engaged_views": 3,
+   "watch_minutes": 4.0,
+   "avg_view_pct": 32.9,
    "subs_gained": 0,
-   "duration_s": 291.2,
+   "stay_rate": 0.75,
+   "script": "",
    "views_over_time": {
-    "total": 0,
-    "stalled_on": null
+    "day1": 2,
+    "day3": 4,
+    "day7": 4,
+    "total": 4,
+    "stalled_on": "2026-12-28",
+    "views_at_stall": 2
    },
    "subs_per_1k_views": 0.0
   },
@@ -134,181 +207,441 @@
    "title": "Why Movie Popcorn Costs So Much #movies #business",
    "published": "2026-12-27",
    "privacy": "public",
-   "script": "ul011_movie_popcorn",
+   "duration_s": 45.0,
    "views": 24,
    "likes": 2,
    "comments": 0,
+   "analytics_views": 24,
+   "engaged_views": 7,
+   "watch_minutes": 2.0,
    "avg_view_pct": 43.9,
    "subs_gained": 0,
-   "duration_s": 43.3,
+   "stay_rate": 0.292,
+   "script": "ul011_movie_popcorn",
    "views_over_time": {
-    "total": 0,
+    "day1": 23,
+    "day3": 24,
+    "day7": 24,
+    "total": 24,
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 0.8586
+   "score": 0.7754
   },
   "FHhxu3WzMyg": {
    "title": "Why You Can't Just Buy a Birkin Bag #hermes #business",
    "published": "2026-12-26",
    "privacy": "public",
-   "script": "ul010_hermes_birkin",
+   "duration_s": 49.0,
    "views": 33,
    "likes": 1,
    "comments": 0,
+   "analytics_views": 33,
+   "engaged_views": 14,
+   "watch_minutes": 6.0,
    "avg_view_pct": 55.6,
    "subs_gained": 0,
-   "duration_s": 48.6,
+   "stay_rate": 0.424,
+   "script": "ul010_hermes_birkin",
    "views_over_time": {
-    "total": 0,
+    "day1": 25,
+    "day3": 33,
+    "day7": 33,
+    "total": 33,
     "stalled_on": null
    },
+   "drop": {
+    "swipe_loss": 0.184,
+    "steepest": {
+     "at_s": 4.9,
+     "loss": 0.118
+    },
+    "kept_at_end": 0.235,
+    "half_life_s": 13.2
+   },
+   "drop_line": {
+    "start": 0.0,
+    "end": 5.52,
+    "line": "Hermès' boss on its bags: whatever we have, we put on the shelf, and it goes.",
+    "source": "estimated from words"
+   },
+   "curve10": [
+    0.8571,
+    0.7143,
+    0.5714,
+    0.5714,
+    0.6429,
+    0.5,
+    0.3571,
+    0.3571,
+    0.3571,
+    0.2143
+   ],
    "subs_per_1k_views": 0.0,
-   "score": 1.0807
+   "score": 1.0516
   },
   "jflu9WnD5Ok": {
    "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
    "published": "2026-12-25",
    "privacy": "public",
-   "script": "ul008_chickfila_sundays",
+   "duration_s": 53.0,
    "views": 72,
    "likes": 2,
    "comments": 0,
-   "avg_view_pct": 68.8,
+   "analytics_views": 72,
+   "engaged_views": 31,
+   "watch_minutes": 19.0,
+   "avg_view_pct": 67.0,
    "subs_gained": 0,
-   "duration_s": 52.3,
+   "stay_rate": 0.431,
+   "script": "ul008_chickfila_sundays",
    "views_over_time": {
-    "total": 0,
-    "stalled_on": null
+    "day1": 70,
+    "day3": 72,
+    "day7": 72,
+    "total": 72,
+    "stalled_on": "2026-12-26",
+    "views_at_stall": 70
    },
+   "drop": {
+    "swipe_loss": 0.126,
+    "steepest": {
+     "at_s": 6.4,
+     "loss": 0.156
+    },
+    "kept_at_end": 0.356,
+    "half_life_s": 14.8
+   },
+   "drop_line": {
+    "start": 5.14,
+    "end": 9.89,
+    "line": "Its CEO says they're not trying to scrape out every penny.",
+    "source": "estimated from words"
+   },
+   "curve10": [
+    1.129,
+    0.8065,
+    0.7097,
+    0.5806,
+    0.5806,
+    0.5806,
+    0.5484,
+    0.5161,
+    0.5161,
+    0.4516
+   ],
    "subs_per_1k_views": 0.0,
-   "score": 1.7017
+   "score": 1.6482
   },
   "J9yjTkl1nyY": {
    "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
    "published": "2026-12-24",
    "privacy": "public",
-   "script": "ul009_visa_network",
+   "duration_s": 52.0,
    "views": 17,
    "likes": 0,
    "comments": 0,
+   "analytics_views": 17,
+   "engaged_views": 9,
+   "watch_minutes": 5.0,
    "avg_view_pct": 54.0,
    "subs_gained": 0,
-   "duration_s": 51.9,
+   "stay_rate": 0.529,
+   "script": "ul009_visa_network",
    "views_over_time": {
-    "total": 0,
+    "day1": 16,
+    "day3": 17,
+    "day7": 17,
+    "total": 17,
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 0.7689
+   "score": 0.7821
   },
   "W-w7ggz9TmQ": {
    "title": "Google Paid Apple $20 Billion in One Year. Why? #apple #business",
    "published": "2026-12-23",
    "privacy": "public",
-   "script": "ul006_google_pays_apple",
+   "duration_s": 51.0,
    "views": 22,
    "likes": 0,
    "comments": 0,
+   "analytics_views": 22,
+   "engaged_views": 12,
+   "watch_minutes": 6.0,
    "avg_view_pct": 65.5,
    "subs_gained": 0,
-   "duration_s": 50.4,
+   "stay_rate": 0.545,
+   "script": "ul006_google_pays_apple",
    "views_over_time": {
-    "total": 0,
+    "day1": 21,
+    "day3": 22,
+    "day7": 22,
+    "total": 22,
     "stalled_on": null
    },
+   "drop": {
+    "swipe_loss": 0.118,
+    "steepest": {
+     "at_s": 7.6,
+     "loss": 0.118
+    },
+    "kept_at_end": 0.235,
+    "half_life_s": 19.4
+   },
+   "drop_line": {
+    "start": 4.22,
+    "end": 7.74,
+    "line": "Just to be the default search on your iPhone.",
+    "source": "estimated from words"
+   },
+   "curve10": [
+    1.25,
+    1.0,
+    0.8333,
+    0.6667,
+    0.5833,
+    0.5833,
+    0.5,
+    0.3333,
+    0.3333,
+    0.25
+   ],
    "subs_per_1k_views": 0.0,
-   "score": 0.9269
+   "score": 0.9484
   },
   "UaXkRHeloyQ": {
    "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
    "published": "2026-12-22",
    "privacy": "public",
-   "script": "ul003_delta_amex",
+   "duration_s": 52.0,
    "views": 20,
    "likes": 0,
    "comments": 0,
+   "analytics_views": 20,
+   "engaged_views": 14,
+   "watch_minutes": 7.0,
    "avg_view_pct": 57.2,
    "subs_gained": 0,
-   "duration_s": 50.7,
+   "stay_rate": 0.7,
+   "script": "ul003_delta_amex",
    "views_over_time": {
-    "total": 0,
+    "day1": 19,
+    "day3": 20,
+    "day7": 20,
+    "total": 20,
     "stalled_on": null
    },
+   "drop": {
+    "swipe_loss": 0.067,
+    "steepest": {
+     "at_s": 9.9,
+     "loss": 0.2
+    },
+    "kept_at_end": 0.267,
+    "half_life_s": 26.5
+   },
+   "drop_line": {
+    "start": 6.55,
+    "end": 10.4,
+    "line": "This is Unseen Ledger, where we follow the money.",
+    "source": "estimated from words"
+   },
+   "curve10": [
+    1.0,
+    0.7143,
+    0.6429,
+    0.5714,
+    0.5714,
+    0.5714,
+    0.5,
+    0.2857,
+    0.2857,
+    0.2143
+   ],
    "subs_per_1k_views": 0.0,
-   "score": 0.8485
+   "score": 0.9128
   },
   "toTdXrZFBm8": {
    "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
    "published": "2026-12-21",
    "privacy": "public",
-   "script": "ul007_rolex_scarcity",
+   "duration_s": 52.0,
    "views": 39,
    "likes": 0,
    "comments": 0,
+   "analytics_views": 39,
+   "engaged_views": 19,
+   "watch_minutes": 6.0,
    "avg_view_pct": 36.0,
    "subs_gained": 0,
-   "duration_s": 50.0,
+   "stay_rate": 0.487,
+   "script": "ul007_rolex_scarcity",
    "views_over_time": {
-    "total": 0,
+    "day1": 25,
+    "day3": 39,
+    "day7": 39,
+    "total": 39,
     "stalled_on": null
    },
+   "drop": {
+    "swipe_loss": 0.143,
+    "steepest": {
+     "at_s": 8.8,
+     "loss": 0.238
+    },
+    "kept_at_end": 0.19,
+    "half_life_s": 8.8
+   },
+   "drop_line": {
+    "start": 7.8,
+    "end": 11.51,
+    "line": "This is Unseen Ledger, where we follow the money.",
+    "source": "estimated from words"
+   },
+   "curve10": [
+    0.8421,
+    0.4737,
+    0.4211,
+    0.3684,
+    0.3158,
+    0.2632,
+    0.2105,
+    0.2105,
+    0.2105,
+    0.2105
+   ],
    "subs_per_1k_views": 0.0,
-   "score": 1.0313
+   "score": 1.0317
   },
   "hVwNhN71r64": {
    "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
    "published": "2026-12-20",
    "privacy": "public",
-   "script": "ul005_starbucks_stored_value",
+   "duration_s": 55.0,
    "views": 13,
    "likes": 0,
    "comments": 0,
+   "analytics_views": 13,
+   "engaged_views": 7,
+   "watch_minutes": 3.0,
    "avg_view_pct": 35.3,
    "subs_gained": 0,
-   "duration_s": 53.8,
+   "stay_rate": 0.538,
+   "script": "ul005_starbucks_stored_value",
    "views_over_time": {
-    "total": 0,
+    "day1": 12,
+    "day3": 13,
+    "day7": 13,
+    "total": 13,
     "stalled_on": null
    },
    "subs_per_1k_views": 0.0,
-   "score": 0.5919
+   "score": 0.6041
   },
   "gjYahdtOyOs": {
    "title": "Why Printer Ink Costs More Than Champagne #hp #business",
    "published": "2026-12-19",
    "privacy": "public",
-   "script": "ul004_printer_ink",
+   "duration_s": 55.0,
    "views": 52,
    "likes": 2,
    "comments": 1,
+   "analytics_views": 52,
+   "engaged_views": 24,
+   "watch_minutes": 19.0,
    "avg_view_pct": 66.6,
    "subs_gained": 1,
-   "duration_s": 54.1,
+   "stay_rate": 0.462,
+   "script": "ul004_printer_ink",
    "views_over_time": {
-    "total": 0,
+    "day1": 51,
+    "day3": 52,
+    "day7": 52,
+    "total": 52,
     "stalled_on": null
    },
+   "drop": {
+    "swipe_loss": 0.091,
+    "steepest": {
+     "at_s": 5.5,
+     "loss": 0.182
+    },
+    "kept_at_end": 0.303,
+    "half_life_s": 18.2
+   },
+   "drop_line": {
+    "start": 4.9,
+    "end": 9.79,
+    "line": "And HP's CEO called customers who skip HP ink a bad investment.",
+    "source": "estimated from words"
+   },
+   "curve10": [
+    1.125,
+    0.8333,
+    0.75,
+    0.6667,
+    0.6667,
+    0.625,
+    0.5,
+    0.4583,
+    0.4583,
+    0.25
+   ],
    "subs_per_1k_views": 19.23,
-   "score": 1.4321
+   "score": 1.4177
   },
   "u3Sp67M_itI": {
    "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
    "published": "2026-12-18",
    "privacy": "public",
-   "script": "ul002_mcdonalds_real_estate",
+   "duration_s": 52.0,
    "views": 248,
    "likes": 5,
    "comments": 0,
+   "analytics_views": 248,
+   "engaged_views": 141,
+   "watch_minutes": 55.0,
    "avg_view_pct": 41.3,
    "subs_gained": 0,
-   "duration_s": 50.8,
+   "stay_rate": 0.569,
+   "script": "ul002_mcdonalds_real_estate",
    "views_over_time": {
-    "total": 0,
+    "day1": 219,
+    "day3": 248,
+    "day7": 248,
+    "total": 248,
     "stalled_on": null
    },
+   "drop": {
+    "swipe_loss": 0.019,
+    "steepest": {
+     "at_s": 6.2,
+     "loss": 0.244
+    },
+    "kept_at_end": 0.218,
+    "half_life_s": 10.9
+   },
+   "drop_line": {
+    "start": 4.95,
+    "end": 7.84,
+    "line": "Because McDonald's is secretly a landlord.",
+    "source": "estimated from words"
+   },
+   "curve10": [
+    0.9787,
+    0.5532,
+    0.3901,
+    0.3404,
+    0.3191,
+    0.2979,
+    0.2695,
+    0.2624,
+    0.2482,
+    0.1489
+   ],
    "subs_per_1k_views": 0.0,
-   "score": 2.7099
+   "score": 2.7967
   }
  }
 }

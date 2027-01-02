@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-31 19:30Z",
+ "checked": "2027-01-02 05:52Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "channel_id": "UCsJYxGl5d6YRER1oVWX4DCg",
- "retention": "ok: 13 videos",
+ "retention": "ok: 15 videos",
  "subscribers": 5,
  "missing_from_channel": {},
  "gone_videos": {},
@@ -12,8 +12,8 @@
    "published": "2026-12-31",
    "privacy": "public",
    "script": "costco_chicken_01",
-   "views": 0,
-   "likes": 0,
+   "views": 28,
+   "likes": 3,
    "comments": 0
   },
   "t8lGm255asI": {
@@ -21,8 +21,8 @@
    "published": "2026-12-31",
    "privacy": "public",
    "script": "ul017_ikea_maze",
-   "views": 584,
-   "likes": 8,
+   "views": 1266,
+   "likes": 9,
    "comments": 0
   },
   "MBwWE9cMImo": {
@@ -30,8 +30,8 @@
    "published": "2026-12-31",
    "privacy": "public",
    "script": "ul001_costco_hot_dog",
-   "views": 401,
-   "likes": 8,
+   "views": 731,
+   "likes": 10,
    "comments": 0
   },
   "wLGRvbGHhpk": {
@@ -39,9 +39,25 @@
    "published": "2026-12-30",
    "privacy": "public",
    "script": "ul019_planet_fitness",
-   "views": 1148,
+   "views": 1162,
    "likes": 3,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 72.5,
+   "avg_view_s": 22.0,
+   "analytics_views": 1150,
+   "subs_gained": 1,
+   "curve10": [
+    1.18,
+    0.96,
+    0.81,
+    0.74,
+    0.68,
+    0.63,
+    0.59,
+    0.58,
+    0.53,
+    0.49
+   ]
   },
   "Ab_fxqjDZ04": {
    "title": "Arm Barely Makes Chips, Yet Earns on Billions #arm #business",
@@ -50,7 +66,11 @@
    "script": "ul018_arm_royalties",
    "views": 10,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 13.5,
+   "avg_view_s": 6.0,
+   "analytics_views": 10,
+   "subs_gained": 0
   },
   "jN1zRKaZsWA": {
    "title": "Why In-N-Out Will Never Franchise #innout #business",
@@ -60,9 +80,9 @@
    "views": 13,
    "likes": 0,
    "comments": 1,
-   "avg_view_pct": 75.0,
-   "avg_view_s": 36.0,
-   "analytics_views": 11,
+   "avg_view_pct": 66.3,
+   "avg_view_s": 32.0,
+   "analytics_views": 13,
    "subs_gained": 0
   },
   "TMCofoV6Adw": {
@@ -73,8 +93,8 @@
    "views": 10,
    "likes": 1,
    "comments": 0,
-   "avg_view_pct": 44.7,
-   "avg_view_s": 25.0,
+   "avg_view_pct": 49.8,
+   "avg_view_s": 28.0,
    "analytics_views": 10,
    "subs_gained": 0
   },
@@ -86,9 +106,9 @@
    "views": 4,
    "likes": 1,
    "comments": 0,
-   "avg_view_pct": 49.1,
-   "avg_view_s": 143.0,
-   "analytics_views": 3,
+   "avg_view_pct": 32.9,
+   "avg_view_s": 96.0,
+   "analytics_views": 4,
    "subs_gained": 0
   },
   "DayEBfI4Fe4": {
@@ -125,9 +145,9 @@
    "views": 72,
    "likes": 2,
    "comments": 0,
-   "avg_view_pct": 68.8,
-   "avg_view_s": 36.0,
-   "analytics_views": 70,
+   "avg_view_pct": 67.0,
+   "avg_view_s": 35.0,
+   "analytics_views": 72,
    "subs_gained": 0
   },
   "J9yjTkl1nyY": {

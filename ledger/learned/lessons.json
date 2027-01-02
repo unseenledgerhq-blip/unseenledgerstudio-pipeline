@@ -1,10 +1,13 @@
 {
- "updated": "2026-12-31 19:30Z",
+ "updated": "2027-01-02 05:52Z",
  "lessons": [
-  "Story type \"store tricks\" over \"holds your money\": 3.4x the score (3 vs 2 Shorts, views x % watched).",
-  "Format \"v2\" over \"v1\"; A real place on screen \"yes\" over \"no\": 3.0x the score (3 vs 14 Shorts, views x % watched).",
-  "First lines \"question\" over \"statement\": 2.7x the score (3 vs 13 Shorts, views x % watched).",
-  "Titles \"question\" over \"statement\": 2.3x the score (6 vs 11 Shorts, views x % watched).",
-  "Scripts \"up to 90 words\" over \"over 90 words\": 1.9x the score (2 vs 14 Shorts, views x % watched)."
+  "\"McDonald's Is Secretly a Landlord #mcdonalds #business\": 24% of viewers left around 6.2 s, during \"Because McDonald's is secretly a landlord.\" (timing estimated).",
+  "\"Why Rolex Makes Fewer Watches on Purpose #rolex #business\": 24% of viewers left around 8.8 s, during \"This is Unseen Ledger, where we follow the money.\" (timing estimated).",
+  "\"Amex Paid Delta More Than Delta's Whole Profit #delta #business\": 20% of viewers left around 9.9 s, during \"This is Unseen Ledger, where we follow the money.\" (timing estimated).",
+  "Typical swipe-away in the first 3 s: 12% of viewers.",
+  "Story type \"store tricks\" over \"clever business model\": 4.1x the score (3 vs 2 Shorts, views x % watched).",
+  "Format \"v2\" over \"v1\"; A real place on screen \"yes\" over \"no\": 3.2x the score (3 vs 14 Shorts, views x % watched).",
+  "First lines \"question\" over \"statement\": 3.2x the score (3 vs 13 Shorts, views x % watched).",
+  "Scripts \"up to 90 words\" over \"over 90 words\": 2.3x the score (2 vs 14 Shorts, views x % watched)."
  ]
 }

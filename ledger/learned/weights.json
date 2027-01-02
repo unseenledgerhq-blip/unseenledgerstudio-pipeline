@@ -1,105 +1,105 @@
 {
- "updated": "2027-01-02 02:46Z",
+ "updated": "2027-01-02 05:52Z",
  "scored": 17,
  "confident": true,
  "k_shrink": 2,
  "scores": {
-  "wbccynT6w3M": 0.1325,
-  "t8lGm255asI": 4.5267,
-  "MBwWE9cMImo": 3.751,
-  "wLGRvbGHhpk": 6.3467,
-  "Ab_fxqjDZ04": 0.5923,
-  "jN1zRKaZsWA": 0.7421,
-  "TMCofoV6Adw": 0.5572,
-  "DayEBfI4Fe4": 0.8586,
-  "FHhxu3WzMyg": 1.0807,
-  "jflu9WnD5Ok": 1.7017,
-  "J9yjTkl1nyY": 0.7689,
-  "W-w7ggz9TmQ": 0.9269,
-  "UaXkRHeloyQ": 0.8485,
-  "toTdXrZFBm8": 1.0313,
-  "hVwNhN71r64": 0.5919,
-  "gjYahdtOyOs": 1.4321,
-  "u3Sp67M_itI": 2.7099
+  "wbccynT6w3M": 1.0,
+  "t8lGm255asI": 6.7242,
+  "MBwWE9cMImo": 5.1095,
+  "wLGRvbGHhpk": 6.9012,
+  "Ab_fxqjDZ04": 0.3533,
+  "jN1zRKaZsWA": 0.7298,
+  "TMCofoV6Adw": 0.6192,
+  "DayEBfI4Fe4": 0.7754,
+  "FHhxu3WzMyg": 1.0516,
+  "jflu9WnD5Ok": 1.6482,
+  "J9yjTkl1nyY": 0.7821,
+  "W-w7ggz9TmQ": 0.9484,
+  "UaXkRHeloyQ": 0.9128,
+  "toTdXrZFBm8": 1.0317,
+  "hVwNhN71r64": 0.6041,
+  "gjYahdtOyOs": 1.4177,
+  "u3Sp67M_itI": 2.7967
  },
  "lifts": {
   "format": {
    "v1": {
-    "lift": 0.849,
+    "lift": 0.938,
     "n": 14
    },
    "v2": {
-    "lift": 2.55,
+    "lift": 2.985,
     "n": 3
    }
   },
   "title": {
    "statement": {
-    "lift": 0.806,
+    "lift": 0.91,
     "n": 11
    },
    "question": {
-    "lift": 1.839,
+    "lift": 2.031,
     "n": 6
    }
   },
   "place": {
    "no": {
-    "lift": 0.849,
+    "lift": 0.938,
     "n": 14
    },
    "yes": {
-    "lift": 2.55,
+    "lift": 2.985,
     "n": 3
    }
   },
   "story_type": {
    "other": {
-    "lift": 0.51,
+    "lift": 1.0,
     "n": 1
    },
    "store tricks": {
-    "lift": 2.55,
+    "lift": 2.985,
     "n": 3
    },
    "clever business model": {
-    "lift": 0.821,
+    "lift": 0.725,
     "n": 2
    },
    "less on purpose": {
-    "lift": 1.059,
+    "lift": 1.045,
     "n": 4
    },
    "holds your money": {
-    "lift": 0.758,
+    "lift": 0.782,
     "n": 2
    },
    "pricing psychology": {
-    "lift": 1.053,
+    "lift": 1.024,
     "n": 2
    },
    "hidden money maker": {
-    "lift": 1.163,
+    "lift": 1.193,
     "n": 3
    }
   },
   "hook": {
    "question": {
-    "lift": 2.55,
+    "lift": 2.985,
     "n": 3
    },
    "statement": {
-    "lift": 0.961,
+    "lift": 0.934,
     "n": 13
    }
   },
   "length": {
    "up to 90 words": {
-    "lift": 2.03,
+    "lift": 2.421,
     "n": 2
    },
    "over 90 words": {
-    "lift": 1.082,
+    "lift": 1.058,
     "n": 14
    }
   }
