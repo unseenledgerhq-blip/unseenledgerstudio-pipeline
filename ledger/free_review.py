@@ -43,6 +43,8 @@ STATUS = LOG / "_status.json"
 FALLBACK_A = GEMINI_FIXED_A = ("gemini-3.8-pro", "gemini-2.5-pro")   # used only if the model list can't be read
 _A_USED = ["openai/gpt-4.1"]
 _B_USED = [""]
+import threading  # noqa: E402
+_CAL_LOCK = threading.Lock()
 _STICK: dict = {}    # the model each reviewer answered from first in this run; later calls go to it first, so a
                      # Short and the winners' bar are read by the same two models (Jan 2: A moved between models)
 
@@ -634,14 +636,15 @@ def video_gate(stem: str, bar: float, made=None) -> dict:
     if isinstance(made, str):
         return {"video": False, "why": made}
     va, vb = video_scores(stem, made=made)              # sets this run's two models
-    try:
-        vc = video_cal()
-        same = vc.get("models") == reviewer_models()
-    except SystemExit:
-        same = False
-    if not same:                                        # no bar yet, or other models read it: read the winners now
-        calibrate_video()
-        vc = video_cal()
+    with _CAL_LOCK:                                     # scripts run side by side read the winners once
+        try:
+            vc = video_cal()
+            same = vc.get("models") == reviewer_models()
+        except SystemExit:
+            same = False
+        if not same:                                    # no bar yet, or other models read it: read the winners now
+            calibrate_video()
+            vc = video_cal()
     record_video(spec, va, vb, models=reviewer_models(),
                  pass_mark=float(vc["bar"]), item_min=float(vc["item_min"]))
     v_ok, v_why = gates.video(spec)
@@ -819,6 +822,32 @@ def record(state: str, why: str = "", **extra) -> None:
                                   "why": why, **extra}, indent=1) + "\n")
 
 
+PARALLEL = 3          # held scripts worked side by side in one run (6 Gemini keys; a runner has 4 cores)
+
+
+def queue_scripts(n: int = 10) -> list[str]:
+    """Held scripts that have not been uploaded, in id order: the backlog a "queue" run works through."""
+    out = []
+    for p in sorted((ROOT / "scripts").glob("*.json")):
+        try:
+            d = json.loads(p.read_text())
+        except ValueError:
+            continue
+        if d.get("hold") and not (ROOT / "uploads" / f"{p.stem}.json").exists():
+            out.append(p.stem)
+    return out[:n]
+
+
+def _one(stem: str, rounds: int, bar: float) -> dict:
+    try:
+        log = loop(stem, rounds, bar)
+        g = log.get("gates") or {}
+        return {"id": stem, "best_low": log.get("best_low"), "topic": g.get("topic"), "video": g.get("video"),
+                "why": g.get("video_why") or g.get("why") or ""}
+    except (Duplicate, SystemExit, Exception) as e:     # noqa: BLE001 - one script's failure never stops the rest
+        return {"id": stem, "skipped": f"{type(e).__name__}: {e}"[:300]}
+
+
 def run(a) -> dict:
     if a.mode == "calibrate":
         return calibrate()
@@ -826,8 +855,15 @@ def run(a) -> dict:
         raise ValueError("loop needs a script id")
     if a.bar == "winners" and (not CAL.exists() or json.loads(CAL.read_text()).get("bar") is None):
         calibrate()
-    log = loop(a.script, min(a.rounds, 20), bar_value(a.bar))
-    return {k: log[k] for k in ("id", "bar", "best_low")}
+    stems = queue_scripts() if a.script.strip() == "queue" else [x.strip() for x in a.script.split(",") if x.strip()]
+    rounds, bar = min(a.rounds, 20), bar_value(a.bar)
+    if len(stems) == 1:
+        log = loop(stems[0], rounds, bar)
+        return {k: log[k] for k in ("id", "bar", "best_low")}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=PARALLEL) as ex:
+        res = list(ex.map(lambda st: _one(st, rounds, bar), stems))
+    return {"bar": bar, "scripts": res, "passed": [r["id"] for r in res if r.get("topic") and r.get("video")]}
 
 
 def main() -> None:

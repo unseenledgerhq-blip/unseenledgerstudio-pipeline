@@ -681,3 +681,39 @@ def test_gate_two_keeps_the_bar_when_the_same_models_read_it(monkeypatch, tmp_pa
     monkeypatch.setattr(F, "video_scores", lambda stem, made=None: (v, v))
     out = F.video_gate("ul098_t", 8.5, made=(tmp_path, [], {}))
     assert out["video_bar"] == 6.0 and out["video"] is False     # 5.1 is under the 5.4 line floor
+
+
+# ---- Jan 2 (owner: "No videos posted is not acceptable"): one free run works several held scripts side by side;
+# ---- one that fails or repeats never stops the others.
+
+def test_a_loop_run_takes_several_scripts_and_one_failure_never_stops_the_rest(monkeypatch, tmp_path):
+    monkeypatch.setattr(F, "CAL", tmp_path / "cal.json")
+    (tmp_path / "cal.json").write_text('{"bar": 8.5}')
+    seen = []
+
+    def fake_loop(stem, rounds, bar):
+        seen.append(stem)
+        if stem == "ul002_b":
+            raise F.Duplicate("ul002_b repeats ul001")
+        return {"id": stem, "bar": bar, "best_low": 8.6, "gates": {"topic": True, "video": stem == "ul003_c"}}
+    monkeypatch.setattr(F, "loop", fake_loop)
+    a = F.argparse.Namespace(mode="loop", script="ul001_a, ul002_b,ul003_c", rounds=20, bar="winners")
+    out = F.run(a)
+    assert sorted(seen) == ["ul001_a", "ul002_b", "ul003_c"]
+    by = {o["id"]: o for o in out["scripts"]}
+    assert by["ul002_b"]["skipped"].startswith("Duplicate") and by["ul003_c"]["video"] is True
+    assert out["passed"] == ["ul003_c"]
+
+
+def test_queue_picks_held_scripts_that_have_not_passed_or_posted(monkeypatch, tmp_path):
+    sd = tmp_path / "scripts"
+    sd.mkdir()
+    (tmp_path / "uploads").mkdir()
+    for stem, hold in (("ul001_a", False), ("ul002_b", True), ("ul003_c", True), ("ul004_d", True)):
+        d = {"id": stem, "title": stem}
+        if hold:
+            d["hold"] = "new script"
+        (sd / f"{stem}.json").write_text(F.json.dumps(d))
+    (tmp_path / "uploads" / "ul004_d.json").write_text('{"video_id": "x"}')
+    monkeypatch.setattr(F, "ROOT", tmp_path)
+    assert F.queue_scripts(5) == ["ul002_b", "ul003_c"]

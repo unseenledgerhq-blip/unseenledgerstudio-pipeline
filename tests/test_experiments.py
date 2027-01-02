@@ -68,3 +68,17 @@ def test_publish_time_uses_tested_slot(tmp_path):
     (tmp_path / "uploads" / "_experiment_next.json").write_text(json.dumps({"publish_et": "17:00"}))
     assert publish_time(str(tmp_path), "Unseen Ledger", now) == "2026-12-24T22:00:00Z"
     assert publish_time(str(tmp_path), "Blobby World", now) is None
+
+
+def test_a_script_marked_publish_now_goes_public_at_once(tmp_path):
+    """Owner 2027-01-02 8:48 AM ET: "I need to post now" - a passing Short can skip the noon slot."""
+    import datetime as dt
+    import json
+    from shorts.upload_short import publish_time
+    (tmp_path / "channel.json").write_text(json.dumps({"channel": "Unseen Ledger", "publish_et": "12:00"}))
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "ul098_t.json").write_text(json.dumps({"id": "ul098_t", "publish": "now"}))
+    (tmp_path / "scripts" / "ul099_t.json").write_text(json.dumps({"id": "ul099_t"}))
+    now = dt.datetime(2026, 12, 24, 15, 0, tzinfo=dt.timezone.utc)
+    assert publish_time(str(tmp_path), "Unseen Ledger", now, script_id="ul098_t") is None
+    assert publish_time(str(tmp_path), "Unseen Ledger", now, script_id="ul099_t") == "2026-12-24T17:00:00Z"
