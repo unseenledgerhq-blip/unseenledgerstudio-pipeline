@@ -226,18 +226,18 @@
     "x": 5.6,
     "y": 4.4,
     "z": 2.4,
-    "size": 0.75,
+    "size": 0.95,
     "color": "white",
     "hidden": true
    },
    {
     "id": "till",
-    "kind": "counter",
-    "x": 8.6,
-    "y": 1.2,
-    "w": 0.8,
-    "d": 1.8,
-    "h": 1.0,
+    "kind": "register",
+    "x": 8.7,
+    "y": 6.2,
+    "w": 1.1,
+    "d": 0.8,
+    "h": 0.9,
     "color": "pink"
    }
   ],
@@ -374,6 +374,22 @@
    ],
    "beats": [
     {
+     "do": "walk",
+     "who": "you",
+     "at": 0.0,
+     "path": [
+      [
+       4.2,
+       5.9
+      ],
+      [
+       6.6,
+       5.9
+      ]
+     ],
+     "speed": 1.1
+    },
+    {
      "do": "show",
      "id": "p44",
      "say": "$44"
@@ -450,6 +466,12 @@
      "who": "you",
      "say": "best",
      "face": "happy"
+    },
+    {
+     "do": "pick",
+     "who": "you",
+     "say": "best",
+     "color": "blue"
     }
    ]
   },
@@ -605,6 +627,12 @@
      "say": "down",
      "face": "happy",
      "mark": "!"
+    },
+    {
+     "do": "pick",
+     "who": "a",
+     "say": "down",
+     "color": "blue"
     }
    ]
   },
@@ -663,6 +691,12 @@
      "say": "more",
      "style": "big",
      "sy": 0.47
+    },
+    {
+     "do": "pick",
+     "who": "b",
+     "say": "sell",
+     "color": "blue"
     }
    ]
   },
