@@ -5,19 +5,19 @@
  "gates": {
   "topic": true,
   "video": false,
-  "video_why": "free-a: under 5.47 on acting_motion 5.07",
+  "video_why": "free-a: under 5.47 on acting_motion 5.1",
   "video_scores": [
-   6.3,
-   8.4
+   6.23,
+   6.37
   ],
   "video_bar": 6.07,
   "video_fixes": [
-   "Increase character animation with dynamic gestures or walking rather than static postures.",
-   "Introduce subtle punch-ins on key data points to vary visual perspective across the 30 seconds.",
-   "Improve text contrast on lower on-screen captions against the floor plane.",
-   "Animate character movements more dynamically so shoppers physically react or interact with the price tags.",
-   "Incorporate subtle camera reframing or zooms between major script beats to maintain visual engagement across 30 seconds.",
-   "Make character animations more active, like shoppers physically picking up clothes or shrugging when looking at price tags."
+   "Add character gestures and varied walking paths to avoid static staging.",
+   "Introduce subtle camera zooms or framing shifts to break up the static isometric view.",
+   "Refine the final line for a smoother audio-visual loop into the opening question.",
+   "Increase character animation and expressive gestures during buying moments.",
+   "Add visual emphasis or glow to the winning $49 stack to improve instant clarity.",
+   "Refine the final frame transition to seamlessly loop back into the hook."
   ]
  },
  "best_low": null
