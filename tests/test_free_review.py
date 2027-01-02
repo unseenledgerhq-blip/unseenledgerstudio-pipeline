@@ -274,3 +274,93 @@ def test_the_loop_keeps_its_rounds_when_a_later_round_cannot_be_scored(monkeypat
     log = F.loop("ul098_t", 20, 8.5)
     assert log["rounds"][0]["a"] == 7.0 and "could not score" in log["rounds"][-1]["result"]
     assert (tmp_path / "logs" / "ul098_t.json").exists() and log["best_low"] == 7.0
+
+
+# ---- gate 1 and gate 2 recorded by the free reviewers once the loop reaches the calibrated bar ----
+
+def _items(v):
+    return {k: v for k in F.ITEMS}
+
+
+def test_gate_one_is_recorded_with_every_rubric_line_and_the_blind_cold_open(monkeypatch, tmp_path):
+    import gates
+    scores = tmp_path / "gate_scores.json"
+    monkeypatch.setattr(gates, "SCORES", scores)
+    monkeypatch.setattr(gates, "FREE", tmp_path / "free" / "_gate_scores.json")
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    r = {"a": {"scores": _items(8.8), "overall": 8.9}, "b": {"scores": _items(8.6), "overall": 8.6}, "low": 8.6}
+    F.record_topic(spec, r, {"cold_open": 8.2, "overall": 8.2}, models={"a": "m1", "b": "m2", "cold": "m3"})
+    ok, why = gates.topic(spec)
+    assert ok, why
+    entry = gates.load()["topic"]["ul098_t"]
+    assert entry["reviewers"]["free-a"]["items"]["cold_open"] == 8.2 and "free" in entry["note"]
+
+
+def test_gate_one_fails_honestly_when_a_line_is_low(monkeypatch, tmp_path):
+    import gates
+    scores = tmp_path / "gate_scores.json"
+    monkeypatch.setattr(gates, "SCORES", scores)
+    monkeypatch.setattr(gates, "FREE", tmp_path / "free" / "_gate_scores.json")
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    low = _items(8.8)
+    low["number"] = 7.0
+    F.record_topic(spec, {"a": {"scores": low, "overall": 8.9}, "b": {"scores": _items(8.6), "overall": 8.6},
+                          "low": 8.6}, {"cold_open": 8.0}, models={})
+    assert gates.topic(spec)[0] is False
+
+
+def test_cold_open_and_video_frame_times():
+    assert F.cold_times() == ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0"]
+    t = F.video_times(30.0, n=18)
+    assert t[0] == "0.0" and len(t) == 18 and float(t[-1]) < 30.0
+
+
+def test_words_in_first_five_seconds_come_from_the_timeline():
+    tl = [{"start": 0.0, "dur": 3.0, "lines": ["Why do prices end in 9?"]},
+          {"start": 3.0, "dur": 4.0, "lines": ["You'd think it's a trick."]},
+          {"start": 7.0, "dur": 4.0, "lines": ["It isn't."]}]
+    assert F.first_words(tl) == "Why do prices end in 9? You'd think it's a trick."
+
+
+def test_gate_two_is_recorded_under_the_script_hash(monkeypatch, tmp_path):
+    import gates
+    scores = tmp_path / "gate_scores.json"
+    monkeypatch.setattr(gates, "SCORES", scores)
+    monkeypatch.setattr(gates, "FREE", tmp_path / "free" / "_gate_scores.json")
+    spec = _spec()
+    spec["id"] = "ul098_t"
+    va = {"scores": {k: 8.7 for k in gates.VIDEO_RUBRIC}, "overall": 8.7}
+    vb = {"scores": {k: 8.5 for k in gates.VIDEO_RUBRIC}, "overall": 8.5}
+    F.record_video(spec, va, vb, models={})
+    assert gates.video(spec)[0] is True
+
+
+def test_the_loop_runs_both_gates_when_it_reaches_the_bar(monkeypatch, tmp_path):
+    p = tmp_path / "ul098_t.json"
+    spec = _spec()
+    spec.update({"id": "ul098_t", "title": "Why X?"})
+    p.write_text(F.json.dumps(spec))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    monkeypatch.setattr(F, "LOG", tmp_path / "logs")
+    import concepts
+    monkeypatch.setattr(concepts, "check_script", lambda path, online=True: None)
+    monkeypatch.setattr(F, "storyboard", lambda path: b"")
+    monkeypatch.setattr(F, "review", lambda s, i: {"a": {"overall": 8.9, "scores": {}}, "b": {"overall": 8.6, "scores": {}},
+                                                   "low": 8.6})
+    ran = []
+    monkeypatch.setattr(F, "run_gates", lambda stem, r, bar: ran.append((stem, bar)) or {"topic": True, "video": True})
+    log = F.loop("ul098_t", 20, 8.5)
+    assert ran == [("ul098_t", 8.5)] and log["gates"] == {"topic": True, "video": True}
+
+
+def test_free_scores_count_with_the_main_scores_and_the_newer_date_wins(monkeypatch, tmp_path):
+    import gates
+    monkeypatch.setattr(gates, "SCORES", tmp_path / "gate_scores.json")
+    monkeypatch.setattr(gates, "FREE", tmp_path / "free.json")
+    (tmp_path / "gate_scores.json").write_text('{"topic": {"a": {"date": "2026-12-30", "x": 1}}, "video": {}}')
+    (tmp_path / "free.json").write_text('{"topic": {"a": {"date": "2027-01-02", "x": 2}, "b": {"date": "2027-01-02"}}}')
+    got = gates.load()["topic"]
+    assert got["a"]["x"] == 2 and "b" in got
+    assert gates.load(tmp_path / "gate_scores.json")["topic"]["a"]["x"] == 1

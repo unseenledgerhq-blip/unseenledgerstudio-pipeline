@@ -29,9 +29,21 @@ VIDEO_RUBRIC = ("hook", "acting_motion", "steady_camera", "clarity", "pacing", "
                 "title_frame0", "place")
 
 
+FREE = ROOT / "free_reviews" / "_gate_scores.json"   # written by the free review run (its workflow saves free_reviews/)
+
+
 def load(path: Path | None = None) -> dict:
+    """The scores. With no path: ledger/gate_scores.json plus the free review run's scores, newer date winning."""
     p = path or SCORES
-    return json.loads(p.read_text()) if p.exists() else {"topic": {}, "video": {}}
+    out = json.loads(p.read_text()) if p.exists() else {"topic": {}, "video": {}}
+    if path is None and FREE.exists():
+        free = json.loads(FREE.read_text())
+        for kind in ("topic", "video"):
+            for key, entry in (free.get(kind) or {}).items():
+                old = out.setdefault(kind, {}).get(key)
+                if not old or str(entry.get("date", "")) >= str(old.get("date", "")):
+                    out[kind][key] = entry
+    return out
 
 
 def lines_of(spec: dict) -> list[str]:
