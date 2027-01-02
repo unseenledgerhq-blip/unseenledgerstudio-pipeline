@@ -1099,7 +1099,7 @@ def apply(state, ev, t0, t, scene_end, st=None, prior=False):
         if prior and not ev.get("keep"):
             state["shown"].pop(ev["id"], None)
             return
-        state["shown"][ev["id"]] = 1.0 if prior else clamp(el / 0.35)
+        state["shown"][ev["id"]] = 1.0 if (prior or ev.get("instant")) else clamp(el / 0.35)   # instant: up at 0 s
         if ev.get("swell"):
             state["swell"][ev["id"]] = 1.0 if prior else ease(clamp((el - 0.3) / 0.8))
         if st is not None and st.at(t0):

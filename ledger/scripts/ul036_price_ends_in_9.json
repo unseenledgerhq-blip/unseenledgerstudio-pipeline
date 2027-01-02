@@ -226,7 +226,7 @@
     "x": 5.6,
     "y": 4.4,
     "z": 2.4,
-    "size": 0.95,
+    "size": 1.05,
     "color": "white",
     "hidden": true
    },
@@ -280,9 +280,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    4.4,
-    3.2,
-    1.55
+    5.2,
+    3.6,
+    1.9
    ],
    "q": "WHY DO PRICES END IN 9?",
    "nocap": true,
@@ -306,7 +306,8 @@
     {
      "do": "show",
      "id": "hero",
-     "at": 0.1
+     "at": 0.0,
+     "instant": true
     },
     {
      "do": "drop",
@@ -436,6 +437,18 @@
    ],
    "beats": [
     {
+     "do": "walk",
+     "who": "you",
+     "at": 0.0,
+     "path": [
+      [
+       3.6,
+       5.9
+      ]
+     ],
+     "speed": 1.3
+    },
+    {
      "do": "show",
      "id": "p44",
      "at": 0.0
@@ -545,7 +558,8 @@
      "who": "you",
      "say": "both",
      "face": "surprised",
-     "mark": "!"
+     "mark": "!",
+     "shrug": true
     }
    ]
   },
