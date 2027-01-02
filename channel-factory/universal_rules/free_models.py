@@ -36,10 +36,15 @@ def _post(url: str, body: dict, headers: dict, tries: int = 4) -> dict:
                     continue
                 raise RuntimeError(f"{url.split('/')[2]} HTTP {status} sent no JSON: {raw[:200]!r}")
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and i < tries - 1:
+            if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
                 time.sleep(20 * (i + 1))
                 continue
             raise RuntimeError(f"{url.split('/')[2]} HTTP {e.code}: {e.read().decode()[:300]}") from e
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:   # timeouts, dropped links
+            if i < tries - 1:
+                time.sleep(15 * (i + 1))
+                continue
+            raise RuntimeError(f"{url.split('/')[2]} {type(e).__name__}: {e}") from e
     raise RuntimeError("unreachable")
 
 

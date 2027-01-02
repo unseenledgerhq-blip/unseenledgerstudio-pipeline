@@ -94,10 +94,15 @@ def _post(url: str, body: dict, headers: dict, tries: int = 4) -> dict:
                     continue
                 raise RuntimeError(f"{url.split('/')[2]} HTTP {status} sent no JSON: {raw[:200]!r}")
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and i < tries - 1:
+            if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
                 time.sleep(20 * (i + 1))
                 continue
             raise RuntimeError(f"{url.split('/')[2]} HTTP {e.code}: {e.read().decode()[:300]}") from e
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:   # timeouts, dropped links
+            if i < tries - 1:
+                time.sleep(15 * (i + 1))
+                continue
+            raise RuntimeError(f"{url.split('/')[2]} {type(e).__name__}: {e}") from e
     raise RuntimeError("unreachable")
 
 
@@ -433,13 +438,23 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
     best = cur = json.loads(path.read_text())
     if not cur.get("hold"):
         raise SystemExit(f"{stem} has no hold: the free loop only rewrites held scripts, never one that can post")
-    LOG.mkdir(exist_ok=True)
+    LOG.mkdir(parents=True, exist_ok=True)
     log = {"id": stem, "bar": bar, "rounds": []}
     hist: list[float] = []
     best_low = -1.0
     for n in range(1, rounds + 1):
         path.write_text(json.dumps(cur, indent=1, ensure_ascii=False))
-        r = review(cur, storyboard(path))
+        r = None
+        for attempt in range(2):                          # one outage never ends the loop and loses its rounds
+            try:
+                r = review(cur, storyboard(path))
+                break
+            except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
+                why = short_error(e)
+                time.sleep(60)
+        if r is None:
+            log["rounds"].append({"round": n, "result": f"stopped: could not score this round ({why})"})
+            break
         hist.append(r["low"])
         entry = {"round": n, "a": r["a"].get("overall"), "b": r["b"].get("overall"), "words": words(cur),
                  "lines": [ln for sc in cur["scenes"] for ln in sc["lines"]]}
@@ -474,9 +489,11 @@ def loop(stem: str, rounds: int, bar: float) -> dict:
             else:
                 cur = cand
                 entry["rewrite"] = "applied"
-        except (ValueError, RuntimeError, KeyError) as e:
+        except (ValueError, RuntimeError, KeyError, IndexError, TypeError) as e:
             entry["rewrite"] = f"kept the last script: {e}"[:300]
         log["rounds"].append(entry)
+        log["best_low"] = best_low                        # saved every round, so a cut-off run keeps its work
+        (LOG / f"{stem}.json").write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n")
     path.write_text(json.dumps(best, indent=1, ensure_ascii=False))     # the best version stays (hold kept)
     log["best_low"] = best_low
     (LOG / f"{stem}.json").write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n")
