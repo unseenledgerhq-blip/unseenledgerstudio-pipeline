@@ -5,20 +5,7 @@
  "gates": {
   "topic": true,
   "video": false,
-  "video_why": "free-a: under 5.2 on acting_motion 4.2, payoff_loop 5.0, title_frame0 4.8",
-  "video_scores": [
-   5.7,
-   5.9
-  ],
-  "video_bar": 6.1,
-  "video_fixes": [
-   "Add expressive character movement and purchasing gestures rather than static standing.",
-   "Make frame 0 visually punchier with higher contrast on the initial hook element.",
-   "Strengthen the seamless loop between the closing scene and opening question.",
-   "Add camera punch-ins on price tags and coin stacks to break static wide composition.",
-   "Improve character animations with clearer expressive poses rather than simple sliding movements.",
-   "Create a more visually dramatic visual element in frame 0 to stop feed scrolling."
-  ]
+  "why": "HTTP 503 reviewer B unavailable: Gemini: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually "
  },
  "best_low": null
 }
