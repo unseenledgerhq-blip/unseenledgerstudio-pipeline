@@ -239,8 +239,30 @@ def gemini_keys() -> list[str]:
     return out
 
 
+FALLBACK_B_GITHUB = "openai/gpt-4o"   # reviewer B when every Gemini key is over quota (a model other than A's)
+
+
+def github_model(prompt: str, image: bytes | None, model: str) -> dict:
+    content: list = [{"type": "text", "text": prompt}]
+    if image:
+        content.append({"type": "image_url",
+                        "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(image).decode()}})
+    r = _post("https://models.github.ai/inference/chat/completions",
+              {"model": model, "messages": [{"role": "user", "content": content}], "temperature": 0.2},
+              {"Authorization": f"Bearer {models_token()}", "Accept": "application/json"}, tries=2)
+    return parse_json(r["choices"][0]["message"]["content"])
+
+
 def ask_b(prompt: str, image: bytes | None = None) -> dict:
-    return gemini(prompt, image, gemini_models()[0])
+    """Gemini flash first; if every key is over quota, a second GitHub model (not reviewer A's)."""
+    try:
+        return gemini(prompt, image, gemini_models()[0])
+    except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
+        first = short_error(e)
+    try:
+        return github_model(prompt, image, FALLBACK_B_GITHUB)
+    except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
+        raise RuntimeError(f"reviewer B unavailable: Gemini: {first} | {FALLBACK_B_GITHUB}: {short_error(e)}")
 
 
 def gemini(prompt: str, image: bytes | None, model: str, _retry_depth: int = 0) -> dict:

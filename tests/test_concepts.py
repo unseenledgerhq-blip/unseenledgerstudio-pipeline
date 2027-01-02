@@ -95,3 +95,11 @@ def test_channel_factory_pack_ships_the_concept_check_without_this_channels_id()
         assert "UCsJYxGl5d6YRER1oVWX4DCg" not in src and (root / d / "dupes.py").exists()
     assert '"concepts.py"' in (root / "channel-factory/universal_rules/install_rules.py").read_text()
     assert "No duplicate concepts" in (root / "channel-factory/universal_rules/UNIVERSAL_RULES.md").read_text()
+
+
+def test_the_channel_factory_scaffold_tests_pass():
+    import subprocess
+    root = C.ROOT.parent
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                        str(root / "channel-factory/universal_rules/test_pack.py")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout[-1500:]

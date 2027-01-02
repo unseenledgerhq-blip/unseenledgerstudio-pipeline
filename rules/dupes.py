@@ -8,10 +8,12 @@ One place decides whether a topic is already taken. It is used three times:
 "Taken" means: a queued script, an upload record, or a video on the channel (uploads/_channel_videos.json, saved by
 each upload run). Two titles are the same topic when they share most of their meaningful words."""
 import json
+import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+# the folder holding scripts/, uploads/ and cleanup.json (channel factory: set CHANNEL_DATA_DIR if not rules/)
+ROOT = Path(os.environ.get("CHANNEL_DATA_DIR") or Path(__file__).resolve().parent)
 CHANNEL = ROOT / "uploads" / "_channel_videos.json"
 STOP = set("""a an and are as at be been but by can do does for from get gets got has have how i in into is it
 its it's just make makes made more most never no not of on one or out over own pay pays paid real really
