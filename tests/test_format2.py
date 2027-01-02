@@ -187,14 +187,14 @@ def _sign_world(cam, safe=True, extra=None):
             "actors": {"you": {"x": 5.0, "y": 5.0}}}
 
 
-def _draw_iso(world, cam, q=None, beats=None):
+def _draw_iso(world, cam, q=None, beats=None, t=1.0):
     sc = {"painter": "l_iso", "cam": cam, "lines": ["Hi there."], "beats": beats or []}
     if q:
         sc["q"] = q
     spec = {"id": "t", "format": 2, "module": "ledger", "world": world, "scenes": [sc]}
     L.prepare(spec)
     sc = dict(spec["scenes"][0], start=0.0, dur=2.0, sstart=[0.0], sdur=[1.5])
-    st = SceneTime(t=1.0, dur=2.0, sent=0, sp=0.5, sstart=sc["sstart"], talk=0.5, T=1.0, sc=sc)
+    st = SceneTime(t=t, dur=2.0, sent=0, sp=0.5, sstart=sc["sstart"], talk=0.5, T=t, sc=sc)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, L.W, L.H)
     c = cairo.Context(surf)
     L.PAINTERS["l_iso"](c, st)                   # the painter runs the layout check itself (raises LayoutError)
@@ -268,3 +268,16 @@ def test_checkout_register_draws():
     assert (np.abs(a - b).sum(axis=-1) > 30).mean() > 0.005          # the till is really drawn
     box = px(_draw_iso(_sign_world([5.0, 4.0, 1.2], extra=[dict(props[0], kind="counter")]), [5.0, 4.0, 1.2]))
     assert (np.abs(a - box).sum(axis=-1) > 30).mean() > 0.001        # more than a plain counter: the register on top
+
+
+def test_a_shown_prop_can_be_up_in_frame_zero():
+    """Free reviewers (Jan 2) scored the first frame low: the price tag was still popping in at 0 s."""
+    import numpy as np
+    tag = {"id": "h", "kind": "tag", "text": "$50", "x": 5.0, "y": 4.0, "z": 1.8, "size": 0.9, "hidden": True}
+
+    def px(surf):
+        return np.ndarray((L.H, L.W, 4), np.uint8, surf.get_data()).astype(int)
+    base = px(_draw_iso(_sign_world([5.0, 4.0, 1.2], extra=[dict(tag)]), [5.0, 4.0, 1.2], beats=[], t=0.0))
+    pop = px(_draw_iso(_sign_world([5.0, 4.0, 1.2], extra=[dict(tag)]), [5.0, 4.0, 1.2],
+                       beats=[{"do": "show", "id": "h", "at": 0.0, "instant": True}], t=0.0))
+    assert (np.abs(pop - base).sum(axis=-1) > 30).mean() > 0.002
