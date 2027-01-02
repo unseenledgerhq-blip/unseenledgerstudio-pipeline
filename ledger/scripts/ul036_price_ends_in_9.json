@@ -333,9 +333,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.0,
-    3.0,
-    1.5
+    5.6,
+    5.2,
+    2.1
    ],
    "lines": [
     "A clothing company tested it on one top."
@@ -393,8 +393,8 @@
    "painter": "l_iso",
    "cam": [
     5.6,
-    4.4,
-    1.5
+    4.6,
+    1.35
    ],
    "lines": [
     "Shoppers saw it at $44, $49, or $54."
@@ -476,8 +476,8 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.6,
-    4.4,
+    5.2,
+    4.8,
     1.5
    ],
    "lines": [
@@ -550,8 +550,8 @@
    "painter": "l_iso",
    "cam": [
     5.6,
-    5.0,
-    1.35
+    5.2,
+    1.5
    ],
    "lines": [
     "But $44 and $54 sold about the same, and $49 beat both."
@@ -649,9 +649,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.4,
-    4.8,
-    1.6
+    5.6,
+    6.4,
+    1.9
    ],
    "lines": [
     "A 9 at the end makes shoppers think the price was already marked down."
@@ -746,9 +746,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.4,
-    4.8,
-    1.6
+    7.2,
+    6.4,
+    1.8
    ],
    "lines": [
     "So a higher price can sell more, just because it ends in 9."
@@ -835,9 +835,9 @@
   {
    "painter": "l_iso",
    "cam": [
-    5.6,
-    4.6,
-    1.8
+    5.2,
+    3.6,
+    1.9
    ],
    "lines": [
     "Next time you see $49, the 9 is doing the selling."
