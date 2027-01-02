@@ -574,6 +574,19 @@
      "say": "both"
     },
     {
+     "do": "crowd",
+     "id": "buyers49",
+     "say": "beat",
+     "x": 6.4,
+     "y": 6.9,
+     "cols": 4,
+     "rows": 2,
+     "gap": 0.55,
+     "dir": -1,
+     "scale": 0.55,
+     "scene_only": true
+    },
+    {
      "do": "emote",
      "who": "you",
      "say": "both",
@@ -629,6 +642,16 @@
      "x": 6.6,
      "y": 7.4,
      "dir": -1
+    },
+    {
+     "do": "enter",
+     "who": "a",
+     "at": 0.0
+    },
+    {
+     "do": "enter",
+     "who": "b",
+     "at": 0.1
     },
     {
      "do": "glow",
@@ -743,6 +766,18 @@
      "who": "b",
      "say": "sell",
      "color": "blue"
+    },
+    {
+     "do": "walk",
+     "who": "a",
+     "say": "more",
+     "path": [
+      [
+       3.0,
+       7.6
+      ]
+     ],
+     "speed": 1.5
     }
    ]
   },
