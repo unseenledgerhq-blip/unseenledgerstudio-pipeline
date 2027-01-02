@@ -29,7 +29,7 @@ def test_every_step_calls_its_guard(step):
 
 def test_the_guard_files_are_present():
     for name in ("concepts.py", "dupes.py", "pipeline_guard.py", "free_models.py", "learn.py", "UNIVERSAL_RULES.md",
-                 "reserve.py", "reserve_ops.py"):
+                 "reserve.py", "reserve_ops.py", "agent_bridge.py"):
         assert (RULES / name).exists(), name
 
 
@@ -87,3 +87,19 @@ def test_every_channel_posts_two_a_day_from_a_reserve_of_four():
     assert reserve.LEAD_H >= 3, "a Short is uploaded private at least a few hours before its slot"
     tpl = REPO / "workflow_templates" / "reserve.yml"
     assert tpl.exists() and "cron" in tpl.read_text(), "the reserve workflow template is missing"
+
+
+def test_pc_steps_go_to_antigravity_through_the_inbox_and_only_its_own_answer_counts(tmp_path):
+    """Owner 2027-01-02: never hand him an Antigravity paste; send it and read the answer yourself."""
+    import agent_bridge as B
+    p = B.task(tmp_path, "t1", project="p", channel="c", repo="o/r", account_email="a@b.c", github_user="o",
+               what="commit a workflow", commands=["git push"])
+    assert json.loads(p.read_text())["status"] == "pending"
+    with pytest.raises(B.Incomplete):
+        B.task(tmp_path, "t2", project="p", channel="", repo="o/r", account_email="a@b.c", github_user="o",
+               what="x", commands=["y"])
+    assert B.answer(tmp_path, "t1") is None
+    (tmp_path / "t1.result.json").write_text('{"status": "replied"}')          # a cloud runner, not Antigravity
+    assert B.answer(tmp_path, "t1") is None
+    (tmp_path / "t1.result.json").write_text('\ufeff{"status": "done", "output": "REPO COMMIT: abc"}')
+    assert B.answer(tmp_path, "t1")["output"] == "REPO COMMIT: abc"

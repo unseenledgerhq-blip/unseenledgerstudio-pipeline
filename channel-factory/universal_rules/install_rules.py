@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FILES = ("UNIVERSAL_RULES.md", "gates.py", "flow.py", "steady.py", "frames.py", "voice.py", "calibrate.py", "scorer_check.py", "dupes.py", "concepts.py",
-         "pipeline_guard.py", "free_models.py", "learn.py", "ANALYTICS.md", "reserve.py", "reserve_ops.py")
+         "pipeline_guard.py", "free_models.py", "learn.py", "ANALYTICS.md", "reserve.py", "reserve_ops.py", "agent_bridge.py")
 MARK = "<!-- universal-rules v4 -->"
 
 
