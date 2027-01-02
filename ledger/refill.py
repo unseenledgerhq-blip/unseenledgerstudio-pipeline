@@ -495,7 +495,16 @@ def user_prompt(entry: dict, f: dict, tpl: str, sheet: list[dict], sid: str) -> 
             f"Period: its latest fiscal year (ended {f['_end']}); say \"last year\" or \"in one year\".\n"
             f"Suggested emoji for the company: {entry.get('emoji', '')}\n\n"
             f"Fact sheet (the ONLY numbers you may use, written exactly as shown: lines use the 'say' form, on-screen "
-            f"values use the 'on_screen' form):\n{json.dumps(facts, indent=1, ensure_ascii=False)}")
+            f"values use the 'on_screen' form):\n{json.dumps(facts, indent=1, ensure_ascii=False)}"
+            f"\n\nIdeas this channel already told (never repeat one, even with another company):\n{told_concepts(sid)}")
+
+
+def told_concepts(sid: str) -> str:
+    try:
+        import concepts
+        return concepts.taken_list_for_prompt(exclude_stem=sid)
+    except Exception as e:                                   # noqa: BLE001 - the code check after drafting still runs
+        return f"(list unavailable: {e})"
 
 
 def review(script: dict, entry: dict, sheet: list[dict], tpl: str) -> dict:
@@ -613,6 +622,9 @@ def write_one(entry: dict, f: dict, tpl: str, deadline: float) -> dict | None:
         fix_fields(s, entry, f, sheet, sid, tpl)
         probs = house_problems(s) + number_problems(s, sheet, years)
         dup = dupes.duplicate_of(s.get("title", ""), dupes.taken(exclude_stem=sid, exclude_ids=dupes.cleaned_ids()))
+        if not dup:                                          # same idea in new words (ledger/concepts.py)
+            import concepts
+            dup = concepts.duplicate(s, concepts.taken(exclude_stem=sid), stem=sid)
         if dup:
             probs.append(f'the title repeats a video that is already {dup["where"]} ("{dup["title"]}"): '
                          "tell a different story with a different title")

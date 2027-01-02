@@ -185,7 +185,8 @@ def channel_videos(yt) -> list[dict]:
     out, token = [], None
     for _ in range(20):                                   # up to 1,000 videos
         r = yt.playlistItems().list(part="snippet", playlistId=pl, maxResults=50, pageToken=token).execute()
-        out += [{"id": i["snippet"]["resourceId"]["videoId"], "title": i["snippet"]["title"]}
+        out += [{"id": i["snippet"]["resourceId"]["videoId"], "title": i["snippet"]["title"],
+                 "description": i["snippet"].get("description", "")[:1500]}
                 for i in r.get("items", [])]
         token = r.get("nextPageToken")
         if not token:
@@ -213,6 +214,16 @@ def repeats_live(yt, record_dir: str, stem: str, title: str, old_id) -> bool:
         persist(snap, "Unseen Ledger: save the channel's video list")
     skip_ids = dupes.cleaned_ids() | ({old_id} if old_id else set())
     hit = dupes.duplicate_of(title, dupes.taken(exclude_stem=stem, exclude_ids=skip_ids, queued=False), stem=stem)
+    if not hit and (Path(record_dir) / "concepts.py").exists():   # same idea in new words (2027-01-02)
+        import concepts
+        sp = Path(record_dir) / "scripts" / f"{stem}.json"
+        item = json.loads(sp.read_text()) if sp.exists() else {"title": title}
+        try:
+            hit = concepts.posted_duplicate(item, exclude_stem=stem)
+        except Exception as e:                            # noqa: BLE001 - the title check above still ran
+            print(f"concept check unavailable ({e})")
+        if hit and hit.get("id") == old_id:
+            hit = None
     if not hit:
         return False
     import skip

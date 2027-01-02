@@ -56,3 +56,66 @@ def test_gemini_keys_rotate_from_the_list_then_the_single_key(monkeypatch):
     assert F.gemini_keys() == ["k1", "k2", "k3"]
     monkeypatch.delenv("GEMINI_API_KEYS")
     assert F.gemini_keys() == ["k2"]
+
+
+# ---- reviewer A falls back to Gemini, and a run never ends red (owner 2027-01-02: "no failures") ----
+
+def test_reviewer_a_uses_the_models_token_from_all_secrets(monkeypatch):
+    monkeypatch.setenv("ALL_SECRETS", '{"GH_MODELS_TOKEN": "pat1"}')
+    monkeypatch.setenv("GITHUB_TOKEN", "ghs_run")
+    assert F.models_token() == "pat1"
+    monkeypatch.setenv("ALL_SECRETS", "{}")
+    assert F.models_token() == "ghs_run"
+
+
+def test_reviewer_a_falls_back_to_a_gemini_model_when_github_models_sends_no_json(monkeypatch):
+    calls = []
+
+    def fake_post(url, body, headers, tries=4):
+        calls.append(url)
+        if "models.github.ai" in url:
+            raise RuntimeError("models.github.ai HTTP 200 sent no JSON: 'OK'")
+        return {"candidates": [{"content": {"parts": [{"text": '{"overall": 7.1}'}]}}]}
+    monkeypatch.setattr(F, "_post", fake_post)
+    monkeypatch.setenv("GEMINI_API_KEYS", "k1")
+    monkeypatch.setenv("GITHUB_TOKEN", "t")
+    assert F.ask_a("score it") == {"overall": 7.1}
+    assert "models.github.ai" in calls[0] and F.FALLBACK_A[0] in calls[1]
+    assert F.reviewer_a_used() == F.FALLBACK_A[0]
+
+
+def test_reviewer_b_model_differs_from_reviewer_a_fallback():
+    assert F.FALLBACK_A[0] != F.os.environ.get("FREE_MODEL_B", "gemini-2.5-flash")
+
+
+def test_a_failed_calibrate_or_loop_exits_green_with_a_skip_record(monkeypatch, tmp_path):
+    monkeypatch.setattr(F, "STATUS", tmp_path / "status.json")
+    monkeypatch.setattr(F, "calibrate", lambda: (_ for _ in ()).throw(RuntimeError("every Gemini key is at its limit")))
+    monkeypatch.setattr(sys, "argv", ["free_review.py", "calibrate"])
+    F.main()                                                # must not raise or exit non-zero
+    st = F.json.loads((tmp_path / "status.json").read_text())
+    assert st["state"] == "skipped" and "limit" in st["why"]
+
+
+def test_a_duplicate_concept_is_refused_before_any_review_round(monkeypatch, tmp_path):
+    import concepts
+    p = tmp_path / "ul099_dup.json"
+    p.write_text(F.json.dumps({"id": "ul099_dup", "hold": "held", "title": "Why Ferrari Builds Fewer Cars",
+                               "tags": ["ferrari"], "scenes": []}))
+    monkeypatch.setattr(F, "ROOT", tmp_path.parent if False else F.ROOT)
+    monkeypatch.setattr(concepts, "check_script", lambda path, online=True: {
+        "where": "posted", "id": "ul007", "title": "Why Rolex Makes Fewer Watches", "why": "same idea (scarcity)"})
+    monkeypatch.setattr(F, "review", lambda *a, **k: pytest.fail("a duplicate must never get a review round"))
+    monkeypatch.setattr(F, "script_path", lambda stem: p)
+    with pytest.raises(F.Duplicate) as e:
+        F.loop("ul099_dup", 20, 8.0)
+    assert "scarcity" in str(e.value)
+
+
+def test_reviewer_prompts_carry_the_list_of_told_concepts(monkeypatch):
+    seen = []
+    monkeypatch.setattr(F, "ask_a", lambda prompt, image=None: seen.append(prompt) or {"overall": 7})
+    monkeypatch.setattr(F, "ask_b", lambda prompt, image=None: seen.append(prompt) or {"overall": 7})
+    monkeypatch.setattr(F, "told_list", lambda stem="": "- Why Rolex Makes Fewer Watches [posted; idea: scarcity]")
+    F.review({"id": "x", "title": "t", "scenes": []}, b"")
+    assert all("Why Rolex Makes Fewer Watches" in p and "already told" in p for p in seen)
