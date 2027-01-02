@@ -17,3 +17,4 @@ files and adds the v2 AGENTS.md section once.
 - v3: analytics growth loop (learn.py, test_learn.py, learn.yml template, ANALYTICS.md) from Unseen Ledger PR #32; every channel must call learn.prompt_block in its review step and learn.queue_order in its pick step.
 - free_models.py regenerated from Unseen Ledger: each reviewer keeps its first model in a run (reviewer_models()), reviewer B passes a busy model to another flash; record the models with a calibrated bar and read it again when they differ.
 - v4: ready reserve for every channel: reserve.py (2 slots a day, 4 uploaded private ahead, late-slot repair, 48-hour self-check), reserve_ops.py (render retry then park, topic starts, one-issue watchdog, artifact cleanup), workflow_templates/reserve.yml; the build fails if the pick step skips reserve.plan.
+- v4: agent_bridge.py: PC steps are sent to Antigravity through agent_inbox/ and its own done/failed answer is read back; never handed to the owner.

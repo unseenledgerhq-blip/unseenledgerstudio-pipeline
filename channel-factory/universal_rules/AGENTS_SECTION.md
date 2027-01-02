@@ -20,3 +20,10 @@ slot (12:00 and 18:30 ET), at least 3 hours ahead, so YouTube publishes each on 
 workflow (`workflow_templates/reserve.yml`, every 15 minutes, free Actions) makes a late slot public, hands a slot
 that fails for 2 hours to the next reserve Short, checks the next 48 hours, starts free review runs when the reserve
 is short, retries a failed render once then parks it, and opens one repo issue only for a step the owner must clear.
+
+### PC steps go to Antigravity, never to the owner (v4, owner 2027-01-02)
+"Never hand the owner an Antigravity paste or ask him to fetch its answer"; "You can post it antigravity directly."
+A step only his PC or account can do (a workflow file commit, a local install) is written with `rules/agent_bridge.py`
+into `agent_inbox/` of the repo Antigravity watches (blobbyworldllc-lab/gus-asks-why-pipeline, AGENT_BRIDGE.md),
+pushed to main, then read back from `agent_inbox/<id>.result.json`: only "done" or "failed" is its answer. Only an
+approval he must give himself goes to him.
